@@ -47,11 +47,12 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState)
     {
         super.onCreate(savedInstanceState);
+        getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
         setContentView(R.layout.activity_main);
 
         mAuth = FirebaseAuth.getInstance();
         currentUser = mAuth.getCurrentUser();
-        if (currentUser != null) { currentUserID = currentUser.getUid(); }
+        if (currentUser != null) { currentUserID = currentUser.getUid(); CryptoHelper.ensureKeys(this, currentUserID); checkForAppUpdate(); }
         RootRef = FirebaseDatabase.getInstance().getReference();
 
         mToolbar = (Toolbar) findViewById(R.id.main_page_toolbar);
@@ -136,33 +137,61 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-         super.onOptionsItemSelected(item);
+        if (item.getItemId() == R.id.main_quick_menu) {
+            final String[] items = {
+                "🔐 Secret QR Connect (One-Time)",
+                "⏱ Storage & Chat Limit",
+                "🔍 Find Friends",
+                "👥 Create Group",
+                "⚙️ Settings (Change Name = Wipe)",
+                "🚪 Logout"
+            };
+            new AlertDialog.Builder(MainActivity.this)
+                .setTitle("Favourite chat — Menu")
+                .setItems(items, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        if (which == 0) startActivity(new Intent(MainActivity.this, SecretQRActivity.class));
+                        else if (which == 1) startActivity(new Intent(MainActivity.this, StorageLimitActivity.class));
+                        else if (which == 2) SendUserToFindFriendsActivity();
+                        else if (which == 3) RequestNewGroup();
+                        else if (which == 4) SendUserToSettingsActivity();
+                        else if (which == 5) {
+                            updateUserStatus("offline");
+                            mAuth.signOut();
+                            SendUserToLoginActivity();
+                        }
+                    }
+                }).show();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
 
-         if(item.getItemId() == R.id.main_create_group_option)
-         {
-             RequestNewGroup();
-         }
-
-        if(item.getItemId() == R.id.main_settings_option)
-        {
-            SendUserToSettingsActivity();
-        }
-
-        if(item.getItemId() == R.id.main_logout_option)
-        {
-            updateUserStatus("offline");
-           mAuth.signOut();
-           SendUserToLoginActivity();
-        }
-        if (item.getItemId() == R.id.main_storage_limit_option)
-        {
-            startActivity(new Intent(MainActivity.this, StorageLimitActivity.class));
-        }
-        if (item.getItemId() == R.id.main_find_friends_option)
-        {
-            SendUserToFindFriendsActivity();
-        }
-         return true;
+    private void checkForAppUpdate() {
+        final int CURRENT_VERSION = 2;
+        RootRef.child("AppUpdate").addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                Integer latest = snapshot.child("version").getValue(Integer.class);
+                final String url = snapshot.child("apkUrl").getValue(String.class);
+                if (latest != null && latest > CURRENT_VERSION && url != null && !url.isEmpty()) {
+                    new AlertDialog.Builder(MainActivity.this)
+                        .setTitle("New Update Available!")
+                        .setMessage("Favourite chat का नया वर्जन तैयार है। सीधे अपडेट करें:")
+                        .setPositiveButton("Update Now", new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface d, int w) {
+                                startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)));
+                            }
+                        })
+                        .setNegativeButton("Later", null)
+                        .show();
+                }
+            }
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {}
+        });
     }
 
     private void RequestNewGroup()
