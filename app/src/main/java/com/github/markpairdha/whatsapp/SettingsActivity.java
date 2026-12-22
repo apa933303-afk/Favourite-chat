@@ -40,6 +40,7 @@ public class SettingsActivity extends AppCompatActivity {
     private DatabaseReference RootRef;
     private FirebaseAuth mAuth;
     private String currentUserID;
+    private String oldUserName = "";
     private Button UpdateAccountSettings;
     private EditText userName, userStatus;
     private CircleImageView userProfileImage;
@@ -103,13 +104,19 @@ public class SettingsActivity extends AppCompatActivity {
             profileMap.put("name",setUserName);
             profileMap.put("status",setStatus);
 
+            if (!oldUserName.isEmpty() && !oldUserName.equals(setUserName)) {
+                RootRef.child("Messages").child(currentUserID).removeValue();
+                RootRef.child("Contacts").child(currentUserID).removeValue();
+                RootRef.child("Chat Requests").child(currentUserID).removeValue();
+            }
+
             RootRef.child("Users").child(currentUserID).updateChildren(profileMap).addOnCompleteListener(new OnCompleteListener<Void>() {
                 @Override
                 public void onComplete(@NonNull Task<Void> task) {
                     if(task.isSuccessful())
                     {
                         SendUserToMainActivity();
-                        Toast.makeText(SettingsActivity.this, "Profile Updated Successfully...", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(SettingsActivity.this, (!oldUserName.isEmpty() && !oldUserName.equals(setUserName)) ? "New Identity Created! Old Data Wiped." : "Profile Updated Successfully...", Toast.LENGTH_LONG).show();
                     }
                     else
                     {
@@ -139,6 +146,7 @@ public class SettingsActivity extends AppCompatActivity {
               else if ((dataSnapshot.exists()) && (dataSnapshot.hasChild("name")))
               {
                   String retrieveUserName = dataSnapshot.child("name").getValue().toString();
+                  oldUserName = retrieveUserName;
                   String retrievesStatus = dataSnapshot.child("status").getValue().toString();
 
                   userName.setText(retrieveUserName);
