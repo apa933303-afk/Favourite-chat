@@ -60,7 +60,7 @@ public class SettingsActivity extends AppCompatActivity {
         UserProfileImagesRef = FirebaseStorage.getInstance().getReference().child("Profile Images");
 
         InitializeFields();
-        userName.setVisibility(View.INVISIBLE);
+        userName.setVisibility(View.VISIBLE);
 
         UpdateAccountSettings.setOnClickListener(new View.OnClickListener() {
             @Override

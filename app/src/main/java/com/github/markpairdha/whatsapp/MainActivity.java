@@ -69,6 +69,18 @@ public class MainActivity extends AppCompatActivity {
         myTabLayout = (TabLayout) findViewById(R.id.main_tabs);
         myTabLayout.setupWithViewPager(myViewPager);
 
+        myViewPager.addOnPageChangeListener(new ViewPager.SimpleOnPageChangeListener() {
+            @Override
+            public void onPageSelected(int position) {
+                android.widget.TextView nc = findViewById(R.id.nav_chats);
+                android.widget.TextView ng = findViewById(R.id.nav_groups);
+                if (nc != null && ng != null) {
+                    nc.setTextColor(position == 0 ? 0xFF00E676 : 0xFFB0BEC5);
+                    ng.setTextColor(position == 1 ? 0xFF00E676 : 0xFFB0BEC5);
+                }
+            }
+        });
+
         final android.view.View rootLayout = findViewById(R.id.main_root_layout);
         boolean isDark = getSharedPreferences("FavChatPrefs", MODE_PRIVATE).getBoolean("dark_mode", false);
         if (rootLayout != null) {
