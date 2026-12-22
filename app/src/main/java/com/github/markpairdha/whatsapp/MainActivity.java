@@ -69,6 +69,29 @@ public class MainActivity extends AppCompatActivity {
         myTabLayout = (TabLayout) findViewById(R.id.main_tabs);
         myTabLayout.setupWithViewPager(myViewPager);
 
+        final android.view.View rootLayout = findViewById(R.id.main_root_layout);
+        boolean isDark = getSharedPreferences("FavChatPrefs", MODE_PRIVATE).getBoolean("dark_mode", false);
+        if (rootLayout != null) {
+            rootLayout.setBackgroundColor(isDark ? 0xFF0B141A : 0xFFF0F5F4);
+        }
+
+        android.view.View heroQr = findViewById(R.id.hero_btn_qr);
+        android.view.View heroFriends = findViewById(R.id.hero_btn_friends);
+        if (heroQr != null) {
+            heroQr.setOnClickListener(new android.view.View.OnClickListener() {
+                @Override public void onClick(android.view.View v) {
+                    startActivity(new Intent(MainActivity.this, SecretQRActivity.class));
+                }
+            });
+        }
+        if (heroFriends != null) {
+            heroFriends.setOnClickListener(new android.view.View.OnClickListener() {
+                @Override public void onClick(android.view.View v) {
+                    startActivity(new Intent(MainActivity.this, FindFriendsActivity.class));
+                }
+            });
+        }
+
         final android.widget.TextView navChats = findViewById(R.id.nav_chats);
         final android.widget.TextView navQr = findViewById(R.id.nav_qr);
         final android.widget.TextView navGroups = findViewById(R.id.nav_groups);
@@ -165,6 +188,17 @@ public class MainActivity extends AppCompatActivity {
             android.view.View v = getLayoutInflater().inflate(R.layout.bottom_sheet_menu, null);
             sheet.setContentView(v);
 
+            v.findViewById(R.id.menu_row_theme).setOnClickListener(new android.view.View.OnClickListener() {
+                @Override public void onClick(android.view.View view) {
+                    sheet.dismiss();
+                    android.content.SharedPreferences sp = getSharedPreferences("FavChatPrefs", MODE_PRIVATE);
+                    boolean nextDark = !sp.getBoolean("dark_mode", false);
+                    sp.edit().putBoolean("dark_mode", nextDark).apply();
+                    android.view.View rl = findViewById(R.id.main_root_layout);
+                    if (rl != null) rl.setBackgroundColor(nextDark ? 0xFF0B141A : 0xFFF0F5F4);
+                    Toast.makeText(MainActivity.this, nextDark ? "🌙 Dark Mode Activated" : "☀️ Light Mode Activated", Toast.LENGTH_SHORT).show();
+                }
+            });
             v.findViewById(R.id.menu_row_qr).setOnClickListener(new android.view.View.OnClickListener() {
                 @Override public void onClick(android.view.View view) {
                     sheet.dismiss();
