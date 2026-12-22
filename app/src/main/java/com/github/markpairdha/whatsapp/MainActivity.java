@@ -116,7 +116,7 @@ public class MainActivity extends AppCompatActivity {
                 }
                 else
                 {
-                    SendUserToSettingsActivity();
+                    startActivity(new Intent(MainActivity.this, SettingsActivity.class));
                 }
             }
 
@@ -153,9 +153,9 @@ public class MainActivity extends AppCompatActivity {
                     public void onClick(DialogInterface dialog, int which) {
                         if (which == 0) startActivity(new Intent(MainActivity.this, SecretQRActivity.class));
                         else if (which == 1) startActivity(new Intent(MainActivity.this, StorageLimitActivity.class));
-                        else if (which == 2) SendUserToFindFriendsActivity();
+                        else if (which == 2) startActivity(new Intent(MainActivity.this, FindFriendsActivity.class));
                         else if (which == 3) RequestNewGroup();
-                        else if (which == 4) SendUserToSettingsActivity();
+                        else if (which == 4) startActivity(new Intent(MainActivity.this, SettingsActivity.class));
                         else if (which == 5) {
                             updateUserStatus("offline");
                             mAuth.signOut();
