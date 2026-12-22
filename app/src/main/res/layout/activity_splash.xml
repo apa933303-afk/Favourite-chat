@@ -2,7 +2,7 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#073B3A"
+    android:background="#111111"
     android:padding="24dp">
 
     <LinearLayout
@@ -21,7 +21,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Favourite chat"
+            android:text="Hello Messenger"
             android:textColor="#FFFFFF"
             android:textSize="28sp"
             android:textStyle="bold" />
@@ -31,7 +31,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:text="Private • Zero-Knowledge • Self-Destruct"
-            android:textColor="#80CBC4"
+            android:textColor="#FFD54F"
             android:textSize="13sp" />
     </LinearLayout>
 
@@ -42,7 +42,7 @@
         android:layout_centerHorizontal="true"
         android:layout_marginBottom="18dp"
         android:text="🇮🇳 Made in India • End-to-End Encrypted"
-        android:textColor="#00E676"
+        android:textColor="#FFC107"
         android:textSize="14sp"
         android:textStyle="bold" />
 

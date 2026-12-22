@@ -41,8 +41,8 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="🇮🇳 Favourite chat • सुरक्षित भारत"
-            android:textColor="#073B3A"
+            android:text="🇮🇳 Hello Messenger • सुरक्षित भारत"
+            android:textColor="#111111"
             android:textSize="17sp"
             android:textStyle="bold" />
 
@@ -70,7 +70,7 @@
                 android:background="@drawable/btn_emerald_pill"
                 android:text="Secret QR"
                 android:textAllCaps="false"
-                android:textColor="#FFFFFF"
+                android:textColor="#111111"
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
@@ -83,7 +83,7 @@
                 android:background="@drawable/btn_dark_pill"
                 android:text="Find Friends"
                 android:textAllCaps="false"
-                android:textColor="#FFFFFF"
+                android:textColor="#111111"
                 android:textSize="14sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -153,7 +153,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:text="Secret QR"
-                android:textColor="#FFFFFF"
+                android:textColor="#111111"
                 android:textSize="11sp"
                 android:textStyle="bold" />
         </LinearLayout>
