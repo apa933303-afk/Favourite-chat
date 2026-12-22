@@ -30,6 +30,7 @@ jobs:
         with:
           tag_name: latest
           name: Favourite Chat Latest APK
+          overwrite: true
           files: app/build/outputs/apk/debug/app-debug.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -38,4 +39,4 @@ jobs:
         env:
           FIREBASE_DB_URL: ${{ secrets.FIREBASE_DB_URL }}
         run: |
-          curl -X PUT -d "{\"version\": $APP_VER, \"apkUrl\": \"https://github.com${{ github.repository }}/releases/download/latest/app-debug.apk\"}" "${FIREBASE_DB_URL}/AppUpdate.json"
+          curl -X PUT -d "{\"version\": $APP_VER, \"apkUrl\": \"https://github.com/${{ github.repository }}/releases/download/latest/app-debug.apk\"}" "${FIREBASE_DB_URL}/AppUpdate.json"

@@ -46,6 +46,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
         setContentView(R.layout.activity_main);
 
         mAuth = FirebaseAuth.getInstance();
@@ -160,36 +161,51 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         if (item.getItemId() == R.id.main_quick_menu) {
-            final String[] items = {
-                "🔐 Secret QR Connect (One-Time)",
-                "⏱ Storage & Chat Limit",
-                "🔍 Find Friends",
-                "👥 Create Group",
-                "⚙️ Settings (Change Name = Wipe)",
-                "🚪 Logout"
-            };
-            new AlertDialog.Builder(MainActivity.this)
-                .setTitle("Favourite chat — Menu")
-                .setItems(items, new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        if (which == 0) {
-                            startActivity(new Intent(MainActivity.this, SecretQRActivity.class));
-                        } else if (which == 1) {
-                            startActivity(new Intent(MainActivity.this, StorageLimitActivity.class));
-                        } else if (which == 2) {
-                            startActivity(new Intent(MainActivity.this, FindFriendsActivity.class));
-                        } else if (which == 3) {
-                            RequestNewGroup();
-                        } else if (which == 4) {
-                            startActivity(new Intent(MainActivity.this, SettingsActivity.class));
-                        } else if (which == 5) {
-                            updateUserStatus("offline");
-                            mAuth.signOut();
-                            SendUserToLoginActivity();
-                        }
-                    }
-                }).show();
+            final com.google.android.material.bottomsheet.BottomSheetDialog sheet =
+                new com.google.android.material.bottomsheet.BottomSheetDialog(MainActivity.this);
+            android.view.View v = getLayoutInflater().inflate(R.layout.bottom_sheet_menu, null);
+            sheet.setContentView(v);
+
+            v.findViewById(R.id.menu_row_qr).setOnClickListener(new android.view.View.OnClickListener() {
+                @Override public void onClick(android.view.View view) {
+                    sheet.dismiss();
+                    startActivity(new Intent(MainActivity.this, SecretQRActivity.class));
+                }
+            });
+            v.findViewById(R.id.menu_row_storage).setOnClickListener(new android.view.View.OnClickListener() {
+                @Override public void onClick(android.view.View view) {
+                    sheet.dismiss();
+                    startActivity(new Intent(MainActivity.this, StorageLimitActivity.class));
+                }
+            });
+            v.findViewById(R.id.menu_row_friends).setOnClickListener(new android.view.View.OnClickListener() {
+                @Override public void onClick(android.view.View view) {
+                    sheet.dismiss();
+                    startActivity(new Intent(MainActivity.this, FindFriendsActivity.class));
+                }
+            });
+            v.findViewById(R.id.menu_row_group).setOnClickListener(new android.view.View.OnClickListener() {
+                @Override public void onClick(android.view.View view) {
+                    sheet.dismiss();
+                    RequestNewGroup();
+                }
+            });
+            v.findViewById(R.id.menu_row_settings).setOnClickListener(new android.view.View.OnClickListener() {
+                @Override public void onClick(android.view.View view) {
+                    sheet.dismiss();
+                    startActivity(new Intent(MainActivity.this, SettingsActivity.class));
+                }
+            });
+            v.findViewById(R.id.menu_row_logout).setOnClickListener(new android.view.View.OnClickListener() {
+                @Override public void onClick(android.view.View view) {
+                    sheet.dismiss();
+                    updateUserStatus("offline");
+                    mAuth.signOut();
+                    SendUserToLoginActivity();
+                }
+            });
+
+            sheet.show();
             return true;
         }
         return super.onOptionsItemSelected(item);
