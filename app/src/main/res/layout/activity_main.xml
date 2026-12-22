@@ -17,6 +17,7 @@
 
         <include
             android:id="@+id/main_page_toolbar"
+        app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
             layout="@layout/app_bar_layout"
             >
         </include>
