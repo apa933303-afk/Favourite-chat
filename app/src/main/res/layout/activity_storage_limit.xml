@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://android.com"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F7F6"
+    android:padding="20dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Storage &amp; Chat Limit"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#075E54" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="चैट में अधिकतम मैसेज की सीमा चुनें। सीमा पार होते ही पुराने मैसेज ऐप और सर्वर दोनों से हमेशा के लिए डिलीट हो जाएंगे।"
+            android:textSize="13sp"
+            android:textColor="#555555"
+            android:layout_marginTop="6dp" />
+
+        <TextView
+            android:id="@+id/current_limit_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Current Limit: No Limit"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="#128C7E"
+            android:layout_marginTop="14dp" />
+
+        <RadioGroup
+            android:id="@+id/limit_radio_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp">
+
+            <RadioButton
+                android:id="@+id/rb_no_limit"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="कोई नहीं (No Limit)"
+                android:textSize="16sp" />
+
+            <RadioButton
+                android:id="@+id/rb_5000"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="5,000 मैसेज"
+                android:textSize="16sp" />
+
+            <RadioButton
+                android:id="@+id/rb_1000"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="1,000 मैसेज"
+                android:textSize="16sp" />
+
+            <RadioButton
+                android:id="@+id/rb_500"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="500 मैसेज"
+                android:textSize="16sp" />
+
+            <RadioButton
+                android:id="@+id/rb_100"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="100 मैसेज"
+                android:textSize="16sp" />
+
+            <RadioButton
+                android:id="@+id/rb_custom"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="कस्टम (Custom Limit)"
+                android:textSize="16sp" />
+        </RadioGroup>
+
+        <EditText
+            android:id="@+id/custom_limit_input"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:hint="मैसेज की संख्या लिखें (जैसे: 1, 5, 10)"
+            android:inputType="number"
+            android:background="#FFFFFF"
+            android:padding="12dp"
+            android:layout_marginTop="8dp" />
+
+        <Button
+            android:id="@+id/btn_save_limit"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="Save Storage Limit"
+            android:textColor="#FFFFFF"
+            android:background="#075E54"
+            android:layout_marginTop="18dp" />
+
+    </LinearLayout>
+</ScrollView>

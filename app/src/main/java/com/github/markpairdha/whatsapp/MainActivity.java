@@ -155,6 +155,10 @@ public class MainActivity extends AppCompatActivity {
            mAuth.signOut();
            SendUserToLoginActivity();
         }
+        if (item.getItemId() == R.id.main_storage_limit_option)
+        {
+            startActivity(new Intent(MainActivity.this, StorageLimitActivity.class));
+        }
         if (item.getItemId() == R.id.main_find_friends_option)
         {
             SendUserToFindFriendsActivity();

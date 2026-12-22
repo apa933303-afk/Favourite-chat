@@ -57,6 +57,9 @@ import de.hdodenhof.circleimageview.CircleImageView;
 
 public class ChatActivity extends AppCompatActivity
 {  private String messageReceiverID, messageReceiverName, messageReceiverImage, messageSenderID;
+    private long disappearSeconds = 0;
+    private android.os.Handler cleanupHandler = new android.os.Handler();
+    private Runnable cleanupRunnable;
 
     private TextView userName, userLastSeen;
     private CircleImageView userImage;
@@ -100,7 +103,15 @@ public class ChatActivity extends AppCompatActivity
         IntializeControllers();
 
 
-        userName.setText(messageReceiverName);
+                userName.setText(messageReceiverName);
+        userLastSeen.setText("⏱ Timer: Off (Tap here)");
+        userLastSeen.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                showDisappearTimerDialog();
+            }
+        });
+        startAutoCleanEngine();
         Picasso.get().load(messageReceiverImage).placeholder(R.drawable.profile_image).into(userImage);
 
         SendMessageButton.setOnClickListener(new View.OnClickListener() {
@@ -239,6 +250,7 @@ public class ChatActivity extends AppCompatActivity
                                messageTextBody.put("messageID", messagePushID);
                                messageTextBody.put("time", saveCurrentTime);
                                messageTextBody.put("date", saveCurrentDate);
+            if (disappearSeconds > 0) { messageTextBody.put("expireAt", System.currentTimeMillis() + (disappearSeconds * 1000L)); }
 
                                Map messageBodyDetails = new HashMap();
                                messageBodyDetails.put(messageSenderRef + "/" + messagePushID, messageTextBody);
@@ -301,6 +313,7 @@ public class ChatActivity extends AppCompatActivity
                        messageTextBody.put("messageID", messagePushID);
                        messageTextBody.put("time", saveCurrentTime);
                        messageTextBody.put("date", saveCurrentDate);
+            if (disappearSeconds > 0) { messageTextBody.put("expireAt", System.currentTimeMillis() + (disappearSeconds * 1000L)); }
 
                        Map messageBodyDetails = new HashMap();
                        messageBodyDetails.put(messageSenderRef + "/" + messagePushID, messageTextBody);
@@ -437,6 +450,7 @@ public class ChatActivity extends AppCompatActivity
             messageTextBody.put("messageID", messagePushID);
             messageTextBody.put("time", saveCurrentTime);
             messageTextBody.put("date", saveCurrentDate);
+            if (disappearSeconds > 0) { messageTextBody.put("expireAt", System.currentTimeMillis() + (disappearSeconds * 1000L)); }
 
             Map messageBodyDetails = new HashMap();
             messageBodyDetails.put(messageSenderRef + "/" + messagePushID, messageTextBody);
@@ -457,6 +471,73 @@ public class ChatActivity extends AppCompatActivity
                     MessageInputText.setText("");
                 }
             });
+        }
+    }
+    private void showDisappearTimerDialog() {
+        final String[] labels = {"Off", "1s", "2s", "3s", "4s", "5s", "10s", "1m", "3m", "5m", "10m", "15m", "30m", "1h", "2h", "4h", "8h", "12h", "24h"};
+        final long[] secs = {0, 1, 2, 3, 4, 5, 10, 60, 180, 300, 600, 900, 1800, 3600, 7200, 14400, 28800, 43200, 86400};
+        new AlertDialog.Builder(this)
+            .setTitle("Disappearing Timer (Max 24h)")
+            .setItems(labels, new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    disappearSeconds = secs[which];
+                    userLastSeen.setText("⏱ Timer: " + labels[which]);
+                    Toast.makeText(ChatActivity.this, "Timer set to " + labels[which], Toast.LENGTH_SHORT).show();
+                }
+            }).show();
+    }
+
+    private void startAutoCleanEngine() {
+        cleanupRunnable = new Runnable() {
+            @Override
+            public void run() {
+                enforceTimerAndChatLimit();
+                cleanupHandler.postDelayed(this, 1000);
+            }
+        };
+        cleanupHandler.post(cleanupRunnable);
+    }
+
+    private void enforceTimerAndChatLimit() {
+        if (messageSenderID == null || messageReceiverID == null) return;
+        final int maxLimit = getSharedPreferences("FavChatPrefs", MODE_PRIVATE).getInt("chat_msg_limit", 0);
+        final long now = System.currentTimeMillis();
+        RootRef.child("Messages").child(messageSenderID).child(messageReceiverID)
+            .addListenerForSingleValueEvent(new ValueEventListener() {
+                @Override
+                public void onDataChange(@NonNull DataSnapshot snapshot) {
+                    java.util.List<String> validKeys = new java.util.ArrayList<>();
+                    for (DataSnapshot msgSnap : snapshot.getChildren()) {
+                        String key = msgSnap.getKey();
+                        if (key == null) continue;
+                        Long expireAt = msgSnap.child("expireAt").getValue(Long.class);
+                        if (expireAt != null && now >= expireAt) {
+                            RootRef.child("Messages").child(messageSenderID).child(messageReceiverID).child(key).removeValue();
+                            RootRef.child("Messages").child(messageReceiverID).child(messageSenderID).child(key).removeValue();
+                        } else {
+                            validKeys.add(key);
+                        }
+                    }
+                    if (maxLimit > 0 && validKeys.size() > maxLimit) {
+                        int toDelete = validKeys.size() - maxLimit;
+                        for (int i = 0; i < toDelete; i++) {
+                            String oldKey = validKeys.get(i);
+                            RootRef.child("Messages").child(messageSenderID).child(messageReceiverID).child(oldKey).removeValue();
+                            RootRef.child("Messages").child(messageReceiverID).child(messageSenderID).child(oldKey).removeValue();
+                        }
+                    }
+                }
+                @Override
+                public void onCancelled(@NonNull DatabaseError error) {}
+            });
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (cleanupHandler != null && cleanupRunnable != null) {
+            cleanupHandler.removeCallbacks(cleanupRunnable);
         }
     }
 }
