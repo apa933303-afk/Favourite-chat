@@ -4,13 +4,13 @@
     android:layout_height="wrap_content"
     android:background="@drawable/bottom_sheet_bg"
     android:orientation="vertical"
-    android:padding="20dp">
+    android:padding="18dp">
 
     <View
-        android:layout_width="44dp"
-        android:layout_height="5dp"
+        android:layout_width="42dp"
+        android:layout_height="4dp"
         android:layout_gravity="center_horizontal"
-        android:layout_marginBottom="14dp"
+        android:layout_marginBottom="12dp"
         android:background="@drawable/sheet_handle_bg" />
 
     <TextView
@@ -25,112 +25,228 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="14dp"
-        android:text="🇮🇳 Made in India • Zero-Knowledge Privacy"
+        android:text="🇮🇳 Made in India • Zero-Knowledge Vault"
         android:textColor="#00A884"
         android:textSize="12sp"
         android:textStyle="bold" />
 
-    <TextView
-        android:id="@+id/menu_row_theme"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_marginBottom="8dp"
-        android:background="#E0F2F1"
-        android:gravity="center_vertical"
-        android:paddingStart="16dp"
-        android:text="🌙   Switch Dark / Light Theme"
-        android:textColor="#00695C"
-        android:textSize="15sp"
-        android:textStyle="bold" />
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:orientation="horizontal">
 
-    <TextView
-        android:id="@+id/menu_row_applock"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_marginBottom="8dp"
-        android:background="#E8F5E9"
-        android:gravity="center_vertical"
-        android:paddingStart="16dp"
-        android:text="🛡️   App Lock &amp; Panic Wipe PIN"
-        android:textColor="#1B5E20"
-        android:textSize="15sp"
-        android:textStyle="bold" />
+        <LinearLayout
+            android:id="@+id/menu_row_qr"
+            android:layout_width="0dp"
+            android:layout_height="76dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/grid_tile_bg"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="8dp">
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:src="@drawable/ic_vec_qr"
+                android:tint="#00897B" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Secret QR"
+                android:textColor="#073B3A"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
 
-    <TextView
-        android:id="@+id/menu_row_qr"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_marginBottom="8dp"
-        android:background="@drawable/menu_row_bg"
-        android:gravity="center_vertical"
-        android:paddingStart="16dp"
-        android:text="🔐   Secret QR Connect (One-Time)"
-        android:textColor="#073B3A"
-        android:textSize="15sp"
-        android:textStyle="bold" />
+        <LinearLayout
+            android:id="@+id/menu_row_applock"
+            android:layout_width="0dp"
+            android:layout_height="76dp"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/grid_tile_bg"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="8dp">
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:src="@drawable/ic_vec_shield"
+                android:tint="#1B5E20" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Vault &amp; Panic PIN"
+                android:textColor="#073B3A"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
 
-    <TextView
-        android:id="@+id/menu_row_storage"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_marginBottom="8dp"
-        android:background="@drawable/menu_row_bg"
-        android:gravity="center_vertical"
-        android:paddingStart="16dp"
-        android:text="⏱   Storage &amp; Chat Limit (Auto-Clean)"
-        android:textColor="#073B3A"
-        android:textSize="15sp"
-        android:textStyle="bold" />
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:orientation="horizontal">
 
-    <TextView
-        android:id="@+id/menu_row_friends"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_marginBottom="8dp"
-        android:background="@drawable/menu_row_bg"
-        android:gravity="center_vertical"
-        android:paddingStart="16dp"
-        android:text="🔍   Find Friends"
-        android:textColor="#073B3A"
-        android:textSize="15sp"
-        android:textStyle="bold" />
+        <LinearLayout
+            android:id="@+id/menu_row_storage"
+            android:layout_width="0dp"
+            android:layout_height="76dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/grid_tile_bg"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="8dp">
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:src="@drawable/ic_vec_timer"
+                android:tint="#E65100" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Chat Limit"
+                android:textColor="#073B3A"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
 
-    <TextView
-        android:id="@+id/menu_row_group"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_marginBottom="8dp"
-        android:background="@drawable/menu_row_bg"
-        android:gravity="center_vertical"
-        android:paddingStart="16dp"
-        android:text="👥   Create Encrypted Group"
-        android:textColor="#073B3A"
-        android:textSize="15sp"
-        android:textStyle="bold" />
+        <LinearLayout
+            android:id="@+id/menu_row_friends"
+            android:layout_width="0dp"
+            android:layout_height="76dp"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/grid_tile_bg"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="8dp">
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:src="@drawable/ic_vec_search"
+                android:tint="#0277BD" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Find Friends"
+                android:textColor="#073B3A"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
 
-    <TextView
-        android:id="@+id/menu_row_settings"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_marginBottom="8dp"
-        android:background="@drawable/menu_row_bg"
-        android:gravity="center_vertical"
-        android:paddingStart="16dp"
-        android:text="⚙️   Settings (Change Name = Wipe)"
-        android:textColor="#073B3A"
-        android:textSize="15sp"
-        android:textStyle="bold" />
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:orientation="horizontal">
 
-    <TextView
-        android:id="@+id/menu_row_logout"
+        <LinearLayout
+            android:id="@+id/menu_row_group"
+            android:layout_width="0dp"
+            android:layout_height="76dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/grid_tile_bg"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="8dp">
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:src="@drawable/ic_vec_group"
+                android:tint="#4527A0" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="New Group"
+                android:textColor="#073B3A"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/menu_row_theme"
+            android:layout_width="0dp"
+            android:layout_height="76dp"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/grid_tile_bg"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="8dp">
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:src="@drawable/ic_vec_theme"
+                android:tint="#00695C" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Dark / Light"
+                android:textColor="#073B3A"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:background="#FFEBEE"
-        android:gravity="center_vertical"
-        android:paddingStart="16dp"
-        android:text="🚪   Logout"
-        android:textColor="#C62828"
-        android:textSize="15sp"
-        android:textStyle="bold" />
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/menu_row_settings"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/grid_tile_bg"
+            android:gravity="center"
+            android:orientation="horizontal">
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_vec_profile"
+                android:tint="#073B3A" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="Profile &amp; Wipe"
+                android:textColor="#073B3A"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/menu_row_logout"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:background="#FFEBEE"
+            android:gravity="center"
+            android:orientation="horizontal">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Logout"
+                android:textColor="#C62828"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
 
 </LinearLayout>
