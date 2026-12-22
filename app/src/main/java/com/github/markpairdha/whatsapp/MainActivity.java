@@ -1,19 +1,20 @@
 package com.github.markpairdha.whatsapp;
-import android.view.WindowManager;
 
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.WindowManager;
 import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.widget.Toolbar;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import androidx.viewpager.widget.ViewPager;
 
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -31,7 +32,6 @@ import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.HashMap;
 
-
 public class MainActivity extends AppCompatActivity {
 
     private Toolbar mToolbar;
@@ -44,20 +44,24 @@ public class MainActivity extends AppCompatActivity {
     private String currentUserID;
 
     @Override
-    protected void onCreate(Bundle savedInstanceState)
-    {
+    protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
         setContentView(R.layout.activity_main);
 
         mAuth = FirebaseAuth.getInstance();
         currentUser = mAuth.getCurrentUser();
-        if (currentUser != null) { currentUserID = currentUser.getUid(); CryptoHelper.ensureKeys(this, currentUserID); checkForAppUpdate(); }
+        if (currentUser != null) {
+            currentUserID = currentUser.getUid();
+            CryptoHelper.ensureKeys(this, currentUserID);
+        }
         RootRef = FirebaseDatabase.getInstance().getReference();
 
         mToolbar = (Toolbar) findViewById(R.id.main_page_toolbar);
         setSupportActionBar(mToolbar);
-        getSupportActionBar().setTitle("Favourite chat");
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setTitle("Favourite chat");
+        }
 
         myViewPager = (ViewPager) findViewById(R.id.main_tabs_pager);
         myTabsAccessorAdapter = new TabsAccessorAdapter(getSupportFragmentManager());
@@ -65,73 +69,56 @@ public class MainActivity extends AppCompatActivity {
 
         myTabLayout = (TabLayout) findViewById(R.id.main_tabs);
         myTabLayout.setupWithViewPager(myViewPager);
+
+        checkForAppUpdate();
     }
 
     @Override
-    protected void onStart()
-    {
+    protected void onStart() {
         super.onStart();
-        if (currentUser == null)
-        {
+        if (currentUser == null) {
             SendUserToLoginActivity();
-        }
-        else
-        {
+        } else {
             VerifyUserExistence();
         }
     }
 
     @Override
-    protected void onStop()
-    {
+    protected void onStop() {
         super.onStop();
-
-        if (currentUser != null)
-        {
+        if (currentUser != null) {
             updateUserStatus("offline");
         }
     }
 
-
-
     @Override
-    protected void onDestroy()
-    {
+    protected void onDestroy() {
         super.onDestroy();
-
-        if (currentUser != null)
-        {
+        if (currentUser != null) {
             updateUserStatus("offline");
         }
     }
 
     private void VerifyUserExistence() {
-        String currentUserID = mAuth.getCurrentUser().getUid();
-        RootRef.child("Users").child(currentUserID).addValueEventListener(new ValueEventListener() {
+        if (mAuth.getCurrentUser() == null) return;
+        String uid = mAuth.getCurrentUser().getUid();
+        RootRef.child("Users").child(uid).addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-                if((dataSnapshot.child("name").exists()))
-                {
-                    Toast.makeText(MainActivity.this, "Welcome", Toast.LENGTH_SHORT).show();
-                }
-                else
-                {
+                if (!(dataSnapshot.child("name").exists())) {
                     startActivity(new Intent(MainActivity.this, SettingsActivity.class));
                 }
             }
 
             @Override
-            public void onCancelled(@NonNull DatabaseError databaseError) {
-
-            }
+            public void onCancelled(@NonNull DatabaseError databaseError) {}
         });
     }
-
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         super.onCreateOptionsMenu(menu);
-        getMenuInflater().inflate(R.menu.options_menu,menu);
+        getMenuInflater().inflate(R.menu.options_menu, menu);
         return true;
     }
 
@@ -151,12 +138,17 @@ public class MainActivity extends AppCompatActivity {
                 .setItems(items, new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
-                        if (which == 0) startActivity(new Intent(MainActivity.this, SecretQRActivity.class));
-                        else if (which == 1) startActivity(new Intent(MainActivity.this, StorageLimitActivity.class));
-                        else if (which == 2) startActivity(new Intent(MainActivity.this, FindFriendsActivity.class));
-                        else if (which == 3) RequestNewGroup();
-                        else if (which == 4) startActivity(new Intent(MainActivity.this, SettingsActivity.class));
-                        else if (which == 5) {
+                        if (which == 0) {
+                            startActivity(new Intent(MainActivity.this, SecretQRActivity.class));
+                        } else if (which == 1) {
+                            startActivity(new Intent(MainActivity.this, StorageLimitActivity.class));
+                        } else if (which == 2) {
+                            startActivity(new Intent(MainActivity.this, FindFriendsActivity.class));
+                        } else if (which == 3) {
+                            RequestNewGroup();
+                        } else if (which == 4) {
+                            startActivity(new Intent(MainActivity.this, SettingsActivity.class));
+                        } else if (which == 5) {
                             updateUserStatus("offline");
                             mAuth.signOut();
                             SendUserToLoginActivity();
@@ -166,6 +158,64 @@ public class MainActivity extends AppCompatActivity {
             return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    private void RequestNewGroup() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(MainActivity.this);
+        builder.setTitle("Create Group");
+        final EditText groupNameField = new EditText(MainActivity.this);
+        groupNameField.setHint("Eg. India Secure Group");
+        builder.setView(groupNameField);
+
+        builder.setPositiveButton("Create", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialogInterface, int i) {
+                String groupName = groupNameField.getText().toString();
+                if (TextUtils.isEmpty(groupName)) {
+                    Toast.makeText(MainActivity.this, "Please write Group Name...", Toast.LENGTH_SHORT).show();
+                } else {
+                    CreateNewGroup(groupName);
+                }
+            }
+        });
+        builder.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialogInterface, int i) {
+                dialogInterface.cancel();
+            }
+        });
+        builder.show();
+    }
+
+    private void CreateNewGroup(final String groupName) {
+        RootRef.child("Groups").child(groupName).setValue("").addOnCompleteListener(new OnCompleteListener<Void>() {
+            @Override
+            public void onComplete(@NonNull Task<Void> task) {
+                if (task.isSuccessful()) {
+                    Toast.makeText(MainActivity.this, groupName + " group Created!", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+    }
+
+    private void SendUserToLoginActivity() {
+        Intent loginIntent = new Intent(MainActivity.this, LoginActivity.class);
+        loginIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(loginIntent);
+    }
+
+    private void updateUserStatus(String state) {
+        if (currentUserID == null) return;
+        Calendar calendar = Calendar.getInstance();
+        String saveCurrentDate = new SimpleDateFormat("MMM dd, yyyy").format(calendar.getTime());
+        String saveCurrentTime = new SimpleDateFormat("hh:mm a").format(calendar.getTime());
+
+        HashMap<String, Object> onlineStateMap = new HashMap<>();
+        onlineStateMap.put("time", saveCurrentTime);
+        onlineStateMap.put("date", saveCurrentDate);
+        onlineStateMap.put("state", state);
+
+        RootRef.child("Users").child(currentUserID).child("userState").updateChildren(onlineStateMap);
     }
 
     private void checkForAppUpdate() {
@@ -182,7 +232,7 @@ public class MainActivity extends AppCompatActivity {
                         .setPositiveButton("Update Now", new DialogInterface.OnClickListener() {
                             @Override
                             public void onClick(DialogInterface d, int w) {
-                                startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)));
+                                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
                             }
                         })
                         .setNegativeButton("Later", null)
@@ -192,91 +242,5 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onCancelled(@NonNull DatabaseError error) {}
         });
-    }
-
-    private void RequestNewGroup()
-    {
-       AlertDialog.Builder builder = new AlertDialog.Builder(MainActivity.this,R.style.AlertDialog);
-       builder.setTitle("Create Group");
-       final EditText groupNameField = new EditText(MainActivity.this);
-       groupNameField.setHint("Eg. ThunderBuddies");
-       builder.setView(groupNameField);
-
-       builder.setPositiveButton("Create", new DialogInterface.OnClickListener()
-       {
-           @Override
-           public void onClick(DialogInterface dialogInterface, int i)
-           {
-              String groupName = groupNameField.getText().toString();
-
-               if (TextUtils.isEmpty(groupName))
-               {
-                   Toast.makeText(MainActivity.this, "Please write Group Name...", Toast.LENGTH_SHORT).show();
-               }
-               else
-               {
-                   CreateNewGroup(groupName);
-               }
-
-           }
-       });
-       builder.setNegativeButton("Cancel", new DialogInterface.OnClickListener()
-       {
-           @Override
-           public void onClick(DialogInterface dialogInterface, int i) {
-              dialogInterface.cancel();
-           }
-       });
-       builder.show();
-    }
-
-    private void CreateNewGroup(final String groupName)
-    {
-      RootRef.child("Groups").child(groupName).setValue("").addOnCompleteListener(new OnCompleteListener<Void>() {
-          @Override
-          public void onComplete(@NonNull Task<Void> task) {
-              if (task.isSuccessful())
-              {
-                  Toast.makeText(MainActivity.this, groupName + " group is Created Successfully...", Toast.LENGTH_SHORT).show();
-              }
-          }
-      });
-    }
-
-    private void SendUserToLoginActivity() {
-        Intent loginIntent = new Intent(MainActivity.this, LoginActivity.class);
-        loginIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(loginIntent);
-    }
-
-    private void SendUserToSettingsActivity() {
-        Intent settingsIntent = new Intent(MainActivity.this, SettingsActivity.class);
-        startActivity(settingsIntent);
-    }
-    private void SendUserToFindFriendsActivity()
-    {
-        Intent findFriendsIntent = new Intent(MainActivity.this, FindFriendsActivity.class);
-        startActivity(findFriendsIntent);
-    }
-    private void updateUserStatus(String state)
-    {
-        String saveCurrentTime, saveCurrentDate;
-
-        Calendar calendar = Calendar.getInstance();
-
-        SimpleDateFormat currentDate = new SimpleDateFormat("MMM dd, yyyy");
-        saveCurrentDate = currentDate.format(calendar.getTime());
-
-        SimpleDateFormat currentTime = new SimpleDateFormat("hh:mm a");
-        saveCurrentTime = currentTime.format(calendar.getTime());
-
-        HashMap<String, Object> onlineStateMap = new HashMap<>();
-        onlineStateMap.put("time", saveCurrentTime);
-        onlineStateMap.put("date", saveCurrentDate);
-        onlineStateMap.put("state", state);
-
-        if (currentUserID != null) RootRef.child("Users").child(currentUserID).child("userState")
-                .updateChildren(onlineStateMap);
-
     }
 }
