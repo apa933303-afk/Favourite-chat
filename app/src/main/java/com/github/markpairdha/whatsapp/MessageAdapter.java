@@ -112,7 +112,25 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
                 messageViewHolder.senderMessageText.setTextColor(Color.BLACK);
                 messageViewHolder.senderMessageText.setTextIsSelectable(false);
                 messageViewHolder.senderMessageText.setLongClickable(false);
-                messageViewHolder.senderMessageText.setText(CryptoHelper.decrypt(messages.getMessage(), messages.getFrom(), messages.getTo()) + "\n \n" + messages.getTime() + " - " + messages.getDate());
+                final String plainSender = CryptoHelper.decrypt(messages.getMessage(), messages.getFrom(), messages.getTo());
+                final String timeSender = messages.getTime() + " - " + messages.getDate();
+                if (plainSender.startsWith("[INK]")) {
+                    final String realMsg = plainSender.substring(5);
+                    messageViewHolder.senderMessageText.setText("✨ Tap to reveal secret ink ✨\n \n" + timeSender);
+                    messageViewHolder.senderMessageText.setOnClickListener(new View.OnClickListener() {
+                        @Override public void onClick(View v) {
+                            messageViewHolder.senderMessageText.setText("🔓 " + realMsg + "\n \n" + timeSender);
+                            new android.os.Handler().postDelayed(new Runnable() {
+                                @Override public void run() {
+                                    messageViewHolder.senderMessageText.setText("✨ Tap to reveal secret ink ✨\n \n" + timeSender);
+                                }
+                            }, 5000);
+                        }
+                    });
+                } else {
+                    messageViewHolder.senderMessageText.setOnClickListener(null);
+                    messageViewHolder.senderMessageText.setText(plainSender + "\n \n" + timeSender);
+                }
             } else {
                 messageViewHolder.receiverProfileImage.setVisibility(View.VISIBLE);
                 messageViewHolder.receiverMessageText.setVisibility(View.VISIBLE);
@@ -121,7 +139,25 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
                 messageViewHolder.receiverMessageText.setTextColor(Color.BLACK);
                 messageViewHolder.receiverMessageText.setTextIsSelectable(false);
                 messageViewHolder.receiverMessageText.setLongClickable(false);
-                messageViewHolder.receiverMessageText.setText(CryptoHelper.decrypt(messages.getMessage(), messages.getFrom(), messages.getTo()) + "\n \n" + messages.getTime() + " - " + messages.getDate());
+                final String plainRec = CryptoHelper.decrypt(messages.getMessage(), messages.getFrom(), messages.getTo());
+                final String timeRec = messages.getTime() + " - " + messages.getDate();
+                if (plainRec.startsWith("[INK]")) {
+                    final String realMsgRec = plainRec.substring(5);
+                    messageViewHolder.receiverMessageText.setText("✨ Tap to reveal secret ink ✨\n \n" + timeRec);
+                    messageViewHolder.receiverMessageText.setOnClickListener(new View.OnClickListener() {
+                        @Override public void onClick(View v) {
+                            messageViewHolder.receiverMessageText.setText("🔓 " + realMsgRec + "\n \n" + timeRec);
+                            new android.os.Handler().postDelayed(new Runnable() {
+                                @Override public void run() {
+                                    messageViewHolder.receiverMessageText.setText("✨ Tap to reveal secret ink ✨\n \n" + timeRec);
+                                }
+                            }, 5000);
+                        }
+                    });
+                } else {
+                    messageViewHolder.receiverMessageText.setOnClickListener(null);
+                    messageViewHolder.receiverMessageText.setText(plainRec + "\n \n" + timeRec);
+                }
             }
         } else if (fromMessageType.equals("image")) {
             if (fromUserID.equals(messageSenderId)) {

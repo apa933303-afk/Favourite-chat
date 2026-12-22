@@ -58,6 +58,7 @@ import de.hdodenhof.circleimageview.CircleImageView;
 public class ChatActivity extends AppCompatActivity
 {  private String messageReceiverID, messageReceiverName, messageReceiverImage, messageSenderID;
     private long disappearSeconds = 0;
+    private boolean isInvisibleInk = false;
     private android.os.Handler cleanupHandler = new android.os.Handler();
     private Runnable cleanupRunnable;
 
@@ -103,11 +104,25 @@ public class ChatActivity extends AppCompatActivity
 
 
                 userName.setText(messageReceiverName);
-        userLastSeen.setText("⏱ Timer: Off (Tap here)");
+        userLastSeen.setText("⏱ Timer: Off | ✨ Ink: Off");
         userLastSeen.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                showDisappearTimerDialog();
+                CharSequence[] opts = {"⏱ Set Disappearing Timer (1s-24h)", isInvisibleInk ? "✨ Turn OFF Invisible Ink" : "✨ Turn ON Invisible Ink (Apple Style)"};
+                new AlertDialog.Builder(ChatActivity.this)
+                    .setTitle("Secret Chat Controls")
+                    .setItems(opts, new DialogInterface.OnClickListener() {
+                        @Override
+                        public void onClick(DialogInterface d, int w) {
+                            if (w == 0) {
+                                showDisappearTimerDialog();
+                            } else {
+                                isInvisibleInk = !isInvisibleInk;
+                                userLastSeen.setText((disappearSeconds > 0 ? "⏱ Timer Active" : "⏱ Timer: Off") + (isInvisibleInk ? " | ✨ Ink: ON" : " | ✨ Ink: Off"));
+                                Toast.makeText(ChatActivity.this, isInvisibleInk ? "✨ Apple Invisible Ink ON!" : "Invisible Ink OFF", Toast.LENGTH_SHORT).show();
+                            }
+                        }
+                    }).show();
             }
         });
         startAutoCleanEngine();
@@ -442,7 +457,7 @@ public class ChatActivity extends AppCompatActivity
             String messagePushID = userMessageKeyRef.getKey();
 
             Map messageTextBody = new HashMap();
-            messageTextBody.put("message", CryptoHelper.encrypt(messageText, messageSenderID, messageReceiverID));
+            messageTextBody.put("message", CryptoHelper.encrypt((isInvisibleInk ? "[INK]" + messageText : messageText), messageSenderID, messageReceiverID));
             messageTextBody.put("type", "text");
             messageTextBody.put("from", messageSenderID);
             messageTextBody.put("to", messageReceiverID);
