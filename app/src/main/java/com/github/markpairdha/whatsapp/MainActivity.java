@@ -69,6 +69,42 @@ public class MainActivity extends AppCompatActivity {
         myTabLayout = (TabLayout) findViewById(R.id.main_tabs);
         myTabLayout.setupWithViewPager(myViewPager);
 
+        final android.widget.TextView navChats = findViewById(R.id.nav_chats);
+        final android.widget.TextView navQr = findViewById(R.id.nav_qr);
+        final android.widget.TextView navGroups = findViewById(R.id.nav_groups);
+        final android.widget.TextView navProfile = findViewById(R.id.nav_profile);
+
+        if (navChats != null) {
+            navChats.setOnClickListener(new android.view.View.OnClickListener() {
+                @Override
+                public void onClick(android.view.View v) {
+                    myViewPager.setCurrentItem(0);
+                    navChats.setTextColor(0xFF00E676);
+                    navGroups.setTextColor(0xFFB0BEC5);
+                }
+            });
+            navQr.setOnClickListener(new android.view.View.OnClickListener() {
+                @Override
+                public void onClick(android.view.View v) {
+                    startActivity(new Intent(MainActivity.this, SecretQRActivity.class));
+                }
+            });
+            navGroups.setOnClickListener(new android.view.View.OnClickListener() {
+                @Override
+                public void onClick(android.view.View v) {
+                    myViewPager.setCurrentItem(1);
+                    navGroups.setTextColor(0xFF00E676);
+                    navChats.setTextColor(0xFFB0BEC5);
+                }
+            });
+            navProfile.setOnClickListener(new android.view.View.OnClickListener() {
+                @Override
+                public void onClick(android.view.View v) {
+                    startActivity(new Intent(MainActivity.this, SettingsActivity.class));
+                }
+            });
+        }
+
         InAppUpdater.check(this);
     }
 
