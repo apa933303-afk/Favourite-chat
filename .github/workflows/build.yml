@@ -1,5 +1,7 @@
 name: Build Favourite Chat APK
 on: [push]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-22.04
@@ -18,8 +20,16 @@ jobs:
             echo "::error::${ERR}"
             exit 1
           }
-      - name: Upload APK
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: Favourite-chat-APK
           path: app/build/outputs/apk/debug/*.apk
+      - name: Publish Direct APK Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Favourite Chat Latest APK
+          files: app/build/outputs/apk/debug/app-debug.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
