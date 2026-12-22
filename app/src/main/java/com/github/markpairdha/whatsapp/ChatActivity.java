@@ -428,7 +428,7 @@ public class ChatActivity extends AppCompatActivity
             String messagePushID = userMessageKeyRef.getKey();
 
             Map messageTextBody = new HashMap();
-            messageTextBody.put("message", messageText);
+            messageTextBody.put("message", CryptoHelper.encrypt(messageText, messageSenderID, messageReceiverID));
             messageTextBody.put("type", "text");
             messageTextBody.put("from", messageSenderID);
             messageTextBody.put("to", messageReceiverID);
