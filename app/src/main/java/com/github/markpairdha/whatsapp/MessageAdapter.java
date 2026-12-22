@@ -104,7 +104,31 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
         messageViewHolder.messageReceiverPicture.setVisibility(View.GONE);
 
 
-        if (fromMessageType.equals("text")) {
+        if (fromMessageType.equals("view_once")) {
+            if (fromUserID.equals(messageSenderId)) {
+                messageViewHolder.senderMessageText.setVisibility(View.VISIBLE);
+                messageViewHolder.senderMessageText.setBackgroundResource(R.drawable.sender_messages_layout);
+                messageViewHolder.senderMessageText.setTextColor(Color.BLACK);
+                messageViewHolder.senderMessageText.setText("👁️ View Once Photo Sent\n \n" + messages.getTime());
+            } else {
+                messageViewHolder.receiverProfileImage.setVisibility(View.VISIBLE);
+                messageViewHolder.receiverMessageText.setVisibility(View.VISIBLE);
+                messageViewHolder.receiverMessageText.setBackgroundResource(R.drawable.receiver_messages_layout);
+                messageViewHolder.receiverMessageText.setTextColor(Color.BLACK);
+                messageViewHolder.receiverMessageText.setText("👁️ Tap to View Once Photo (Self-Destruct)");
+                messageViewHolder.receiverMessageText.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        Intent intent = new Intent(messageViewHolder.itemView.getContext(), ImageViewerActivity.class);
+                        intent.putExtra("url", messages.getMessage());
+                        messageViewHolder.itemView.getContext().startActivity(intent);
+                        DatabaseReference db = FirebaseDatabase.getInstance().getReference().child("Messages");
+                        db.child(messages.getFrom()).child(messages.getTo()).child(messages.getMessageID()).removeValue();
+                        db.child(messages.getTo()).child(messages.getFrom()).child(messages.getMessageID()).removeValue();
+                    }
+                });
+            }
+        } else if (fromMessageType.equals("text")) {
             if (fromUserID.equals(messageSenderId)) {
                 messageViewHolder.senderMessageText.setVisibility(View.VISIBLE);
 

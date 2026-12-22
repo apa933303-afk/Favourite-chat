@@ -10,11 +10,17 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.biometric.BiometricManager;
+import androidx.biometric.BiometricPrompt;
+import androidx.core.content.ContextCompat;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
+
+import java.util.concurrent.Executor;
 
 public class AppLockActivity extends AppCompatActivity {
 
@@ -40,14 +46,16 @@ public class AppLockActivity extends AppCompatActivity {
         subtitleText = findViewById(R.id.lock_subtitle_text);
 
         if (isSetupMode) {
-            titleText.setText("Setup Vault & Panic PIN");
-            subtitleText.setText("1st: Real PIN | 2nd: Panic PIN (Wipes all chats instantly)");
+            titleText.setText("Setup Vault, Fingerprint & Panic PIN");
+            subtitleText.setText("1st: Real PIN (Fingerprint auto-enabled) | 2nd: Panic Wipe PIN");
             mainPinInput.setHint("Real 4-Digit PIN");
             panicPinInput.setVisibility(View.VISIBLE);
-            actionBtn.setText("Save Security PINs");
+            actionBtn.setText("Save Security Settings");
             if (prefs.getBoolean("app_lock_enabled", false)) {
                 disableBtn.setVisibility(View.VISIBLE);
             }
+        } else {
+            triggerBiometricFingerprint();
         }
 
         disableBtn.setOnClickListener(new View.OnClickListener() {
@@ -79,7 +87,7 @@ public class AppLockActivity extends AppCompatActivity {
                         .putString("real_pin", entered)
                         .putString("panic_pin", panic)
                         .apply();
-                    Toast.makeText(AppLockActivity.this, "🛡️ App Lock & Panic PIN Activated!", Toast.LENGTH_LONG).show();
+                    Toast.makeText(AppLockActivity.this, "🛡️ Vault, Fingerprint & Panic PIN Activated!", Toast.LENGTH_LONG).show();
                     finish();
                 } else {
                     String realPin = prefs.getString("real_pin", "");
@@ -97,6 +105,29 @@ public class AppLockActivity extends AppCompatActivity {
                 }
             }
         });
+    }
+
+    private void triggerBiometricFingerprint() {
+        try {
+            BiometricManager bm = BiometricManager.from(this);
+            if (bm.canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_WEAK) == BiometricManager.BIOMETRIC_SUCCESS) {
+                Executor executor = ContextCompat.getMainExecutor(this);
+                BiometricPrompt prompt = new BiometricPrompt(AppLockActivity.this, executor, new BiometricPrompt.AuthenticationCallback() {
+                    @Override
+                    public void onAuthenticationSucceeded(@NonNull BiometricPrompt.AuthenticationResult result) {
+                        super.onAuthenticationSucceeded(result);
+                        startActivity(new Intent(AppLockActivity.this, MainActivity.class));
+                        finish();
+                    }
+                });
+                BiometricPrompt.PromptInfo info = new BiometricPrompt.PromptInfo.Builder()
+                    .setTitle("Favourite chat Vault")
+                    .setSubtitle("Touch fingerprint sensor to unlock")
+                    .setNegativeButtonText("Use PIN")
+                    .build();
+                prompt.authenticate(info);
+            }
+        } catch (Exception ignored) {}
     }
 
     private void executePanicWipe() {

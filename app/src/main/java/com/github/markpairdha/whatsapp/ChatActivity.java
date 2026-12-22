@@ -59,6 +59,8 @@ public class ChatActivity extends AppCompatActivity
 {  private String messageReceiverID, messageReceiverName, messageReceiverImage, messageSenderID;
     private long disappearSeconds = 0;
     private boolean isInvisibleInk = false;
+    private boolean isVanishMode = false;
+    private java.util.List<String> vanishKeys = new java.util.ArrayList<>();
     private android.os.Handler cleanupHandler = new android.os.Handler();
     private Runnable cleanupRunnable;
 
@@ -108,7 +110,11 @@ public class ChatActivity extends AppCompatActivity
         userLastSeen.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                CharSequence[] opts = {"⏱ Set Disappearing Timer (1s-24h)", isInvisibleInk ? "✨ Turn OFF Invisible Ink" : "✨ Turn ON Invisible Ink (Apple Style)"};
+                CharSequence[] opts = {
+                    "⏱ Set Disappearing Timer (1s-24h)",
+                    isInvisibleInk ? "✨ Turn OFF Invisible Ink" : "✨ Turn ON Invisible Ink (Apple Style)",
+                    isVanishMode ? "👻 Turn OFF Vanish Mode" : "👻 Turn ON Vanish Mode (Messenger Style)"
+                };
                 new AlertDialog.Builder(ChatActivity.this)
                     .setTitle("Secret Chat Controls")
                     .setItems(opts, new DialogInterface.OnClickListener() {
@@ -116,10 +122,18 @@ public class ChatActivity extends AppCompatActivity
                         public void onClick(DialogInterface d, int w) {
                             if (w == 0) {
                                 showDisappearTimerDialog();
-                            } else {
+                            } else if (w == 1) {
                                 isInvisibleInk = !isInvisibleInk;
-                                userLastSeen.setText((disappearSeconds > 0 ? "⏱ Timer Active" : "⏱ Timer: Off") + (isInvisibleInk ? " | ✨ Ink: ON" : " | ✨ Ink: Off"));
+                                userLastSeen.setText((isVanishMode ? "👻 VANISH MODE" : "⏱ Timer") + (isInvisibleInk ? " | ✨ Ink: ON" : " | ✨ Ink: Off"));
                                 Toast.makeText(ChatActivity.this, isInvisibleInk ? "✨ Apple Invisible Ink ON!" : "Invisible Ink OFF", Toast.LENGTH_SHORT).show();
+                            } else if (w == 2) {
+                                isVanishMode = !isVanishMode;
+                                View rootChat = findViewById(R.id.private_messages_list_of_users);
+                                if (rootChat != null && rootChat.getParent() instanceof View) {
+                                    ((View) rootChat.getParent()).setBackgroundColor(isVanishMode ? 0xFF0B141A : 0xFFE7EFEA);
+                                }
+                                userLastSeen.setText(isVanishMode ? "👻 VANISH MODE ON (Auto-wipe on exit)" : "⏱ Timer: Off | ✨ Ink: Off");
+                                Toast.makeText(ChatActivity.this, isVanishMode ? "👻 Vanish Mode ON! Chats wipe on exit." : "Vanish Mode OFF", Toast.LENGTH_SHORT).show();
                             }
                         }
                     }).show();
@@ -140,9 +154,10 @@ public class ChatActivity extends AppCompatActivity
             public void onClick(View view) {
                 CharSequence options[] = new CharSequence[]
                         {
+                               "👁️ View Once Secret Photo",
                                "Images",
-                                "Pdf Files",
-                                "MS Word Files"
+                               "Pdf Files",
+                               "MS Word Files"
                         };
                 AlertDialog.Builder builder = new AlertDialog.Builder(ChatActivity.this);
                 builder.setTitle("Select the File");
@@ -151,13 +166,21 @@ public class ChatActivity extends AppCompatActivity
                     public void onClick(DialogInterface dialogInterface, int i) {
                         if(i==0)
                         {
+                            checker = "view_once";
+                            Intent intent = new Intent();
+                            intent.setAction(Intent.ACTION_GET_CONTENT);
+                            intent.setType("image/*");
+                            startActivityForResult(intent.createChooser(intent,"Select View Once Photo"),443);
+                        }
+                        if(i==1)
+                        {
                            checker = "image";
                             Intent intent = new Intent();
                             intent.setAction(Intent.ACTION_GET_CONTENT);
                             intent.setType("image/*");
                             startActivityForResult(intent.createChooser(intent,"Select Image"),443);
                         }
-                        if(i==1)
+                        if(i==2)
                         {
                             checker = "pdf";
                             Intent intent = new Intent();
@@ -165,7 +188,7 @@ public class ChatActivity extends AppCompatActivity
                             intent.setType("application/pdf");
                             startActivityForResult(intent.createChooser(intent,"Select PDF"),443);
                         }
-                        if(i==2)
+                        if(i==3)
                         {
                             checker = "docx";
                             Intent intent = new Intent();
@@ -239,6 +262,7 @@ public class ChatActivity extends AppCompatActivity
                        .child(messageSenderID).child(messageReceiverID).push();
 
                final String messagePushID = userMessageKeyRef.getKey();
+            if (isVanishMode && messagePushID != null) { vanishKeys.add(messagePushID); }
 
                final StorageReference filePath = storageReference.child(messagePushID + "." + checker);
 
@@ -299,6 +323,7 @@ public class ChatActivity extends AppCompatActivity
                        .child(messageSenderID).child(messageReceiverID).push();
 
                final String messagePushID = userMessageKeyRef.getKey();
+            if (isVanishMode && messagePushID != null) { vanishKeys.add(messagePushID); }
 
                final StorageReference filePath = storageReference.child(messagePushID + "." + "jpg");
 
@@ -455,6 +480,7 @@ public class ChatActivity extends AppCompatActivity
                     .child(messageSenderID).child(messageReceiverID).push();
 
             String messagePushID = userMessageKeyRef.getKey();
+            if (isVanishMode && messagePushID != null) { vanishKeys.add(messagePushID); }
 
             Map messageTextBody = new HashMap();
             messageTextBody.put("message", CryptoHelper.encrypt((isInvisibleInk ? "[INK]" + messageText : messageText), messageSenderID, messageReceiverID));
@@ -545,6 +571,18 @@ public class ChatActivity extends AppCompatActivity
                 @Override
                 public void onCancelled(@NonNull DatabaseError error) {}
             });
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (!vanishKeys.isEmpty() && messageSenderID != null && messageReceiverID != null) {
+            for (String vk : vanishKeys) {
+                RootRef.child("Messages").child(messageSenderID).child(messageReceiverID).child(vk).removeValue();
+                RootRef.child("Messages").child(messageReceiverID).child(messageSenderID).child(vk).removeValue();
+            }
+            vanishKeys.clear();
+        }
     }
 
     @Override
