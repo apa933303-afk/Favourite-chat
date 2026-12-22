@@ -30,7 +30,7 @@ dependencies {
     implementation 'com.google.firebase:firebase-core:16.0.4'
     implementation 'com.google.firebase:firebase-storage:16.0.4'
     implementation 'com.google.firebase:firebase-messaging:17.3.4'
-    implementation 'com.firebaseui:firebase-ui-database:6.2.1'
+    implementation 'com.firebaseui:firebase-ui-database:8.0.2'
     implementation 'de.hdodenhof:circleimageview:2.2.0'
     implementation 'com.github.ArthurHub:Android-Image-Cropper:2.8.0'
     implementation 'com.squareup.picasso:picasso:2.71828'
