@@ -15,7 +15,12 @@ public class SplashActivity extends AppCompatActivity {
         new Handler().postDelayed(new Runnable() {
             @Override
             public void run() {
-                startActivity(new Intent(SplashActivity.this, MainActivity.class));
+                boolean locked = getSharedPreferences("FavChatPrefs", MODE_PRIVATE).getBoolean("app_lock_enabled", false);
+                if (locked) {
+                    startActivity(new Intent(SplashActivity.this, AppLockActivity.class));
+                } else {
+                    startActivity(new Intent(SplashActivity.this, MainActivity.class));
+                }
                 finish();
             }
         }, 1500);

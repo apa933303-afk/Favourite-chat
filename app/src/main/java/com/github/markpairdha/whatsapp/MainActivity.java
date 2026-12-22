@@ -199,6 +199,14 @@ public class MainActivity extends AppCompatActivity {
                     Toast.makeText(MainActivity.this, nextDark ? "🌙 Dark Mode Activated" : "☀️ Light Mode Activated", Toast.LENGTH_SHORT).show();
                 }
             });
+            v.findViewById(R.id.menu_row_applock).setOnClickListener(new android.view.View.OnClickListener() {
+                @Override public void onClick(android.view.View view) {
+                    sheet.dismiss();
+                    Intent i = new Intent(MainActivity.this, AppLockActivity.class);
+                    i.putExtra("setup_mode", true);
+                    startActivity(i);
+                }
+            });
             v.findViewById(R.id.menu_row_qr).setOnClickListener(new android.view.View.OnClickListener() {
                 @Override public void onClick(android.view.View view) {
                     sheet.dismiss();

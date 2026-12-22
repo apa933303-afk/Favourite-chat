@@ -44,6 +44,19 @@
         android:textStyle="bold" />
 
     <TextView
+        android:id="@+id/menu_row_applock"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginBottom="8dp"
+        android:background="#E8F5E9"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:text="🛡️   App Lock &amp; Panic Wipe PIN"
+        android:textColor="#1B5E20"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <TextView
         android:id="@+id/menu_row_qr"
         android:layout_width="match_parent"
         android:layout_height="50dp"

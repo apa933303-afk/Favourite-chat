@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#073B3A"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="28dp">
+
+    <ImageView
+        android:layout_width="84dp"
+        android:layout_height="84dp"
+        android:src="@drawable/ic_launcher_foreground" />
+
+    <TextView
+        android:id="@+id/lock_title_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Favourite chat Vault"
+        android:textColor="#FFFFFF"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/lock_subtitle_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:gravity="center"
+        android:text="Enter your 4-Digit Security PIN to unlock"
+        android:textColor="#80CBC4"
+        android:textSize="13sp" />
+
+    <EditText
+        android:id="@+id/pin_input_main"
+        android:layout_width="220dp"
+        android:layout_height="52dp"
+        android:layout_marginTop="24dp"
+        android:background="@drawable/modern_chat_pill"
+        android:gravity="center"
+        android:hint="••••"
+        android:inputType="numberPassword"
+        android:letterSpacing="0.4"
+        android:maxLength="4"
+        android:textColor="#073B3A"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+
+    <EditText
+        android:id="@+id/pin_input_panic"
+        android:layout_width="220dp"
+        android:layout_height="52dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/modern_chat_pill"
+        android:gravity="center"
+        android:hint="Panic PIN (Optional)"
+        android:inputType="numberPassword"
+        android:maxLength="4"
+        android:textColor="#C62828"
+        android:textSize="16sp"
+        android:visibility="gone" />
+
+    <Button
+        android:id="@+id/btn_unlock_or_save"
+        android:layout_width="220dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/btn_emerald_pill"
+        android:text="Unlock Vault"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <Button
+        android:id="@+id/btn_disable_lock"
+        android:layout_width="220dp"
+        android:layout_height="42dp"
+        android:layout_marginTop="10dp"
+        android:background="@android:color/transparent"
+        android:text="Disable App Lock"
+        android:textAllCaps="false"
+        android:textColor="#FFCDD2"
+        android:textSize="13sp"
+        android:visibility="gone" />
+
+</LinearLayout>
