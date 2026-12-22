@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "68961459010",
+    "firebase_url": "https://favourite-chat-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "favourite-chat",
+    "storage_bucket": "favourite-chat.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:68961459010:android:f4c54c4fcd1ffeb55106db",
+        "android_client_info": {
+          "package_name": "com.favouritechat.messenger"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBodilRM4A68uZCe_jhxQXkLdwOvG1aO0g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
