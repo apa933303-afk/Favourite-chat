@@ -110,6 +110,8 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
 
                 messageViewHolder.senderMessageText.setBackgroundResource(R.drawable.sender_messages_layout);
                 messageViewHolder.senderMessageText.setTextColor(Color.BLACK);
+                messageViewHolder.senderMessageText.setTextIsSelectable(false);
+                messageViewHolder.senderMessageText.setLongClickable(false);
                 messageViewHolder.senderMessageText.setText(CryptoHelper.decrypt(messages.getMessage(), messages.getFrom(), messages.getTo()) + "\n \n" + messages.getTime() + " - " + messages.getDate());
             } else {
                 messageViewHolder.receiverProfileImage.setVisibility(View.VISIBLE);
@@ -117,6 +119,8 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
 
                 messageViewHolder.receiverMessageText.setBackgroundResource(R.drawable.receiver_messages_layout);
                 messageViewHolder.receiverMessageText.setTextColor(Color.BLACK);
+                messageViewHolder.receiverMessageText.setTextIsSelectable(false);
+                messageViewHolder.receiverMessageText.setLongClickable(false);
                 messageViewHolder.receiverMessageText.setText(CryptoHelper.decrypt(messages.getMessage(), messages.getFrom(), messages.getTo()) + "\n \n" + messages.getTime() + " - " + messages.getDate());
             }
         } else if (fromMessageType.equals("image")) {
