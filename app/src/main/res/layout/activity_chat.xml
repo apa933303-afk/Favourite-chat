@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/chat_root_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FFFDF5">
@@ -13,12 +14,24 @@
         android:background="@drawable/golden_profile_header"
         app:contentInsetStartWithNavigation="0dp" />
 
+    <TextView
+        android:id="@+id/chat_translate_bar"
+        android:layout_width="match_parent"
+        android:layout_height="32dp"
+        android:layout_below="@id/chat_toolbar"
+        android:background="#FFF8E1"
+        android:gravity="center"
+        android:text="🌐 Translate Messages (Tap to Toggle Hindi / English)"
+        android:textColor="#3E2723"
+        android:textSize="11sp"
+        android:textStyle="bold" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/private_messages_list_of_users"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_above="@+id/chat_magic_bar"
-        android:layout_below="@id/chat_toolbar"
+        android:layout_below="@id/chat_translate_bar"
         android:padding="8dp" />
 
     <HorizontalScrollView
@@ -63,8 +76,7 @@
             android:layout_width="42dp"
             android:layout_height="42dp"
             android:background="@drawable/drawer_gold_circle"
-            android:src="@drawable/ic_chat_attach"
-            android:tint="#1A1200" />
+            android:src="@drawable/ic_chat_attach" />
 
         <EditText
             android:id="@+id/input_message"
@@ -75,6 +87,7 @@
             android:layout_weight="1"
             android:background="@drawable/tg_search_pill"
             android:hint="Write encrypted message..."
+            android:imeOptions="actionSend"
             android:maxLines="4"
             android:paddingStart="16dp"
             android:paddingTop="10dp"

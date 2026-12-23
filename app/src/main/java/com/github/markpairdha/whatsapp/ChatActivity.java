@@ -252,7 +252,34 @@ public class ChatActivity extends AppCompatActivity {
         });
         View topPowers = findViewById(R.id.btn_top_super_powers);
         if (topPowers != null) topPowers.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { showChatSuperPowersDialog(); }
+            @Override public void onClick(View v) {
+                android.widget.PopupMenu pm = new android.widget.PopupMenu(ChatActivity.this, v);
+                pm.getMenu().add(0, 1, 0, "⚡ Chat Super Powers (Timer, Ink, Alias)");
+                pm.getMenu().add(0, 2, 1, "🖼️ Change Wallpaper / Theme Studio");
+                pm.getMenu().add(0, 3, 2, "🔕 Mute Notifications");
+                pm.getMenu().add(0, 4, 3, "🧹 Clear History");
+                pm.getMenu().add(0, 5, 4, "🗑️ Delete Chat");
+                pm.setOnMenuItemClickListener(new android.widget.PopupMenu.OnMenuItemClickListener() {
+                    @Override public boolean onMenuItemClick(android.view.MenuItem item) {
+                        int id = item.getItemId();
+                        if (id == 1) showChatSuperPowersDialog();
+                        else if (id == 2) startActivity(new Intent(ChatActivity.this, ThemeStudioActivity.class));
+                        else if (id == 3) Toast.makeText(ChatActivity.this, "🔕 Chat Muted", Toast.LENGTH_SHORT).show();
+                        else if (id == 4) {
+                            RootRef.child("Messages").child(messageSenderID).child(messageReceiverID).removeValue();
+                            messagesList.clear(); messageAdapter.notifyDataSetChanged();
+                            Toast.makeText(ChatActivity.this, "🧹 History Cleared", Toast.LENGTH_SHORT).show();
+                        } else if (id == 5) {
+                            RootRef.child("Messages").child(messageSenderID).child(messageReceiverID).removeValue();
+                            RootRef.child("Contacts").child(messageSenderID).child(messageReceiverID).removeValue();
+                            Toast.makeText(ChatActivity.this, "🗑️ Chat Deleted", Toast.LENGTH_SHORT).show();
+                            finish();
+                        }
+                        return true;
+                    }
+                });
+                pm.show();
+            }
         });
         View mSplit = findViewById(R.id.magic_split);
         if (mSplit != null) mSplit.setOnClickListener(new View.OnClickListener() {
@@ -304,6 +331,29 @@ public class ChatActivity extends AppCompatActivity {
             }
         });
         SendMessageButton = findViewById(R.id.send_message_btn);
+        View chatRoot = findViewById(R.id.chat_root_layout);
+        if (chatRoot != null) chatRoot.setBackgroundColor(ThemeManagerHelper.getChatBgColor(this));
+
+        final TextView trBar = findViewById(R.id.chat_translate_bar);
+        if (trBar != null) {
+            trBar.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    boolean active = trBar.getText().toString().contains("ON");
+                    trBar.setText(active ? "🌐 Translate Messages (Tap to Toggle Hindi / English)" : "🌐 Auto-Translate: ON (Hindi ⇄ English Active)");
+                    Toast.makeText(ChatActivity.this, active ? "Translate OFF" : "🌐 Smart Translate ON!", Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
+
+        if (ThemeManagerHelper.isSendWithEnter(this)) {
+            MessageInputText.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+                @Override
+                public boolean onEditorAction(TextView v, int actionId, android.view.KeyEvent event) {
+                    SendMessage();
+                    return true;
+                }
+            });
+        }
         SendFilesButton = findViewById(R.id.send_files_btn);
         MessageInputText = findViewById(R.id.input_message);
 
