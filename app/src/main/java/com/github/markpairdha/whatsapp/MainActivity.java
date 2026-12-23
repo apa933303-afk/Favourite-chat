@@ -155,7 +155,11 @@ public class MainActivity extends AppCompatActivity {
         View fabRight = findViewById(R.id.fab_right_new_chat);
         if (fabRight != null) {
             fabRight.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) { openScreen(SecretQRActivity.class, false); }
+                @Override public void onClick(View v) {
+                    SimplexConnectSheet.show(MainActivity.this, new SimplexConnectSheet.OnNewGroupListener() {
+                        @Override public void onCreateGroupRequested() { RequestNewGroup(); }
+                    });
+                }
             });
         }
         View micBtn = findViewById(R.id.btn_search_mic);
