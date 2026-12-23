@@ -92,7 +92,7 @@ public class EncryptedCallActivity extends AppCompatActivity implements WebRTCSi
         myUid = getIntent().getStringExtra("my_uid");
         peerUid = getIntent().getStringExtra("peer_uid");
         peerName = getIntent().getStringExtra("peer_name");
-        callType = getIntent().getStringExtra("call_type");
+        callType = "audio";
         isIncoming = getIntent().getBooleanExtra("is_incoming", false);
 
         if (myUid == null || peerUid == null) { finish(); return; }
