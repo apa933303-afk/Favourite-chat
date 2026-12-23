@@ -67,7 +67,7 @@ public class MainActivity extends AppCompatActivity {
         drawerLayout = findViewById(R.id.drawer_layout);
         ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(
                 this, drawerLayout, mToolbar, R.string.app_name, R.string.app_name);
-        toggle.getDrawerArrowDrawable().setColor(0xFF00A884);
+        toggle.getDrawerArrowDrawable().setColor(0xFF1A1200);
         drawerLayout.addDrawerListener(toggle);
         toggle.syncState();
 
