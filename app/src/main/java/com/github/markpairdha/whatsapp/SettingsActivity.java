@@ -52,6 +52,7 @@ public class SettingsActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_settings);
+        FontStyleHelper.applyUniformStyle(this, getWindow().getDecorView());
 
         mAuth = FirebaseAuth.getInstance();
         currentUserID = (mAuth.getCurrentUser() != null ? mAuth.getCurrentUser().getUid() : "");

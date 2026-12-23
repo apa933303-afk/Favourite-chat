@@ -91,29 +91,37 @@ public class MainActivity extends AppCompatActivity {
         myTabLayout.setupWithViewPager(myViewPager);
 
         bindAllClicksSafely();
+        View accSecBtn = findViewById(R.id.drawer_account_security);
+        if (accSecBtn != null) accSecBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                drawerLayout.closeDrawer(GravityCompat.START);
+                openScreen(AccountSecurityActivity.class, false);
+            }
+        });
+        FontStyleHelper.applyUniformStyle(this, getWindow().getDecorView());
         View cgBtn = findViewById(R.id.drawer_creator_grid);
         if (cgBtn != null) cgBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 drawerLayout.closeDrawer(GravityCompat.START);
-                openScreen(ProfileReelsActivity.class, false);
+                openScreen(AccountSecurityActivity.class, false);
             }
         });
         View tabStories = findViewById(R.id.tab_pill_stories);
         if (tabStories != null) tabStories.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { openScreen(StoriesFeedActivity.class, false); }
+            @Override public void onClick(View v) { openScreen(AccountSecurityActivity.class, false); }
         });
         View shBtn = findViewById(R.id.drawer_stories_hub);
         if (shBtn != null) shBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 drawerLayout.closeDrawer(GravityCompat.START);
-                openScreen(StoriesFeedActivity.class, false);
+                openScreen(AccountSecurityActivity.class, false);
             }
         });
         View pcBtn = findViewById(R.id.drawer_pro_camera);
         if (pcBtn != null) pcBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 drawerLayout.closeDrawer(GravityCompat.START);
-                openScreen(StoryCameraActivity.class, false);
+                openScreen(AccountSecurityActivity.class, false);
             }
         });
         View tsBtn = findViewById(R.id.drawer_theme_studio);
@@ -127,7 +135,7 @@ public class MainActivity extends AppCompatActivity {
         if (devBtn != null) devBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 drawerLayout.closeDrawer(GravityCompat.START);
-                openScreen(DevicesActivity.class, false);
+                openScreen(AccountSecurityActivity.class, false);
             }
         });
         View pvBtn = findViewById(R.id.drawer_pass_vault);
@@ -181,7 +189,7 @@ public class MainActivity extends AppCompatActivity {
             shk.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
                     drawerLayout.closeDrawer(GravityCompat.START);
-                    openScreen(ShakeConnectActivity.class, false);
+                    openScreen(AccountSecurityActivity.class, false);
                 }
             });
         }
@@ -203,7 +211,7 @@ public class MainActivity extends AppCompatActivity {
         }
         View cChan = findViewById(R.id.chip_channels);
         if (cChan != null) cChan.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { openScreen(ChannelsActivity.class, false); }
+            @Override public void onClick(View v) { openScreen(AccountSecurityActivity.class, false); }
         });
         View instantLockBtn = findViewById(R.id.btn_header_instant_lock);
         if (instantLockBtn != null) {
