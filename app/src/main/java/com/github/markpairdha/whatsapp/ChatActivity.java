@@ -137,42 +137,55 @@ public class ChatActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 AttachmentSheetHelper.showTelegramSheet(ChatActivity.this, new AttachmentSheetHelper.AttachmentCallback() {
+                    @Override public void onOpenCamera() {
+                        if (ContextCompat.checkSelfPermission(ChatActivity.this, android.Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+                            ActivityCompat.requestPermissions(ChatActivity.this, new String[]{android.Manifest.permission.CAMERA}, 701);
+                            return;
+                        }
+                        checker = "camera";
+                        Intent camIntent = new Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE);
+                        startActivityForResult(camIntent, 444);
+                    }
                     @Override public void onPickImage() {
                         checker = "image";
                         Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
                         intent.setType("image/*");
-                        startActivityForResult(Intent.createChooser(intent, "Select Image"), 443);
+                        startActivityForResult(Intent.createChooser(intent, "Select Encrypted Photo"), 443);
                     }
-                    @Override public void onPickViewOnce() {
-                        checker = "view_once";
+                    @Override public void onPickVideo() {
+                        checker = "video";
                         Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
-                        intent.setType("image/*");
-                        startActivityForResult(Intent.createChooser(intent, "Select View Once Image"), 443);
+                        intent.setType("video/*");
+                        startActivityForResult(Intent.createChooser(intent, "Select Encrypted Video"), 443);
+                    }
+                    @Override public void onRecordVoice() {
+                        if (ContextCompat.checkSelfPermission(ChatActivity.this, android.Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                            ActivityCompat.requestPermissions(ChatActivity.this, new String[]{android.Manifest.permission.RECORD_AUDIO}, 301);
+                        } else {
+                            GhostWalkieHelper.toggleWalkieTalkie(ChatActivity.this, messageSenderID, messageReceiverID);
+                        }
                     }
                     @Override public void onPickPdf() {
                         checker = "pdf";
                         Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
                         intent.setType("application/pdf");
-                        startActivityForResult(Intent.createChooser(intent, "Select PDF File"), 443);
+                        startActivityForResult(Intent.createChooser(intent, "Select Encrypted Document"), 443);
                     }
-                    @Override public void onPickAudio() {
-                        checker = "audio";
-                        Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
-                        intent.setType("audio/*");
-                        startActivityForResult(Intent.createChooser(intent, "Select Music / Audio"), 443);
-                    }
-                    @Override public void onSendLocation() {
-                        MessageInputText.setText("📍 LIVE LOCATION PIN:\n🛡️ Encrypted Coordinates • Shared via Hello Messenger");
-                        SendMessage();
-                    }
-                    @Override public void onSendContact() {
-                        String myName = getSharedPreferences("FavChatPrefs", MODE_PRIVATE).getString("saved_main_name", "Hello User");
-                        MessageInputText.setText("👤 VERIFIED CONTACT CARD:\n👑 " + myName + "\n🔑 ID: " + messageSenderID.substring(0, Math.min(8, messageSenderID.length())));
-                        SendMessage();
-                    }
-                    @Override public void onOpenChecklist() {
-                        MessageInputText.setText("☑️ SHARED CHECKLIST:\n☐ ");
-                        MessageInputText.setSelection(MessageInputText.getText().length());
+                    @Override public void onSendEncryptedLink() {
+                        final EditText linkEt = new EditText(ChatActivity.this);
+                        linkEt.setHint("Paste https:// link to encrypt & send...");
+                        new AlertDialog.Builder(ChatActivity.this)
+                            .setTitle("🔗 Send Encrypted Link")
+                            .setView(linkEt)
+                            .setPositiveButton("Encrypt & Send", new DialogInterface.OnClickListener() {
+                                @Override public void onClick(DialogInterface d, int w) {
+                                    String url = linkEt.getText().toString().trim();
+                                    if (!url.isEmpty()) {
+                                        MessageInputText.setText("🔗 " + url);
+                                        SendMessage();
+                                    }
+                                }
+                            }).setNegativeButton("Cancel", null).show();
                     }
                 });
             }
@@ -355,6 +368,7 @@ public class ChatActivity extends AppCompatActivity {
         });
         SendMessageButton = findViewById(R.id.send_message_btn);
         View chatRoot = findViewById(R.id.chat_root_layout);
+        FontStyleHelper.applyUniformStyle(this, chatRoot);
         if (chatRoot != null) chatRoot.setBackgroundColor(ThemeManagerHelper.getChatBgColor(this));
 
         final TextView trBar = findViewById(R.id.chat_translate_bar);
@@ -513,6 +527,33 @@ public class ChatActivity extends AppCompatActivity {
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
+        if (requestCode == 444 && resultCode == RESULT_OK && data != null && data.getExtras() != null) {
+            android.graphics.Bitmap photo = (android.graphics.Bitmap) data.getExtras().get("data");
+            if (photo != null) {
+                java.io.ByteArrayOutputStream baos = new java.io.ByteArrayOutputStream();
+                photo.compress(android.graphics.Bitmap.CompressFormat.JPEG, 78, baos);
+                String b64 = "BASE64:" + android.util.Base64.encodeToString(baos.toByteArray(), android.util.Base64.NO_WRAP);
+                String messageSenderRef = "Messages/" + messageSenderID + "/" + messageReceiverID;
+                String messageReceiverRef = "Messages/" + messageReceiverID + "/" + messageSenderID;
+                String messagePushID = RootRef.child("Messages").child(messageSenderID).child(messageReceiverID).push().getKey();
+
+                Map<String, Object> messageTextBody = new HashMap<>();
+                messageTextBody.put("message", b64);
+                messageTextBody.put("name", "camera.jpg");
+                messageTextBody.put("type", "image");
+                messageTextBody.put("from", messageSenderID);
+                messageTextBody.put("to", messageReceiverID);
+                messageTextBody.put("messageID", messagePushID);
+                messageTextBody.put("time", saveCurrentTime);
+                messageTextBody.put("date", saveCurrentDate);
+
+                Map<String, Object> details = new HashMap<>();
+                details.put(messageSenderRef + "/" + messagePushID, messageTextBody);
+                details.put(messageReceiverRef + "/" + messagePushID, messageTextBody);
+                RootRef.updateChildren(details);
+                return;
+            }
+        }
         if (requestCode == 443 && resultCode == RESULT_OK && data != null && data.getData() != null) {
             loadingBar.setTitle("Sending File");
             loadingBar.setMessage("Please wait, encrypting & sending...");
@@ -724,6 +765,7 @@ public class ChatActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         View chatRoot = findViewById(R.id.chat_root_layout);
+        FontStyleHelper.applyUniformStyle(this, chatRoot);
         if (chatRoot != null) chatRoot.setBackgroundColor(ThemeManagerHelper.getChatBgColor(this));
         if (messageAdapter != null) messageAdapter.notifyDataSetChanged();
 

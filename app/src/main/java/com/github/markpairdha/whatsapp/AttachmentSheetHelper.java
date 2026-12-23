@@ -13,13 +13,12 @@ import com.google.android.material.bottomsheet.BottomSheetDialog;
 public class AttachmentSheetHelper {
 
     public interface AttachmentCallback {
+        void onOpenCamera();
         void onPickImage();
-        void onPickViewOnce();
+        void onPickVideo();
         void onPickPdf();
-        void onPickAudio();
-        void onSendLocation();
-        void onSendContact();
-        void onOpenChecklist();
+        void onRecordVoice();
+        void onSendEncryptedLink();
     }
 
     public static void showTelegramSheet(final Activity act, final AttachmentCallback cb) {
@@ -34,16 +33,16 @@ public class AttachmentSheetHelper {
         handle.setBackgroundColor(0xFFFFB300);
         LinearLayout.LayoutParams hLp = new LinearLayout.LayoutParams(110, 10);
         hLp.gravity = Gravity.CENTER_HORIZONTAL;
-        hLp.setMargins(0, 0, 0, 24);
+        hLp.setMargins(0, 0, 0, 20);
         handle.setLayoutParams(hLp);
         root.addView(handle);
 
         TextView heading = new TextView(act);
-        heading.setText("👑 Send Encrypted Media & Tools");
+        heading.setText("🔐 Send 100% End-to-End Encrypted Media");
         heading.setTextColor(0xFF1A1200);
-        heading.setTextSize(17f);
+        heading.setTextSize(16f);
         heading.setTypeface(null, android.graphics.Typeface.BOLD);
-        heading.setPadding(12, 0, 12, 24);
+        heading.setPadding(12, 0, 12, 20);
         root.addView(heading);
 
         HorizontalScrollView hsv = new HorizontalScrollView(act);
@@ -53,13 +52,12 @@ public class AttachmentSheetHelper {
         row.setOrientation(LinearLayout.HORIZONTAL);
 
         String[][] items = {
+            {"📷", "Camera"},
             {"🖼️", "Gallery"},
-            {"👁️", "View Once"},
+            {"🎥", "Video"},
+            {"🎙️", "Voice"},
             {"📄", "File / PDF"},
-            {"📍", "Location"},
-            {"👤", "Contact"},
-            {"🎵", "Music"},
-            {"☑️", "Checklist"}
+            {"🔗", "Link"}
         };
 
         for (int i = 0; i < items.length; i++) {
@@ -67,14 +65,14 @@ public class AttachmentSheetHelper {
             LinearLayout cell = new LinearLayout(act);
             cell.setOrientation(LinearLayout.VERTICAL);
             cell.setGravity(Gravity.CENTER);
-            cell.setPadding(28, 16, 28, 16);
+            cell.setPadding(24, 14, 24, 14);
 
             TextView circle = new TextView(act);
             circle.setText(items[i][0]);
             circle.setTextSize(22f);
             circle.setGravity(Gravity.CENTER);
             circle.setBackgroundResource(R.drawable.drawer_gold_circle);
-            cell.addView(circle, new LinearLayout.LayoutParams(115, 115));
+            cell.addView(circle, new LinearLayout.LayoutParams(118, 118));
 
             TextView lbl = new TextView(act);
             lbl.setText(items[i][1]);
@@ -89,13 +87,12 @@ public class AttachmentSheetHelper {
                     HapticHelper.tick(act);
                     sheet.dismiss();
                     if (cb == null) return;
-                    if (idx == 0) cb.onPickImage();
-                    else if (idx == 1) cb.onPickViewOnce();
-                    else if (idx == 2) cb.onPickPdf();
-                    else if (idx == 3) cb.onSendLocation();
-                    else if (idx == 4) cb.onSendContact();
-                    else if (idx == 5) cb.onPickAudio();
-                    else if (idx == 6) cb.onOpenChecklist();
+                    if (idx == 0) cb.onOpenCamera();
+                    else if (idx == 1) cb.onPickImage();
+                    else if (idx == 2) cb.onPickVideo();
+                    else if (idx == 3) cb.onRecordVoice();
+                    else if (idx == 4) cb.onPickPdf();
+                    else if (idx == 5) cb.onSendEncryptedLink();
                 }
             });
             row.addView(cell);
@@ -103,6 +100,7 @@ public class AttachmentSheetHelper {
 
         hsv.addView(row);
         root.addView(hsv);
+        FontStyleHelper.applyUniformStyle(act, root);
         sheet.setContentView(root);
         sheet.show();
     }

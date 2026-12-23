@@ -293,6 +293,7 @@ public class GroupChatActivity extends AppCompatActivity {
 
         root.addView(inputBar);
         setContentView(root);
+        FontStyleHelper.applyUniformStyle(this, root);
 
         UsersRef.child(currentUserID).addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
@@ -360,7 +361,8 @@ public class GroupChatActivity extends AppCompatActivity {
             public void onChildAdded(@NonNull DataSnapshot ds, @Nullable String s) {
                 if (!ds.exists()) return;
                 String name = ds.child("name").getValue(String.class);
-                String msg = ds.child("message").getValue(String.class);
+                String rawEnc = ds.child("message").getValue(String.class);
+                String msg = rawEnc != null ? CryptoHelper.decrypt(rawEnc, currentGroupName, "HELLO_E2E_GROUP") : null;
                 String time = ds.child("time").getValue(String.class);
                 String uid = ds.child("uid").getValue(String.class);
                 String badge = ds.child("badge").getValue(String.class);
@@ -595,7 +597,7 @@ public class GroupChatActivity extends AppCompatActivity {
         map.put("uid", currentUserID);
         map.put("name", senderDisplay);
         map.put("badge", isGroupMasked ? "🎭 MASKED" : myCustomBadge);
-        map.put("message", message);
+        map.put("message", CryptoHelper.encrypt(message, currentGroupName, "HELLO_E2E_GROUP"));
         map.put("date", new SimpleDateFormat("MMM dd, yyyy").format(cal.getTime()));
         map.put("time", new SimpleDateFormat("hh:mm a").format(cal.getTime()));
         GroupNameRef.child(key).updateChildren(map);
