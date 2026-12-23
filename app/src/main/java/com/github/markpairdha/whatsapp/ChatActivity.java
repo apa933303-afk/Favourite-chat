@@ -237,6 +237,17 @@ public class ChatActivity extends AppCompatActivity {
         if (topPowers != null) topPowers.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { showChatSuperPowersDialog(); }
         });
+        View mSplit = findViewById(R.id.magic_split);
+        if (mSplit != null) mSplit.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                SplitExpenseHelper.showSplitDialog(ChatActivity.this, messageReceiverName, new SplitExpenseHelper.OnExpenseReadyListener() {
+                    @Override public void onExpenseFormatted(String card) {
+                        MessageInputText.setText(card);
+                        SendMessage();
+                    }
+                });
+            }
+        });
         View mWalkie = findViewById(R.id.magic_walkie);
         if (mWalkie != null) mWalkie.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
