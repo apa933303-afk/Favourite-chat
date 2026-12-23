@@ -198,16 +198,18 @@
             android:layout_below="@id/pinned_saved_vault_card"
             android:layout_marginTop="6dp" />
 
-        <!-- Bottom Bar with Center Golden Action Orb (Just like your 3rd image!) -->
+        <!-- Bottom Golden Wave Dock with Center Pencil Orb (Exact match to image_LB-ueJ) -->
         <LinearLayout
             android:id="@+id/tg_bottom_dock"
             android:layout_width="match_parent"
-            android:layout_height="68dp"
+            android:layout_height="72dp"
             android:layout_alignParentBottom="true"
-            android:background="#FFFFFF"
-            android:elevation="12dp"
+            android:background="@drawable/golden_wave_dock"
+            android:elevation="14dp"
             android:gravity="center"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp">
 
             <LinearLayout
                 android:id="@+id/dock_chats"
@@ -217,10 +219,10 @@
                 android:gravity="center"
                 android:orientation="vertical">
                 <ImageView
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
                     android:src="@drawable/ic_vec_chat"
-                    android:tint="#FFB300" />
+                    android:tint="#1A1200" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -239,33 +241,32 @@
                 android:gravity="center"
                 android:orientation="vertical">
                 <ImageView
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
                     android:src="@drawable/ic_vec_shield"
-                    android:tint="#5D4037" />
+                    android:tint="#3E2723" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Vault PIN"
-                    android:textColor="#5D4037"
+                    android:text="Vault"
+                    android:textColor="#3E2723"
                     android:textSize="11sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Center Golden Action Orb -->
+            <!-- Center Golden Pencil Orb -->
             <LinearLayout
                 android:id="@+id/fab_new_conversation"
-                android:layout_width="58dp"
-                android:layout_height="58dp"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
                 android:background="@drawable/gold_icon_circle"
-                android:elevation="8dp"
+                android:elevation="10dp"
                 android:gravity="center">
                 <ImageView
                     android:layout_width="26dp"
                     android:layout_height="26dp"
-                    android:src="@drawable/ic_vec_send_plane"
-                    android:tint="#1A1200" />
+                    android:src="@drawable/ic_vec_pencil" />
             </LinearLayout>
 
             <LinearLayout
@@ -276,16 +277,16 @@
                 android:gravity="center"
                 android:orientation="vertical">
                 <ImageView
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
-                    android:src="@drawable/ic_vec_search"
-                    android:tint="#5D4037" />
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_vec_group"
+                    android:tint="#3E2723" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Invite"
-                    android:textColor="#5D4037"
+                    android:text="Contacts"
+                    android:textColor="#3E2723"
                     android:textSize="11sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -298,16 +299,16 @@
                 android:gravity="center"
                 android:orientation="vertical">
                 <ImageView
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
                     android:src="@drawable/ic_vec_profile"
-                    android:tint="#5D4037" />
+                    android:tint="#3E2723" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="More"
-                    android:textColor="#5D4037"
+                    android:textColor="#3E2723"
                     android:textSize="11sp"
                     android:textStyle="bold" />
             </LinearLayout>
