@@ -1,5 +1,6 @@
 package com.github.markpairdha.whatsapp;
 
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -8,19 +9,17 @@ import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.text.TextUtils;
 import android.view.View;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.FileProvider;
 
-import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -51,8 +50,7 @@ public class SecretQRActivity extends AppCompatActivity {
     private TextView timerText, codeDisplay;
     private EditText friendInviteInput;
     private DatabaseReference rootRef;
-    private String currentUserId;
-    private String activeToken;
+    private String currentUserId, activeToken;
     private Bitmap currentQrBitmap;
     private CountDownTimer countDownTimer;
 
@@ -66,45 +64,42 @@ public class SecretQRActivity extends AppCompatActivity {
         codeDisplay = findViewById(R.id.invite_code_display);
         friendInviteInput = findViewById(R.id.input_friend_invite);
 
-        currentUserId = (FirebaseAuth.getInstance().getCurrentUser() != null ? FirebaseAuth.getInstance().getCurrentUser().getUid() : "");
+        currentUserId = SafeSessionHelper.getUid();
         rootRef = FirebaseDatabase.getInstance().getReference();
 
         generateOneTimeInvite();
 
         findViewById(R.id.btn_refresh_qr).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
+                HapticHelper.tick(SecretQRActivity.this);
                 destroyCurrentToken();
                 generateOneTimeInvite();
             }
         });
 
-        // Share ONLY clean invite link (no extra clutter!)
         findViewById(R.id.btn_share_invite).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 if (activeToken == null) return;
+                HapticHelper.tick(SecretQRActivity.this);
                 String cleanLink = "https://hellomessenger.app" + activeToken;
                 Intent share = new Intent(Intent.ACTION_SEND);
                 share.setType("text/plain");
                 share.putExtra(Intent.EXTRA_TEXT, cleanLink);
-                startActivity(Intent.createChooser(share, "Share Invite Link"));
+                startActivity(Intent.createChooser(share, "Share Clean Link"));
             }
         });
 
-        // Tap QR image itself to share QR photo directly!
         qrImageView.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                shareQrImage();
-            }
+            @Override public void onClick(View v) { shareQrImage(); }
         });
 
-        // Portrait locked camera scanner
         findViewById(R.id.btn_scan_qr).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                CharSequence[] scanChoices = {"📷 Scan with Camera (Straight)", "🖼️ Pick QR Image from Gallery", "📤 Share QR Image"};
-                new androidx.appcompat.app.AlertDialog.Builder(SecretQRActivity.this)
+                CharSequence[] scanChoices = {"📷 Straight Camera Scan", "🖼️ Scan QR from Gallery", "📤 Share QR Image"};
+                new AlertDialog.Builder(SecretQRActivity.this)
                     .setTitle("QR Code Options")
-                    .setItems(scanChoices, new android.content.DialogInterface.OnClickListener() {
-                        @Override public void onClick(android.content.DialogInterface d, int w) {
+                    .setItems(scanChoices, new DialogInterface.OnClickListener() {
+                        @Override public void onClick(DialogInterface d, int w) {
                             if (w == 0) {
                                 IntentIntegrator integrator = new IntentIntegrator(SecretQRActivity.this);
                                 integrator.setCaptureActivity(CaptureActivity.class);
@@ -151,7 +146,7 @@ public class SecretQRActivity extends AppCompatActivity {
             shareImg.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             startActivity(Intent.createChooser(shareImg, "Share QR Image"));
         } catch (Exception e) {
-            Toast.makeText(this, "Unable to share QR image", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Share Error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -185,8 +180,8 @@ public class SecretQRActivity extends AppCompatActivity {
         if (countDownTimer != null) countDownTimer.cancel();
         countDownTimer = new CountDownTimer(5 * 60 * 1000, 1000) {
             @Override
-            public void onTick(long millisUntilFinished) {
-                long sec = millisUntilFinished / 1000;
+            public void onTick(long ms) {
+                long sec = ms / 1000;
                 timerText.setText(String.format(Locale.getDefault(), "Expires in: %02d:%02d  (Tap QR to Share Image)", sec / 60, sec % 60));
             }
             @Override
@@ -221,11 +216,10 @@ public class SecretQRActivity extends AppCompatActivity {
                     extractAndConnect(result.getText());
                 }
             } catch (Exception e) {
-                Toast.makeText(this, "No valid QR code found in selected image", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "No valid QR found in gallery image", Toast.LENGTH_SHORT).show();
             }
             return;
         }
-
         IntentResult result = IntentIntegrator.parseActivityResult(requestCode, resultCode, data);
         if (result != null && result.getContents() != null) {
             extractAndConnect(result.getContents().trim());
@@ -244,7 +238,6 @@ public class SecretQRActivity extends AppCompatActivity {
                 }
                 String friendUid = snapshot.child("uid").getValue(String.class);
                 Long expiresAt = snapshot.child("expiresAt").getValue(Long.class);
-
                 rootRef.child("OneTimeQR").child(token).removeValue();
 
                 if (friendUid == null || friendUid.equals(currentUserId)) {
@@ -255,15 +248,13 @@ public class SecretQRActivity extends AppCompatActivity {
                     Toast.makeText(SecretQRActivity.this, "Invite Time Expired!", Toast.LENGTH_LONG).show();
                     return;
                 }
-
                 rootRef.child("Contacts").child(currentUserId).child(friendUid).child("Contacts").setValue("Saved");
                 rootRef.child("Contacts").child(friendUid).child(currentUserId).child("Contacts").setValue("Saved");
-
+                HapticHelper.success(SecretQRActivity.this);
                 Toast.makeText(SecretQRActivity.this, "✅ Connected Securely!", Toast.LENGTH_LONG).show();
                 finish();
             }
-            @Override
-            public void onCancelled(@NonNull DatabaseError error) {}
+            @Override public void onCancelled(@NonNull DatabaseError error) {}
         });
     }
 

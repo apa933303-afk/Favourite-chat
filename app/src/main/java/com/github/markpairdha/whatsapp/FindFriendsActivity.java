@@ -20,7 +20,6 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -34,15 +33,8 @@ public class FindFriendsActivity extends AppCompatActivity {
 
     private DatabaseReference rootRef;
     private String myUid;
-    private ArrayList<String> displayList = new ArrayList<>();
-    private ArrayList<String> uidList = new ArrayList<>();
-    private ArrayList<String> rawNameList = new ArrayList<>();
-    private ArrayList<String> imgList = new ArrayList<>();
-
-    private ArrayList<String> allDisplay = new ArrayList<>();
-    private ArrayList<String> allUids = new ArrayList<>();
-    private ArrayList<String> allRawNames = new ArrayList<>();
-    private ArrayList<String> allImgs = new ArrayList<>();
+    private ArrayList<String> displayList = new ArrayList<>(), uidList = new ArrayList<>(), rawNameList = new ArrayList<>(), imgList = new ArrayList<>();
+    private ArrayList<String> allDisplay = new ArrayList<>(), allUids = new ArrayList<>(), allRawNames = new ArrayList<>(), allImgs = new ArrayList<>();
     private ArrayAdapter<String> adapter;
 
     @Override
@@ -66,7 +58,7 @@ public class FindFriendsActivity extends AppCompatActivity {
         header.addView(title);
 
         TextView sub = new TextView(this);
-        sub.setText("Tap any user to connect or start encrypted chat");
+        sub.setText("Tap any user to open Encrypted Chat immediately");
         sub.setTextColor(0xFF3E2723);
         sub.setTextSize(13f);
         header.addView(sub);
@@ -78,8 +70,7 @@ public class FindFriendsActivity extends AppCompatActivity {
         searchEt.setHintTextColor(0xFF8D6E63);
         searchEt.setBackgroundResource(R.drawable.tg_search_pill);
         searchEt.setPadding(36, 26, 36, 26);
-        LinearLayout.LayoutParams sLp = new LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        LinearLayout.LayoutParams sLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         sLp.setMargins(32, 28, 32, 20);
         searchEt.setLayoutParams(sLp);
         root.addView(searchEt);
@@ -102,8 +93,7 @@ public class FindFriendsActivity extends AppCompatActivity {
 
                 TextView badge = new TextView(FindFriendsActivity.this);
                 String rn = rawNameList.get(position);
-                String initial = !rn.isEmpty() ? rn.substring(0, 1).toUpperCase(Locale.ROOT) : "H";
-                badge.setText(initial);
+                badge.setText(!rn.isEmpty() ? rn.substring(0, 1).toUpperCase(Locale.ROOT) : "H");
                 badge.setTextColor(0xFF1A1200);
                 badge.setTextSize(18f);
                 badge.setTypeface(null, android.graphics.Typeface.BOLD);
@@ -124,7 +114,6 @@ public class FindFriendsActivity extends AppCompatActivity {
                 arrow.setTextSize(22f);
                 arrow.setTypeface(null, android.graphics.Typeface.BOLD);
                 card.addView(arrow);
-
                 return card;
             }
         };
@@ -132,16 +121,13 @@ public class FindFriendsActivity extends AppCompatActivity {
         root.addView(listView);
         setContentView(root);
 
-        myUid = (FirebaseAuth.getInstance().getCurrentUser() != null ? FirebaseAuth.getInstance().getCurrentUser().getUid() : "");
+        myUid = SafeSessionHelper.getUid();
         rootRef = FirebaseDatabase.getInstance().getReference();
 
         rootRef.child("Users").addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
-                allDisplay.clear();
-                allUids.clear();
-                allRawNames.clear();
-                allImgs.clear();
+                allDisplay.clear(); allUids.clear(); allRawNames.clear(); allImgs.clear();
                 for (DataSnapshot ds : snapshot.getChildren()) {
                     String uid = ds.getKey();
                     String name = ds.child("name").getValue(String.class);
@@ -175,33 +161,20 @@ public class FindFriendsActivity extends AppCompatActivity {
                 final String targetName = rawNameList.get(position);
                 final String targetImg = imgList.get(position);
 
-                CharSequence[] opts = {"💬 Open Encrypted Chat Now", "➕ Add to Contacts"};
-                new AlertDialog.Builder(FindFriendsActivity.this)
-                    .setTitle(targetName)
-                    .setItems(opts, new DialogInterface.OnClickListener() {
-                        @Override public void onClick(DialogInterface d, int w) {
-                            rootRef.child("Contacts").child(myUid).child(targetUid).child("Contacts").setValue("Saved");
-                            rootRef.child("Contacts").child(targetUid).child(myUid).child("Contacts").setValue("Saved");
-                            if (w == 0) {
-                                Intent chatIntent = new Intent(FindFriendsActivity.this, ChatActivity.class);
-                                chatIntent.putExtra("visit_user_id", targetUid);
-                                chatIntent.putExtra("visit_user_name", targetName);
-                                chatIntent.putExtra("visit_user_image", targetImg);
-                                startActivity(chatIntent);
-                            } else {
-                                Toast.makeText(FindFriendsActivity.this, "✅ Added to Contacts!", Toast.LENGTH_SHORT).show();
-                            }
-                        }
-                    }).show();
+                rootRef.child("Contacts").child(myUid).child(targetUid).child("Contacts").setValue("Saved");
+                rootRef.child("Contacts").child(targetUid).child(myUid).child("Contacts").setValue("Saved");
+
+                Intent chatIntent = new Intent(FindFriendsActivity.this, ChatActivity.class);
+                chatIntent.putExtra("visit_user_id", targetUid);
+                chatIntent.putExtra("visit_user_name", targetName);
+                chatIntent.putExtra("visit_user_image", targetImg);
+                startActivity(chatIntent);
             }
         });
     }
 
     private void filter(String q) {
-        displayList.clear();
-        uidList.clear();
-        rawNameList.clear();
-        imgList.clear();
+        displayList.clear(); uidList.clear(); rawNameList.clear(); imgList.clear();
         for (int i = 0; i < allDisplay.size(); i++) {
             if (q.isEmpty() || allDisplay.get(i).toLowerCase(Locale.ROOT).contains(q)) {
                 displayList.add(allDisplay.get(i));
