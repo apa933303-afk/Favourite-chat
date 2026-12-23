@@ -31,6 +31,11 @@
             </intent-filter>
         </activity>
         <activity android:name=".MainActivity" />
+        <activity android:name=".SavedVaultActivity" android:exported="false" />
+        <activity android:name=".RecoveryActivity" android:exported="false" />
+        <activity android:name=".AppLockActivity" android:exported="false" />
+        <activity android:name=".StorageLimitActivity" android:exported="false" />
+        <activity android:name=".SecretQRActivity" android:exported="false" />
         <activity
             android:name="com.theartofdev.edmodo.cropper.CropImageActivity"
             android:theme="@style/Base.Theme.AppCompat" />
