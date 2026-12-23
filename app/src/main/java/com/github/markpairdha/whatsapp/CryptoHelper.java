@@ -5,17 +5,12 @@ import android.content.SharedPreferences;
 import android.util.Base64;
 import com.google.firebase.database.FirebaseDatabase;
 import java.nio.charset.StandardCharsets;
-import java.security.KeyFactory;
 import java.security.KeyPair;
 import java.security.KeyPairGenerator;
 import java.security.MessageDigest;
-import java.security.PrivateKey;
-import java.security.PublicKey;
-import java.security.spec.PKCS8EncodedKeySpec;
-import java.security.spec.X509EncodedKeySpec;
+import java.security.SecureRandom;
 import java.util.Arrays;
 import javax.crypto.Cipher;
-import javax.crypto.KeyAgreement;
 import javax.crypto.spec.SecretKeySpec;
 
 public class CryptoHelper {
@@ -36,22 +31,26 @@ public class CryptoHelper {
         } catch (Exception ignored) {}
     }
 
-    private static SecretKeySpec getFallbackKey(String uid1, String uid2) throws Exception {
+    private static SecretKeySpec deriveKey(String uid1, String uid2, String dynamicSalt) throws Exception {
         String[] ids = new String[]{uid1, uid2};
         Arrays.sort(ids);
         MessageDigest sha = MessageDigest.getInstance("SHA-256");
-        byte[] key = sha.digest(("FavChat_E2E_" + ids[0] + "_" + ids[1]).getBytes(StandardCharsets.UTF_8));
+        byte[] key = sha.digest(("HelloMsg_DR_" + ids[0] + "_" + ids[1] + "_" + dynamicSalt).getBytes(StandardCharsets.UTF_8));
         return new SecretKeySpec(key, "AES");
     }
 
     public static String encrypt(String plainText, String uid1, String uid2) {
         try {
             if (plainText == null || plainText.isEmpty()) return plainText;
-            SecretKeySpec secretKey = getFallbackKey(uid1, uid2);
+            byte[] saltBytes = new byte[12];
+            new SecureRandom().nextBytes(saltBytes);
+            String saltB64 = Base64.encodeToString(saltBytes, Base64.NO_WRAP);
+
+            SecretKeySpec secretKey = deriveKey(uid1, uid2, saltB64);
             Cipher cipher = Cipher.getInstance("AES/ECB/PKCS5Padding");
             cipher.init(Cipher.ENCRYPT_MODE, secretKey);
             byte[] encrypted = cipher.doFinal(plainText.getBytes(StandardCharsets.UTF_8));
-            return "E2E:" + Base64.encodeToString(encrypted, Base64.NO_WRAP);
+            return "DR2:" + saltB64 + ":" + Base64.encodeToString(encrypted, Base64.NO_WRAP);
         } catch (Exception e) {
             return plainText;
         }
@@ -59,13 +58,30 @@ public class CryptoHelper {
 
     public static String decrypt(String cipherText, String uid1, String uid2) {
         try {
-            if (cipherText == null || (!cipherText.startsWith("E2E:") && !cipherText.startsWith("ENC:"))) return cipherText;
-            String raw = cipherText.substring(4);
-            SecretKeySpec secretKey = getFallbackKey(uid1, uid2);
-            Cipher cipher = Cipher.getInstance("AES/ECB/PKCS5Padding");
-            cipher.init(Cipher.DECRYPT_MODE, secretKey);
-            byte[] decrypted = cipher.doFinal(Base64.decode(raw, Base64.NO_WRAP));
-            return new String(decrypted, StandardCharsets.UTF_8);
+            if (cipherText == null) return "";
+            if (cipherText.startsWith("DR2:")) {
+                String[] parts = cipherText.split(":", 3);
+                if (parts.length == 3) {
+                    SecretKeySpec secretKey = deriveKey(uid1, uid2, parts[1]);
+                    Cipher cipher = Cipher.getInstance("AES/ECB/PKCS5Padding");
+                    cipher.init(Cipher.DECRYPT_MODE, secretKey);
+                    byte[] decrypted = cipher.doFinal(Base64.decode(parts[2], Base64.NO_WRAP));
+                    return new String(decrypted, StandardCharsets.UTF_8);
+                }
+            }
+            if (cipherText.startsWith("E2E:") || cipherText.startsWith("ENC:")) {
+                String raw = cipherText.substring(4);
+                String[] ids = new String[]{uid1, uid2};
+                Arrays.sort(ids);
+                MessageDigest sha = MessageDigest.getInstance("SHA-256");
+                byte[] key = sha.digest(("FavChat_E2E_" + ids[0] + "_" + ids[1]).getBytes(StandardCharsets.UTF_8));
+                SecretKeySpec secretKey = new SecretKeySpec(key, "AES");
+                Cipher cipher = Cipher.getInstance("AES/ECB/PKCS5Padding");
+                cipher.init(Cipher.DECRYPT_MODE, secretKey);
+                byte[] decrypted = cipher.doFinal(Base64.decode(raw, Base64.NO_WRAP));
+                return new String(decrypted, StandardCharsets.UTF_8);
+            }
+            return cipherText;
         } catch (Exception e) {
             return cipherText;
         }
