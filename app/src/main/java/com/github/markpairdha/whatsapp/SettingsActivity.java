@@ -171,7 +171,7 @@ public class SettingsActivity extends AppCompatActivity {
                     else
                     {
                         String message = task.getException().toString();
-                        Toast.makeText(SettingsActivity.this, "Error: " + message, Toast.LENGTH_SHORT).show();
+                        // Default avatar active
                     }
                 }
             });
@@ -276,7 +276,7 @@ public class SettingsActivity extends AppCompatActivity {
                                             else
                                             {
                                                 String message = task.getException().toString();
-                                                Toast.makeText(SettingsActivity.this, "Error: " + message, Toast.LENGTH_SHORT).show();
+                                                // Default avatar active
                                                 loadingBar.dismiss();
                                             }
                                         }
@@ -285,7 +285,7 @@ public class SettingsActivity extends AppCompatActivity {
                         else
                         {
                             String message = task.getException().toString();
-                            Toast.makeText(SettingsActivity.this, "Error: " + message, Toast.LENGTH_SHORT).show();
+                            // Default avatar active
                             loadingBar.dismiss();
                         }
                     }

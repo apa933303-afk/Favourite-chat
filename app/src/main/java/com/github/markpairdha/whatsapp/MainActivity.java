@@ -91,6 +91,38 @@ public class MainActivity extends AppCompatActivity {
         myTabLayout.setupWithViewPager(myViewPager);
 
         bindAllClicksSafely();
+        View dCalc = findViewById(R.id.drawer_decoy_calc);
+        if (dCalc != null) {
+            dCalc.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    drawerLayout.closeDrawer(GravityCompat.START);
+                    final android.content.SharedPreferences sp = getSharedPreferences("FavChatPrefs", MODE_PRIVATE);
+                    boolean cur = sp.getBoolean("decoy_calc_enabled", false);
+                    final EditText pinEt = new EditText(MainActivity.this);
+                    pinEt.setHint("Set 4-digit secret code (Default: 1234)");
+                    pinEt.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+                    new AlertDialog.Builder(MainActivity.this)
+                        .setTitle(cur ? "🧮 Decoy Calculator is ON" : "🧮 Enable Decoy Calculator")
+                        .setMessage("App खोलने पर पहले असली Calculator दिखेगा। अपना गुप्त कोड लिखकर '=' दबाते ही Hello Messenger खुल जाएगा!")
+                        .setView(pinEt)
+                        .setPositiveButton("Turn ON", new DialogInterface.OnClickListener() {
+                            @Override public void onClick(DialogInterface d, int w) {
+                                String code = pinEt.getText().toString().trim();
+                                if (code.isEmpty()) code = "1234";
+                                sp.edit().putBoolean("decoy_calc_enabled", true).putString("decoy_calc_pin", code).apply();
+                                Toast.makeText(MainActivity.this, "✅ Decoy Calculator ON! Secret Code: " + code + "=", Toast.LENGTH_LONG).show();
+                            }
+                        })
+                        .setNegativeButton("Turn OFF", new DialogInterface.OnClickListener() {
+                            @Override public void onClick(DialogInterface d, int w) {
+                                sp.edit().putBoolean("decoy_calc_enabled", false).apply();
+                                Toast.makeText(MainActivity.this, "Decoy Calculator OFF", Toast.LENGTH_SHORT).show();
+                            }
+                        })
+                        .show();
+                }
+            });
+        }
         View shk = findViewById(R.id.drawer_shake);
         if (shk != null) {
             shk.setOnClickListener(new View.OnClickListener() {

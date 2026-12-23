@@ -168,6 +168,23 @@ public class ChatActivity extends AppCompatActivity
                                         }
                                     }, 15000);
                                 }
+                            } else if (w == 5) {
+                                final EditText todoEt = new EditText(ChatActivity.this);
+                                todoEt.setHint("Eg. 1. Ticket book, 2. Hotel confirm");
+                                new AlertDialog.Builder(ChatActivity.this)
+                                    .setTitle("☑️ Send Shared Encrypted Checklist")
+                                    .setView(todoEt)
+                                    .setPositiveButton("Send Checklist", new DialogInterface.OnClickListener() {
+                                        @Override public void onClick(DialogInterface d, int whichBtn) {
+                                            String item = todoEt.getText().toString().trim();
+                                            if (!TextUtils.isEmpty(item)) {
+                                                MessageInputText.setText("☑️ SHARED CHECKLIST:\n☐ " + item);
+                                                SendMessage();
+                                            }
+                                        }
+                                    })
+                                    .setNegativeButton("Cancel", null)
+                                    .show();
                             }
                         }
                     }).show();

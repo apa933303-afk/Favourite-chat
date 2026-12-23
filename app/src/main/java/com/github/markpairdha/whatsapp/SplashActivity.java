@@ -19,7 +19,13 @@ public class SplashActivity extends AppCompatActivity {
                 if (locked) {
                     startActivity(new Intent(SplashActivity.this, AppLockActivity.class));
                 } else {
-                    startActivity(new Intent(SplashActivity.this, MainActivity.class));
+                            boolean decoyOn = getSharedPreferences("FavChatPrefs", MODE_PRIVATE).getBoolean("decoy_calc_enabled", false);
+        if (decoyOn) {
+            startActivity(new Intent(SplashActivity.this, CalculatorDecoyActivity.class));
+            finish();
+            return;
+        }
+                startActivity(new Intent(SplashActivity.this, MainActivity.class));
                 }
                 finish();
             }
