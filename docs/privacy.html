@@ -3,27 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello Messenger • Privacy Policy & Data Safety</title>
+  <title>Hello Messenger • Privacy Policy, Data Safety & Terms</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #F2F2F7; color: #111; margin: 0; padding: 24px; }
-    .card { max-width: 720px; margin: 0 auto; background: #FFF; border-radius: 16px; padding: 28px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #F2F2F7; color: #111; margin: 0; padding: 20px; }
+    .card { max-width: 760px; margin: 0 auto; background: #FFF; border-radius: 16px; padding: 28px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
     h1 { color: #111; font-size: 24px; margin-top: 0; }
-    h2 { color: #F59E0B; font-size: 17px; margin-top: 22px; }
-    p, li { line-height: 1.6; color: #333; font-size: 15px; }
+    h2 { color: #D97706; font-size: 17px; margin-top: 24px; border-bottom: 1px solid #F2F2F7; padding-bottom: 6px; }
+    p, li { line-height: 1.65; color: #333; font-size: 15px; }
+    .badge { display: inline-block; background: #FEF3C7; color: #92400E; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: bold; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1>Hello Messenger — Privacy Policy &amp; Data Safety</h1>
-    <p><strong>Effective Date:</strong> December 2026</p>
-    <h2>1. Zero Phone Number &amp; Zero Email Identity</h2>
-    <p>Hello Messenger does not require or collect your phone number, email address, or contact book. Connections are established strictly via single-use, rotating cryptographic QR codes and invite tokens.</p>
-    <h2>2. End-to-End Encryption (Text &amp; Media)</h2>
-    <p>All 1-to-1 chats, secret groups, photos, voice notes, and files are encrypted end-to-end using AES-256 before transmission. Audio calls use peer-to-peer WebRTC DTLS-SRTP encryption.</p>
-    <h2>3. Zero-Backup &amp; Ephemeral Retention</h2>
-    <p>Hello Messenger enforces a strict No-Backup policy. Users control disappearing message timers (1s to 24h) and rolling message-count limits (1 to 5,000 messages), automatically purging older messages and local cache.</p>
-    <h2>4. User Safety, Blocking &amp; Permanent Account Deletion</h2>
-    <p>Users can immediately block and remove unwanted connections inside any chat without exposing encrypted message contents. Account deletion inside the app permanently erases all cryptographic keys, profile data, and message queues.</p>
+    <span class="badge">Zero-Knowledge E2EE • Play Store Data Safety Compliant</span>
+    <h1>Hello Messenger — Privacy Policy &amp; Terms of Service</h1>
+    <p><strong>Effective Date:</strong> December 23, 2026 | <strong>Jurisdiction:</strong> India</p>
+
+    <h2>1. Google Play Data Safety Declaration (Accurate Code Behavior)</h2>
+    <ul>
+      <li><strong>No Phone Number, Email, or Contact Book Collected:</strong> Hello Messenger operates on anonymous, app-generated session tokens without requiring personal identifiers.</li>
+      <li><strong>Ephemeral Message Routing:</strong> Encrypted payloads are relayed strictly in transit and purged automatically upon expiry (1s–24h), rolling message limits (1–5,000), or session reset.</li>
+      <li><strong>End-to-End Encryption:</strong> All 1-to-1 messages, secret groups, photos, voice notes, and files are encrypted client-side with AES-256 before transmission. Audio calls use peer-to-peer WebRTC DTLS-SRTP encryption.</li>
+    </ul>
+
+    <h2>2. Username-Reset Wipe &amp; Anti-Spoofing Policy</h2>
+    <p>Changing your display username permanently destroys your current cryptographic session, wipes all messages, contacts, and vault notes, invalidates all previous one-time QR codes, and locks the retired username to prevent impersonation.</p>
+
+    <h2>3. Zero-Backup &amp; Local Storage Hygiene</h2>
+    <p>Hello Messenger enforces a strict No-Backup policy. Media files are never saved to public external galleries and local temporary caches are wiped upon session deactivation or account deletion.</p>
+
+    <h2>4. Acceptable Use, Abuse Prevention &amp; Legal Compliance</h2>
+    <p>Users must comply with applicable laws in India and their local jurisdiction. Spam, harassment, or unlawful activity is strictly prohibited. Users can immediately block and remove unwanted contacts inside any chat without exposing encrypted message contents.</p>
+
+    <h2>5. In-App Permanent Account Deletion &amp; Grievance Contact</h2>
+    <p>You can permanently delete your account and erase all server keys at any time inside the app via <strong>Settings &gt; Deactivate &amp; Delete Account</strong>. For legal, privacy, or grievance inquiries under applicable Indian IT rules, contact: <strong>support@hellomessenger.app</strong></p>
   </div>
 </body>
 </html>
