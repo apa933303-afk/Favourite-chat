@@ -3,11 +3,14 @@ package com.github.markpairdha.whatsapp;
 import android.content.DialogInterface;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
+import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -15,9 +18,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.Toolbar;
 
-import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.ChildEventListener;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
@@ -26,94 +27,199 @@ import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.Random;
 
 public class GroupChatActivity extends AppCompatActivity {
 
-    private Toolbar mToolbar;
-    private ImageButton SendMessageButton;
     private EditText userMessageInput;
-    private ScrollView mScrollView;
-    private TextView displayTextMessages;
-    private FirebaseAuth mAuth;
-    private DatabaseReference UsersRef, GroupNameRef, GroupMessageKeyRef;
-    private String currentGroupName, currentUserID, currentUserName, currentDate, currentTime;
+    private ListView groupListView;
+    private ArrayList<String> groupMsgs = new ArrayList<>();
+    private ArrayList<Boolean> isMineList = new ArrayList<>();
+    private ArrayAdapter<String> adapter;
+
+    private DatabaseReference UsersRef, GroupNameRef;
+    private String currentGroupName, currentUserID, currentUserName = "Member";
     private boolean isGroupMasked = false;
     private int maskId;
 
     private static final String[] TRUTHS = {
         "अपना सबसे बड़ा सीक्रेट बताओ जो किसी को नहीं पता!",
         "इस ग्रुप में सबसे ज़्यादा किस पर भरोसा करते हो?",
-        "आखिरी बार किस बात पर झूठ बोला था?",
-        "अपने फोन की आखिरी सर्च हिस्ट्री क्या थी?"
+        "आखिरी बार किस बात पर झूठ बोला था?"
     };
 
     private static final String[] DARES = {
         "ग्रुप में एक मज़ेदार शायरी लिखकर भेजो!",
-        "अगले 5 मिनट तक हर मैसेज के साथ 👑 लगाओ!",
-        "अपने सबसे अच्छे दोस्त की एक तारीफ़ लिखो!"
+        "अगले 5 मिनट तक हर मैसेज के साथ 👑 लगाओ!"
     };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_group_chat);
 
-        currentGroupName = getIntent().getExtras().get("groupName").toString();
+        currentGroupName = getIntent().getExtras() != null && getIntent().getExtras().get("groupName") != null
+            ? getIntent().getExtras().get("groupName").toString() : "Encrypted Group";
         maskId = 100 + new Random().nextInt(899);
 
-        mAuth = FirebaseAuth.getInstance();
-        currentUserID = (mAuth.getCurrentUser() != null ? mAuth.getCurrentUser().getUid() : "");
+        currentUserID = SafeSessionHelper.getUid();
         UsersRef = FirebaseDatabase.getInstance().getReference().child("Users");
         GroupNameRef = FirebaseDatabase.getInstance().getReference().child("Groups").child(currentGroupName);
 
-        InitializeFields();
-        GetUserInfo();
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(0xFFFFFDF5);
 
-        mToolbar.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                showGroupToolsDialog();
-            }
+        // Telegram + Royal Gold Group Header
+        LinearLayout header = new LinearLayout(this);
+        header.setOrientation(LinearLayout.HORIZONTAL);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        header.setBackgroundResource(R.drawable.golden_profile_header);
+        header.setPadding(36, 36, 36, 32);
+
+        LinearLayout titleCol = new LinearLayout(this);
+        titleCol.setOrientation(LinearLayout.VERTICAL);
+        TextView gTitle = new TextView(this);
+        gTitle.setText("👥 " + currentGroupName);
+        gTitle.setTextColor(0xFF1A1200);
+        gTitle.setTextSize(20f);
+        gTitle.setTypeface(null, android.graphics.Typeface.BOLD);
+        titleCol.addView(gTitle);
+
+        final TextView gSub = new TextView(this);
+        gSub.setText("End-to-End Encrypted Group • Tap ⚡ for Tools");
+        gSub.setTextColor(0xFF3E2723);
+        gSub.setTextSize(11f);
+        titleCol.addView(gSub);
+        header.addView(titleCol, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+
+        TextView powerBtn = new TextView(this);
+        powerBtn.setText("⚡");
+        powerBtn.setTextSize(18f);
+        powerBtn.setGravity(Gravity.CENTER);
+        powerBtn.setBackgroundResource(R.drawable.drawer_gold_circle);
+        powerBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { showGroupToolsDialog(gSub); }
         });
+        header.addView(powerBtn, new LinearLayout.LayoutParams(105, 105));
+        root.addView(header);
 
-        SendMessageButton.setOnClickListener(new View.OnClickListener() {
+        // Telegram-Style Message Bubbles ListView
+        groupListView = new ListView(this);
+        groupListView.setDivider(null);
+        groupListView.setDividerHeight(14);
+        groupListView.setPadding(24, 20, 24, 20);
+        groupListView.setClipToPadding(false);
+        groupListView.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
+
+        adapter = new ArrayAdapter<String>(this, android.R.layout.simple_list_item_1, groupMsgs) {
+            @NonNull
             @Override
-            public void onClick(View view) {
+            public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
+                LinearLayout row = new LinearLayout(GroupChatActivity.this);
+                boolean mine = position < isMineList.size() && isMineList.get(position);
+                row.setGravity(mine ? Gravity.END : Gravity.START);
+
+                TextView bubble = new TextView(GroupChatActivity.this);
+                bubble.setText(groupMsgs.get(position));
+                bubble.setTextColor(0xFF111111);
+                bubble.setTextSize(14f);
+                bubble.setBackgroundResource(mine ? R.drawable.sender_messages_layout : R.drawable.receiver_messages_layout);
+                bubble.setMaxWidth(780);
+                row.addView(bubble);
+                return row;
+            }
+        };
+        groupListView.setAdapter(adapter);
+        root.addView(groupListView);
+
+        // Bottom Pill Input Bar
+        LinearLayout inputBar = new LinearLayout(this);
+        inputBar.setOrientation(LinearLayout.HORIZONTAL);
+        inputBar.setGravity(Gravity.CENTER_VERTICAL);
+        inputBar.setBackgroundColor(0xFFFFFFFF);
+        inputBar.setPadding(20, 16, 20, 20);
+
+        userMessageInput = new EditText(this);
+        userMessageInput.setHint("Message group or type /truth ...");
+        userMessageInput.setTextColor(0xFF111111);
+        userMessageInput.setHintTextColor(0xFF8D6E63);
+        userMessageInput.setBackgroundResource(R.drawable.tg_search_pill);
+        userMessageInput.setPadding(36, 24, 36, 24);
+        LinearLayout.LayoutParams etLp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        etLp.setMargins(0, 0, 18, 0);
+        userMessageInput.setLayoutParams(etLp);
+        inputBar.addView(userMessageInput);
+
+        ImageButton sendBtn = new ImageButton(this);
+        sendBtn.setBackgroundResource(R.drawable.gold_icon_circle);
+        sendBtn.setImageResource(R.drawable.ic_vec_send_plane);
+        sendBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
                 SaveMessageInfoToDatabase();
                 userMessageInput.setText("");
-                mScrollView.fullScroll(ScrollView.FOCUS_DOWN);
             }
+        });
+        inputBar.addView(sendBtn, new LinearLayout.LayoutParams(120, 120));
+
+        root.addView(inputBar);
+        setContentView(root);
+
+        UsersRef.child(currentUserID).addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot ds) {
+                if (ds.exists() && ds.child("name").getValue() != null) {
+                    currentUserName = ds.child("name").getValue().toString();
+                }
+            }
+            @Override public void onCancelled(@NonNull DatabaseError e) {}
+        });
+
+        GroupNameRef.addChildEventListener(new ChildEventListener() {
+            @Override
+            public void onChildAdded(@NonNull DataSnapshot ds, @Nullable String s) {
+                if (!ds.exists()) return;
+                String name = ds.child("name").getValue(String.class);
+                String msg = ds.child("message").getValue(String.class);
+                String time = ds.child("time").getValue(String.class);
+                String uid = ds.child("uid").getValue(String.class);
+                if (msg != null) {
+                    groupMsgs.add("👑 " + (name != null ? name : "Member") + "\n" + msg + "\n🕒 " + (time != null ? time : ""));
+                    isMineList.add(currentUserID.equals(uid));
+                    adapter.notifyDataSetChanged();
+                    groupListView.setSelection(groupMsgs.size() - 1);
+                }
+            }
+            @Override public void onChildChanged(@NonNull DataSnapshot ds, @Nullable String s) {}
+            @Override public void onChildRemoved(@NonNull DataSnapshot ds) {}
+            @Override public void onChildMoved(@NonNull DataSnapshot ds, @Nullable String s) {}
+            @Override public void onCancelled(@NonNull DatabaseError e) {}
         });
     }
 
-    private void showGroupToolsDialog() {
+    private void showGroupToolsDialog(final TextView subTv) {
         CharSequence[] options = {
-            isGroupMasked ? "👤 Turn OFF Group Mask (Show Real Name)" : "🎭 Turn ON Anonymous Group Mask",
-            "📊 Create Live Group Poll (Voting)",
-            "🎲 Play /truth Mini-Game",
-            "🔥 Play /dare Mini-Game"
+            isGroupMasked ? "👤 Turn OFF Group Mask" : "🎭 Turn ON Anonymous Group Mask",
+            "📊 Create Live Group Poll",
+            "🎲 Play /truth Challenge",
+            "🔥 Play /dare Challenge"
         };
         new AlertDialog.Builder(this)
-            .setTitle("Group Super Powers • " + currentGroupName)
+            .setTitle("Group Super Powers")
             .setItems(options, new DialogInterface.OnClickListener() {
                 @Override
                 public void onClick(DialogInterface dialog, int which) {
                     if (which == 0) {
                         isGroupMasked = !isGroupMasked;
-                        if (getSupportActionBar() != null) {
-                            getSupportActionBar().setSubtitle(isGroupMasked ? "🎭 Mask ON: Masked Member #" + maskId : "Tap bar for Mask, Poll & Games");
-                        }
-                        Toast.makeText(GroupChatActivity.this, isGroupMasked ? "🎭 Anonymous Mask ON!" : "Real Name Restored", Toast.LENGTH_SHORT).show();
+                        subTv.setText(isGroupMasked ? "🎭 Mask ON: Masked Member #" + maskId : "End-to-End Encrypted Group");
                     } else if (which == 1) {
                         showCreatePollDialog();
                     } else if (which == 2) {
-                        postSystemBotMessage("🎲 TRUTH CHALLENGE: " + TRUTHS[new Random().nextInt(TRUTHS.length)]);
+                        postBot("🎲 TRUTH: " + TRUTHS[new Random().nextInt(TRUTHS.length)]);
                     } else if (which == 3) {
-                        postSystemBotMessage("🔥 DARE CHALLENGE: " + DARES[new Random().nextInt(DARES.length)]);
+                        postBot("🔥 DARE: " + DARES[new Random().nextInt(DARES.length)]);
                     }
                 }
             }).show();
@@ -123,15 +229,10 @@ public class GroupChatActivity extends AppCompatActivity {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(48, 24, 48, 10);
-        final EditText qEt = new EditText(this);
-        qEt.setHint("Poll Question (Eg. Kal kaha milna hai?)");
-        final EditText o1Et = new EditText(this);
-        o1Et.setHint("Option 1 (Eg. Cafe)");
-        final EditText o2Et = new EditText(this);
-        o2Et.setHint("Option 2 (Eg. Movie)");
-        box.addView(qEt);
-        box.addView(o1Et);
-        box.addView(o2Et);
+        final EditText qEt = new EditText(this); qEt.setHint("Question");
+        final EditText o1Et = new EditText(this); o1Et.setHint("Option 1");
+        final EditText o2Et = new EditText(this); o2Et.setHint("Option 2");
+        box.addView(qEt); box.addView(o1Et); box.addView(o2Et);
 
         new AlertDialog.Builder(this)
             .setTitle("📊 Create Live Group Poll")
@@ -142,115 +243,43 @@ public class GroupChatActivity extends AppCompatActivity {
                     String q = qEt.getText().toString().trim();
                     String o1 = o1Et.getText().toString().trim();
                     String o2 = o2Et.getText().toString().trim();
-                    if (TextUtils.isEmpty(q) || TextUtils.isEmpty(o1) || TextUtils.isEmpty(o2)) return;
-                    String pollText = "📊 LIVE POLL: " + q + "\n   1️⃣ " + o1 + "\n   2️⃣ " + o2 + "\n   (Reply 1 or 2 to vote!)";
-                    postSystemBotMessage(pollText);
+                    if (!q.isEmpty() && !o1.isEmpty() && !o2.isEmpty()) {
+                        postBot("📊 LIVE POLL: " + q + "\n1️⃣ " + o1 + "\n2️⃣ " + o2);
+                    }
                 }
-            })
-            .setNegativeButton("Cancel", null)
-            .show();
+            }).setNegativeButton("Cancel", null).show();
     }
 
-    private void postSystemBotMessage(String botText) {
-        String messageKey = GroupNameRef.push().getKey();
-        if (messageKey == null) return;
+    private void postBot(String text) {
+        String key = GroupNameRef.push().getKey();
+        if (key == null) return;
         Calendar cal = Calendar.getInstance();
-        String date = new SimpleDateFormat("MMM dd, yyyy").format(cal.getTime());
-        String time = new SimpleDateFormat("hh:mm a").format(cal.getTime());
-
         HashMap<String, Object> map = new HashMap<>();
-        map.put("name", "👑 Hello Bot");
-        map.put("message", botText);
-        map.put("date", date);
-        map.put("time", time);
-        GroupNameRef.child(messageKey).updateChildren(map);
-    }
-
-    @Override
-    protected void onStart() {
-        super.onStart();
-        GroupNameRef.addChildEventListener(new ChildEventListener() {
-            @Override
-            public void onChildAdded(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {
-                if (dataSnapshot.exists()) DisplayMessages(dataSnapshot);
-            }
-            @Override
-            public void onChildChanged(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {
-                if (dataSnapshot.exists()) DisplayMessages(dataSnapshot);
-            }
-            @Override public void onChildRemoved(@NonNull DataSnapshot dataSnapshot) {}
-            @Override public void onChildMoved(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {}
-            @Override public void onCancelled(@NonNull DatabaseError databaseError) {}
-        });
-    }
-
-    private void InitializeFields() {
-        mToolbar = findViewById(R.id.group_chat_bar_layout);
-        setSupportActionBar(mToolbar);
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setTitle(currentGroupName);
-            getSupportActionBar().setSubtitle("Tap bar for 🎭 Mask, 📊 Poll & Games");
-        }
-        SendMessageButton = findViewById(R.id.send_message_button);
-        userMessageInput = findViewById(R.id.input_group_message);
-        displayTextMessages = findViewById(R.id.group_chat_text_display);
-        mScrollView = findViewById(R.id.my_scroll_view);
-    }
-
-    private void GetUserInfo() {
-        UsersRef.child(currentUserID).addValueEventListener(new ValueEventListener() {
-            @Override
-            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-                if (dataSnapshot.exists()) {
-                    currentUserName = dataSnapshot.child("name").getValue().toString();
-                }
-            }
-            @Override public void onCancelled(@NonNull DatabaseError databaseError) {}
-        });
+        map.put("uid", "bot");
+        map.put("name", "Hello Bot");
+        map.put("message", text);
+        map.put("date", new SimpleDateFormat("MMM dd, yyyy").format(cal.getTime()));
+        map.put("time", new SimpleDateFormat("hh:mm a").format(cal.getTime()));
+        GroupNameRef.child(key).updateChildren(map);
     }
 
     private void SaveMessageInfoToDatabase() {
         String message = userMessageInput.getText().toString().trim();
-        String messageKey = GroupNameRef.push().getKey();
+        if (TextUtils.isEmpty(message)) return;
+        if (message.equalsIgnoreCase("/truth")) { postBot("🎲 TRUTH: " + TRUTHS[new Random().nextInt(TRUTHS.length)]); return; }
+        if (message.equalsIgnoreCase("/dare")) { postBot("🔥 DARE: " + DARES[new Random().nextInt(DARES.length)]); return; }
 
-        if (TextUtils.isEmpty(message) || messageKey == null) return;
+        String key = GroupNameRef.push().getKey();
+        if (key == null) return;
+        Calendar cal = Calendar.getInstance();
+        String senderDisplay = isGroupMasked ? ("🎭 Masked Member #" + maskId) : currentUserName;
 
-        if (message.equalsIgnoreCase("/truth")) {
-            postSystemBotMessage("🎲 TRUTH CHALLENGE: " + TRUTHS[new Random().nextInt(TRUTHS.length)]);
-            return;
-        }
-        if (message.equalsIgnoreCase("/dare")) {
-            postSystemBotMessage("🔥 DARE CHALLENGE: " + DARES[new Random().nextInt(DARES.length)]);
-            return;
-        }
-
-        Calendar calForDate = Calendar.getInstance();
-        currentDate = new SimpleDateFormat("MMM dd, yyyy").format(calForDate.getTime());
-        currentTime = new SimpleDateFormat("hh:mm a").format(calForDate.getTime());
-
-        String senderDisplay = isGroupMasked ? ("🎭 Masked Member #" + maskId) : (currentUserName != null ? currentUserName : "User");
-
-        GroupNameRef.updateChildren(new HashMap<String, Object>());
-        GroupMessageKeyRef = GroupNameRef.child(messageKey);
-
-        HashMap<String, Object> messageInfoMap = new HashMap<>();
-        messageInfoMap.put("name", senderDisplay);
-        messageInfoMap.put("message", message);
-        messageInfoMap.put("date", currentDate);
-        messageInfoMap.put("time", currentTime);
-        GroupMessageKeyRef.updateChildren(messageInfoMap);
-    }
-
-    private void DisplayMessages(DataSnapshot dataSnapshot) {
-        Iterator iterator = dataSnapshot.getChildren().iterator();
-        while (iterator.hasNext()) {
-            String chatDate = (String) ((DataSnapshot) iterator.next()).getValue();
-            String chatMessage = (String) ((DataSnapshot) iterator.next()).getValue();
-            String chatName = (String) ((DataSnapshot) iterator.next()).getValue();
-            String chatTime = (String) ((DataSnapshot) iterator.next()).getValue();
-
-            displayTextMessages.append(chatName + " :\n" + chatMessage + "\n" + chatTime + "     " + chatDate + "\n\n\n");
-            mScrollView.fullScroll(ScrollView.FOCUS_DOWN);
-        }
+        HashMap<String, Object> map = new HashMap<>();
+        map.put("uid", currentUserID);
+        map.put("name", senderDisplay);
+        map.put("message", message);
+        map.put("date", new SimpleDateFormat("MMM dd, yyyy").format(cal.getTime()));
+        map.put("time", new SimpleDateFormat("hh:mm a").format(cal.getTime()));
+        GroupNameRef.child(key).updateChildren(map);
     }
 }

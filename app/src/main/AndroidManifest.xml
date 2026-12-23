@@ -45,7 +45,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="hellomessenger" android:host="join" />
-                <data android:scheme="https" android:host="hellomessenger.app" android:pathPrefix="/join" />
+                <data android:scheme="https" android:host="apa933303-afk.github.io" android:pathPrefix="/Favourite-chat" />
             </intent-filter>
         </activity>
         <activity android:name="com.github.markpairdha.whatsapp.StorageLimitActivity" android:exported="false" />

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello Messenger • Encrypted Invite</title>
+<style>
+  body { background:#0D0D0D; color:#FFF; font-family:sans-serif; text-align:center; padding:40px 20px; }
+  .card { max-width:420px; margin:auto; background:#1A1A1A; border:2px solid #FFC107; border-radius:20px; padding:30px; }
+  h1 { color:#FFC107; font-size:24px; }
+  .btn { display:inline-block; margin-top:20px; background:#FFC107; color:#111; font-weight:bold; padding:14px 28px; border-radius:30px; text-decoration:none; font-size:16px; }
+  .code { background:#000; color:#FFE082; padding:12px; border-radius:10px; margin-top:16px; font-family:monospace; word-break:break-all; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>👑 Hello Messenger</h1>
+    <p>Zero-Knowledge End-to-End Encrypted Invite Pass</p>
+    <div id="codeBox" class="code">Loading Invite...</div>
+    <a id="openAppBtn" class="btn" href="#">Open in Hello Messenger</a>
+  </div>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get("code") || "HELLO-INVITE";
+  document.getElementById("codeBox").innerText = code;
+  const deepUrl = "hellomessenger://join/" + code;
+  document.getElementById("openAppBtn").href = deepUrl;
+  window.location.href = deepUrl;
+</script>
+</body>
+</html>

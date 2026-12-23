@@ -103,6 +103,28 @@ public class ChatActivity extends AppCompatActivity {
         Picasso.get().load(messageReceiverImage).placeholder(R.drawable.profile_image).into(userImage);
 
         GhostWalkieHelper.listenIncomingWalkie(this, messageSenderID, messageReceiverID);
+        RootRef.child("CallRooms").addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                for (DataSnapshot room : snapshot.getChildren()) {
+                    String callee = room.child("callee").getValue(String.class);
+                    String caller = room.child("caller").getValue(String.class);
+                    String status = room.child("status").getValue(String.class);
+                    String cType = room.child("type").getValue(String.class);
+                    if (messageSenderID.equals(callee) && "ringing".equals(status) && caller != null) {
+                        Intent inc = new Intent(ChatActivity.this, EncryptedCallActivity.class);
+                        inc.putExtra("my_uid", messageSenderID);
+                        inc.putExtra("peer_uid", caller);
+                        inc.putExtra("peer_name", messageReceiverName);
+                        inc.putExtra("call_type", cType != null ? cType : "audio");
+                        inc.putExtra("is_incoming", true);
+                        startActivity(inc);
+                        break;
+                    }
+                }
+            }
+            @Override public void onCancelled(@NonNull DatabaseError error) {}
+        });
 
         SendMessageButton.setOnClickListener(new View.OnClickListener() {
             @Override

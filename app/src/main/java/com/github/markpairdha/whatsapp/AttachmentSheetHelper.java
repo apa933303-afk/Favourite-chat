@@ -67,14 +67,14 @@ public class AttachmentSheetHelper {
             LinearLayout cell = new LinearLayout(act);
             cell.setOrientation(LinearLayout.VERTICAL);
             cell.setGravity(Gravity.CENTER);
-            cell.setPadding(20, 16, 20, 16);
+            cell.setPadding(28, 16, 28, 16);
 
             TextView circle = new TextView(act);
             circle.setText(items[i][0]);
             circle.setTextSize(22f);
             circle.setGravity(Gravity.CENTER);
             circle.setBackgroundResource(R.drawable.drawer_gold_circle);
-            cell.addView(circle, new LinearLayout.LayoutParams(125, 125));
+            cell.addView(circle, new LinearLayout.LayoutParams(115, 115));
 
             TextView lbl = new TextView(act);
             lbl.setText(items[i][1]);
