@@ -99,43 +99,11 @@ public class MainActivity extends AppCompatActivity {
             }
         });
         FontStyleHelper.applyUniformStyle(this, getWindow().getDecorView());
-        View cgBtn = findViewById(R.id.drawer_creator_grid);
-        if (cgBtn != null) cgBtn.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                drawerLayout.closeDrawer(GravityCompat.START);
-                openScreen(AccountSecurityActivity.class, false);
-            }
-        });
-        View tabStories = findViewById(R.id.tab_pill_stories);
-        if (tabStories != null) tabStories.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { openScreen(AccountSecurityActivity.class, false); }
-        });
-        View shBtn = findViewById(R.id.drawer_stories_hub);
-        if (shBtn != null) shBtn.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                drawerLayout.closeDrawer(GravityCompat.START);
-                openScreen(AccountSecurityActivity.class, false);
-            }
-        });
-        View pcBtn = findViewById(R.id.drawer_pro_camera);
-        if (pcBtn != null) pcBtn.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                drawerLayout.closeDrawer(GravityCompat.START);
-                openScreen(AccountSecurityActivity.class, false);
-            }
-        });
         View tsBtn = findViewById(R.id.drawer_theme_studio);
         if (tsBtn != null) tsBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 drawerLayout.closeDrawer(GravityCompat.START);
                 openScreen(ThemeStudioActivity.class, false);
-            }
-        });
-        View devBtn = findViewById(R.id.drawer_devices_sessions);
-        if (devBtn != null) devBtn.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                drawerLayout.closeDrawer(GravityCompat.START);
-                openScreen(AccountSecurityActivity.class, false);
             }
         });
         View pvBtn = findViewById(R.id.drawer_pass_vault);
