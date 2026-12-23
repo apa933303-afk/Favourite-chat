@@ -700,6 +700,39 @@ public class ChatActivity extends AppCompatActivity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        View chatRoot = findViewById(R.id.chat_root_layout);
+        if (chatRoot != null) chatRoot.setBackgroundColor(ThemeManagerHelper.getChatBgColor(this));
+        if (messageAdapter != null) messageAdapter.notifyDataSetChanged();
+
+        final TextView trBar = findViewById(R.id.chat_translate_bar);
+        if (trBar != null) {
+            if (EncryptedCallActivity.isCallMinimized) {
+                trBar.setBackgroundColor(0xFF2E7D32);
+                trBar.setTextColor(0xFFFFFFFF);
+                trBar.setText("🟢 Active Encrypted Call in Background • Tap to Return");
+                trBar.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        EncryptedCallActivity.isCallMinimized = false;
+                        Intent ret = new Intent(ChatActivity.this, EncryptedCallActivity.class);
+                        ret.putExtra("my_uid", messageSenderID);
+                        ret.putExtra("peer_uid", messageReceiverID);
+                        ret.putExtra("peer_name", messageReceiverName);
+                        ret.putExtra("call_type", "audio");
+                        ret.putExtra("is_incoming", true);
+                        startActivity(ret);
+                    }
+                });
+            } else {
+                trBar.setBackgroundColor(0xFFFFF8E1);
+                trBar.setTextColor(0xFF3E2723);
+                trBar.setText("🌐 Translate Messages (Tap to Toggle Hindi / English)");
+            }
+        }
+    }
+
+    @Override
     protected void onDestroy() {
         super.onDestroy();
         if (isVanishMode && !vanishKeys.isEmpty()) {

@@ -368,9 +368,42 @@ public class GroupChatActivity extends AppCompatActivity {
         });
     }
 
+    private void showAddMemberDialog() {
+        UsersRef.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                final ArrayList<String> names = new ArrayList<>();
+                final ArrayList<String> uids = new ArrayList<>();
+                for (DataSnapshot ds : snapshot.getChildren()) {
+                    String u = ds.getKey();
+                    String n = ds.child("name").getValue(String.class);
+                    if (u != null && !u.equals(currentUserID) && n != null) {
+                        names.add("👑 " + n);
+                        uids.add(u);
+                    }
+                }
+                if (names.isEmpty()) {
+                    Toast.makeText(GroupChatActivity.this, "No other users found yet", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                new AlertDialog.Builder(GroupChatActivity.this)
+                    .setTitle("➕ Add Member to " + currentGroupName)
+                    .setItems(names.toArray(new CharSequence[0]), new DialogInterface.OnClickListener() {
+                        @Override public void onClick(DialogInterface d, int w) {
+                            String chosenName = names.get(w).replace("👑 ", "");
+                            GroupMetaRef.child("members").child(uids.get(w)).setValue(chosenName);
+                            postBot("🎉 " + currentUserName + " added " + chosenName + " to the group!");
+                        }
+                    }).show();
+            }
+            @Override public void onCancelled(@NonNull DatabaseError error) {}
+        });
+    }
+
     private void showApplePopupMenu(View anchor) {
         PopupMenu popup = new PopupMenu(this, anchor);
         popup.getMenu().add(0, 10, 0, "👑 Owner & Admin Controls");
+        popup.getMenu().add(0, 11, 1, "➕ Add Member to Group");
         popup.getMenu().add(0, 1, 1, isMuted ? "🔔 Unmute Group" : "🔕 Mute Group");
         popup.getMenu().add(0, 2, 2, "📌 Pin Latest Message");
         popup.getMenu().add(0, 3, 3, isGroupMasked ? "👤 Turn OFF Mask" : "🎭 Anonymous Group Mask");
@@ -382,7 +415,9 @@ public class GroupChatActivity extends AppCompatActivity {
             @Override
             public boolean onMenuItemClick(MenuItem item) {
                 int id = item.getItemId();
-                if (id == 10) {
+                if (id == 11) {
+                    showAddMemberDialog();
+                } else if (id == 10) {
                     showOwnerControlsDialog();
                 } else if (id == 1) {
                     isMuted = !isMuted;
