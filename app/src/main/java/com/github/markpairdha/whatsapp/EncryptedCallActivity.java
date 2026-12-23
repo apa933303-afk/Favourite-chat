@@ -66,7 +66,7 @@ public class EncryptedCallActivity extends AppCompatActivity {
         roomRef = FirebaseDatabase.getInstance().getReference().child("CallRooms").child(roomId);
 
         FrameLayout container = new FrameLayout(this);
-        container.setBackgroundColor(0xFF0D0D0D);
+        container.setBackgroundColor(0xFF0A0A0C);
 
         if ("video".equals(callType)) {
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
@@ -77,8 +77,7 @@ public class EncryptedCallActivity extends AppCompatActivity {
                     @Override
                     public void surfaceCreated(@NonNull SurfaceHolder holder) {
                         try {
-                            int camId = Camera.CameraInfo.CAMERA_FACING_FRONT;
-                            camera = Camera.open(camId);
+                            camera = Camera.open(Camera.CameraInfo.CAMERA_FACING_FRONT);
                             camera.setDisplayOrientation(90);
                             camera.setPreviewDisplay(holder);
                             camera.startPreview();
@@ -96,42 +95,49 @@ public class EncryptedCallActivity extends AppCompatActivity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setGravity(Gravity.CENTER_HORIZONTAL);
-        root.setPadding(50, 90, 50, 70);
+        root.setPadding(48, 70, 48, 60);
 
         TextView badge = new TextView(this);
-        badge.setText("🛡️ END-TO-END ENCRYPTED " + ("video".equals(callType) ? "HD VIDEO" : "AUDIO") + " CALL");
-        badge.setTextColor(0xFFFFC107);
-        badge.setTextSize(12f);
+        badge.setText("🛡️ ZERO-TRACE ENCRYPTED " + ("video".equals(callType) ? "HD VIDEO" : "AUDIO"));
+        badge.setTextColor(0xFF1A1200);
+        badge.setTextSize(11f);
         badge.setTypeface(null, android.graphics.Typeface.BOLD);
+        badge.setBackgroundResource(R.drawable.btn_emerald_pill);
+        badge.setPadding(36, 14, 36, 14);
         root.addView(badge);
 
-        if (!"video".equals(callType)) {
-            ImageView avatar = new ImageView(this);
-            avatar.setImageResource(R.drawable.app_brand_logo);
-            LinearLayout.LayoutParams aLp = new LinearLayout.LayoutParams(240, 240);
-            aLp.setMargins(0, 60, 0, 30);
-            avatar.setLayoutParams(aLp);
-            root.addView(avatar);
-        }
+        LinearLayout avatarRing = new LinearLayout(this);
+        avatarRing.setGravity(Gravity.CENTER);
+        avatarRing.setBackgroundResource(R.drawable.drawer_gold_circle);
+        avatarRing.setPadding(16, 16, 16, 16);
+        LinearLayout.LayoutParams ringLp = new LinearLayout.LayoutParams(250, 250);
+        ringLp.setMargins(0, 56, 0, 28);
+        avatarRing.setLayoutParams(ringLp);
+
+        ImageView avatar = new ImageView(this);
+        avatar.setImageResource(R.drawable.app_brand_logo);
+        avatarRing.addView(avatar, new LinearLayout.LayoutParams(210, 210));
+        if (!"video".equals(callType)) root.addView(avatarRing);
 
         TextView nameTv = new TextView(this);
         nameTv.setText(peerName != null ? peerName : "Secret Contact");
         nameTv.setTextColor(0xFFFFFFFF);
-        nameTv.setTextSize(26f);
+        nameTv.setTextSize(28f);
         nameTv.setTypeface(null, android.graphics.Typeface.BOLD);
         root.addView(nameTv);
 
         statusTv = new TextView(this);
-        statusTv.setText(isIncoming ? "📲 Connected • Encrypted" : "📡 Calling Securely...");
-        statusTv.setTextColor(0xFFE0E0E0);
-        statusTv.setTextSize(15f);
-        statusTv.setPadding(0, 12, 0, 8);
+        statusTv.setText(isIncoming ? "🔒 Connected • Encrypted Stream" : "📡 Calling Securely...");
+        statusTv.setTextColor(0xFFFFE082);
+        statusTv.setTextSize(14f);
+        statusTv.setPadding(0, 10, 0, 8);
         root.addView(statusTv);
 
         timerTv = new TextView(this);
         timerTv.setText("00:00");
         timerTv.setTextColor(0xFFFFC107);
-        timerTv.setTextSize(18f);
+        timerTv.setTextSize(20f);
+        timerTv.setTypeface(null, android.graphics.Typeface.BOLD);
         root.addView(timerTv);
 
         View spacer = new View(this);
@@ -144,8 +150,11 @@ public class EncryptedCallActivity extends AppCompatActivity {
 
         final Button muteBtn = new Button(this);
         muteBtn.setText("🎙️ Mute");
-        muteBtn.setBackgroundColor(0xCC1F1F1F);
-        muteBtn.setTextColor(0xFFFFFFFF);
+        muteBtn.setAllCaps(false);
+        muteBtn.setBackgroundResource(R.drawable.drawer_privacy_pill);
+        muteBtn.setTextColor(0xFF1A1200);
+        muteBtn.setTypeface(null, android.graphics.Typeface.BOLD);
+        muteBtn.setPadding(44, 24, 44, 24);
         muteBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 isMuted = !isMuted;
@@ -158,10 +167,13 @@ public class EncryptedCallActivity extends AppCompatActivity {
 
         final Button maskBtn = new Button(this);
         maskBtn.setText("🎭 Voice Mask");
-        maskBtn.setBackgroundColor(0xCC1F1F1F);
-        maskBtn.setTextColor(0xFFFFC107);
+        maskBtn.setAllCaps(false);
+        maskBtn.setBackgroundResource(R.drawable.btn_emerald_pill);
+        maskBtn.setTextColor(0xFF1A1200);
+        maskBtn.setTypeface(null, android.graphics.Typeface.BOLD);
+        maskBtn.setPadding(44, 24, 44, 24);
         LinearLayout.LayoutParams mLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        mLp.setMargins(24, 0, 24, 0);
+        mLp.setMargins(28, 0, 0, 0);
         maskBtn.setLayoutParams(mLp);
         maskBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
@@ -175,10 +187,13 @@ public class EncryptedCallActivity extends AppCompatActivity {
 
         Button endBtn = new Button(this);
         endBtn.setText("🔴 End & Wipe Call");
+        endBtn.setAllCaps(false);
         endBtn.setBackgroundColor(0xFFD32F2F);
         endBtn.setTextColor(0xFFFFFFFF);
+        endBtn.setTextSize(16f);
+        endBtn.setTypeface(null, android.graphics.Typeface.BOLD);
         LinearLayout.LayoutParams eLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 135);
-        eLp.setMargins(0, 36, 0, 0);
+        eLp.setMargins(0, 32, 0, 0);
         endBtn.setLayoutParams(eLp);
         endBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {

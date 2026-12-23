@@ -27,34 +27,31 @@
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
-        <TextView
+        <ImageView
             android:id="@+id/btn_top_audio_call"
-            android:layout_width="34dp"
-            android:layout_height="34dp"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
             android:layout_marginEnd="6dp"
             android:background="@drawable/drawer_gold_circle"
-            android:gravity="center"
-            android:text="📞"
-            android:textSize="15sp" />
+            android:padding="8dp"
+            android:src="@drawable/ic_hdr_call" />
 
-        <TextView
+        <ImageView
             android:id="@+id/btn_top_video_call"
-            android:layout_width="34dp"
-            android:layout_height="34dp"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
             android:layout_marginEnd="6dp"
             android:background="@drawable/drawer_gold_circle"
-            android:gravity="center"
-            android:text="📹"
-            android:textSize="15sp" />
+            android:padding="8dp"
+            android:src="@drawable/ic_hdr_video" />
 
-        <TextView
+        <ImageView
             android:id="@+id/btn_top_super_powers"
-            android:layout_width="34dp"
-            android:layout_height="34dp"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
             android:background="@drawable/drawer_gold_circle"
-            android:gravity="center"
-            android:text="⚡"
-            android:textSize="15sp" />
+            android:padding="8dp"
+            android:src="@drawable/ic_hdr_bolt" />
     </LinearLayout>
 
     <LinearLayout

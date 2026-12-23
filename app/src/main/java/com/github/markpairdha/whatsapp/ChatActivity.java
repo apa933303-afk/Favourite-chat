@@ -90,9 +90,11 @@ public class ChatActivity extends AppCompatActivity {
         messageSenderID = (mAuth.getCurrentUser() != null ? mAuth.getCurrentUser().getUid() : "");
         RootRef = FirebaseDatabase.getInstance().getReference();
 
-        messageReceiverID = getIntent().getExtras().get("visit_user_id").toString();
-        messageReceiverName = getIntent().getExtras().get("visit_user_name").toString();
-        messageReceiverImage = getIntent().getExtras().get("visit_user_image").toString();
+        android.os.Bundle ex = getIntent().getExtras();
+        messageReceiverID = (ex != null && ex.get("visit_user_id") != null) ? ex.get("visit_user_id").toString() : "";
+        messageReceiverName = (ex != null && ex.get("visit_user_name") != null) ? ex.get("visit_user_name").toString() : "Encrypted Contact";
+        messageReceiverImage = (ex != null && ex.get("visit_user_image") != null) ? ex.get("visit_user_image").toString() : "default_image";
+        if (messageReceiverID.isEmpty()) { finish(); return; }
 
         InitializeControllers();
 
