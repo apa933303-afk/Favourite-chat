@@ -234,9 +234,7 @@ public class ChatActivity extends AppCompatActivity {
             titleArea.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    smIntent.putExtra("peer_uid", messageReceiverID);
-                    smIntent.putExtra("peer_name", messageReceiverName);
-                    startActivity(smIntent);
+                    showChatSuperPowersDialog();
                 }
             });
         }

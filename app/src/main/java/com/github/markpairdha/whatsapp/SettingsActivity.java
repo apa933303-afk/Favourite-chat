@@ -73,7 +73,7 @@ public class SettingsActivity extends AppCompatActivity {
             @Override public void onClick(View v) { startActivity(new Intent(SettingsActivity.this, SecretQRActivity.class)); }
         });
         findViewById(R.id.bot_go_contacts).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { startActivity(new Intent(SettingsActivity.this, FindFriendsActivity.class)); }
+            @Override public void onClick(View v) { startActivity(new Intent(SettingsActivity.this, SecretQRActivity.class)); }
         });
         findViewById(R.id.card_privacy_vault).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {

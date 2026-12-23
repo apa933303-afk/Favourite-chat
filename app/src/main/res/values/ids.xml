@@ -34,4 +34,5 @@
     <item name="magic_timer" type="id" />
     <item name="magic_walkie" type="id" />
     <item name="pinned_saved_vault_card" type="id" />
+    <item name="btn_search_mic" type="id" />
 </resources>
