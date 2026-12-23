@@ -55,52 +55,6 @@ public class AccountSecurityActivity extends AppCompatActivity {
         body.setOrientation(LinearLayout.VERTICAL);
         body.setPadding(32, 28, 32, 36);
 
-        // 1. Uniform Font Size Selector (Small | Medium | Large)
-        LinearLayout fontCard = new LinearLayout(this);
-        fontCard.setOrientation(LinearLayout.VERTICAL);
-        fontCard.setBackgroundResource(R.drawable.royal_setting_card);
-        fontCard.setPadding(32, 28, 32, 28);
-        LinearLayout.LayoutParams fcLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        fcLp.setMargins(0, 0, 0, 20);
-        fontCard.setLayoutParams(fcLp);
-
-        TextView fTitle = new TextView(this);
-        fTitle.setText("🔤 Uniform App Font Size (Outside & Inside)");
-        fTitle.setTextColor(0xFF111111);
-        fTitle.setTextSize(15f);
-        fTitle.setTypeface(null, android.graphics.Typeface.BOLD);
-        fontCard.addView(fTitle);
-
-        LinearLayout fRow = new LinearLayout(this);
-        fRow.setOrientation(LinearLayout.HORIZONTAL);
-        fRow.setPadding(0, 18, 0, 0);
-
-        String[] labels = {"Small", "Medium", "Large"};
-        final float[] scales = {0.88f, 1.0f, 1.18f};
-        for (int i = 0; i < 3; i++) {
-            final int idx = i;
-            Button b = new Button(this);
-            b.setText(labels[i]);
-            b.setAllCaps(false);
-            b.setBackgroundResource(R.drawable.drawer_privacy_pill);
-            b.setTextColor(0xFF1A1200);
-            b.setTypeface(null, android.graphics.Typeface.BOLD);
-            LinearLayout.LayoutParams bLp = new LinearLayout.LayoutParams(0, 110, 1f);
-            if (i == 1) bLp.setMargins(12, 0, 12, 0);
-            b.setLayoutParams(bLp);
-            b.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) {
-                    FontStyleHelper.setFontScale(AccountSecurityActivity.this, scales[idx]);
-                    FontStyleHelper.applyUniformStyle(AccountSecurityActivity.this, getWindow().getDecorView());
-                    HapticHelper.tick(AccountSecurityActivity.this);
-                    Toast.makeText(AccountSecurityActivity.this, "✅ Font Size: " + labels[idx], Toast.LENGTH_SHORT).show();
-                }
-            });
-            fRow.addView(b);
-        }
-        fontCard.addView(fRow);
-        body.addView(fontCard);
-
         // 2. Deactivate Session (Instant Temporary Logout & Local Cache Wipe)
         Button deactivateBtn = new Button(this);
         deactivateBtn.setText("⏸️ Deactivate Session (Wipe Local Cache & Sign Out)");

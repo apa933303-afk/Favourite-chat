@@ -410,8 +410,7 @@ public class ChatActivity extends AppCompatActivity {
     private void showChatSuperPowersDialog() {
         CharSequence[] opts = {
             "📞 Encrypted Audio Call",
-            "📹 Encrypted Video Call",
-            "⏱ Set Disappearing Timer (1s-24h)",
+                        "⏱ Set Disappearing Timer (1s-24h)",
             isInvisibleInk ? "✨ Turn OFF Invisible Ink" : "✨ Turn ON Invisible Ink (Apple Style)",
             isVanishMode ? "👻 Turn OFF Vanish Mode" : "👻 Turn ON Vanish Mode (Messenger Style)",
             "🎭 Hello Incognito Alias",
@@ -697,12 +696,12 @@ public class ChatActivity extends AppCompatActivity {
                         String date = dataSnapshot.child("userState").child("date").getValue().toString();
                         String time = dataSnapshot.child("userState").child("time").getValue().toString();
                         if (state.equals("online")) {
-                            userLastSeen.setText("online");
+                            userLastSeen.setText("End-to-End Encrypted");
                         } else {
                             userLastSeen.setText("Last Seen: " + date + " " + time);
                         }
                     } else {
-                        userLastSeen.setText("offline");
+                        userLastSeen.setText("End-to-End Encrypted");
                     }
                 }
                 @Override public void onCancelled(@NonNull DatabaseError databaseError) {}
