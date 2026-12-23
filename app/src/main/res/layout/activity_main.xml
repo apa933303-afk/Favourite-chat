@@ -4,7 +4,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="34dp"
                     android:layout_marginEnd="8dp"
-                    android:background="@drawable/tg_tab_unselected"
+                    android:background="@drawable/tg_chip_inactive"
                     android:gravity="center"
                     android:paddingStart="16dp"
                     android:paddingEnd="16dp"
