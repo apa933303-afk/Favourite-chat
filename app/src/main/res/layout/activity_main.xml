@@ -61,31 +61,51 @@
             </RelativeLayout>
         </androidx.appcompat.widget.Toolbar>
 
-        <EditText
-            android:id="@+id/tg_search_bar"
+        <!-- Search Bar with Golden Mic Button (image_fW4tS2 style) -->
+        <LinearLayout
+            android:id="@+id/search_bar_container"
             android:layout_width="match_parent"
-            android:layout_height="46dp"
+            android:layout_height="48dp"
             android:layout_below="@id/main_page_toolbar"
             android:layout_marginStart="14dp"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="10dp"
             android:layout_marginEnd="14dp"
             android:background="@drawable/tg_search_pill"
-            android:drawableStart="@drawable/ic_vec_search"
-            android:drawablePadding="10dp"
-            android:drawableTint="#8D6E63"
-            android:hint="Search chats, vault, people..."
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:singleLine="true"
-            android:textColor="#111111"
-            android:textColorHint="#8D6E63"
-            android:textSize="14sp" />
+            android:elevation="3dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingEnd="6dp">
+
+            <EditText
+                android:id="@+id/tg_search_bar"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@android:color/transparent"
+                android:drawableStart="@drawable/ic_vec_search"
+                android:drawablePadding="10dp"
+                android:drawableTint="#8D6E63"
+                android:hint="Search chats, vault, people..."
+                android:singleLine="true"
+                android:textColor="#111111"
+                android:textColorHint="#8D6E63"
+                android:textSize="14sp" />
+
+            <ImageView
+                android:id="@+id/btn_search_mic"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="@drawable/drawer_gold_circle"
+                android:padding="8dp"
+                android:src="@drawable/ic_vec_mic" />
+        </LinearLayout>
 
         <HorizontalScrollView
             android:id="@+id/tg_filter_scroll"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@id/tg_search_bar"
+            android:layout_below="@id/search_bar_container"
             android:layout_marginTop="10dp"
             android:scrollbars="none">
 
@@ -100,12 +120,12 @@
                 <TextView
                     android:id="@+id/chip_all"
                     android:layout_width="wrap_content"
-                    android:layout_height="36dp"
+                    android:layout_height="35dp"
                     android:background="@drawable/tg_chip_active"
                     android:gravity="center"
-                    android:paddingStart="18dp"
-                    android:paddingEnd="18dp"
-                    android:text="All Chats"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:text="💬 All Chats"
                     android:textColor="#1A1200"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -113,13 +133,13 @@
                 <TextView
                     android:id="@+id/chip_groups"
                     android:layout_width="wrap_content"
-                    android:layout_height="36dp"
+                    android:layout_height="35dp"
                     android:layout_marginStart="8dp"
                     android:background="@drawable/tg_chip_inactive"
                     android:gravity="center"
-                    android:paddingStart="18dp"
-                    android:paddingEnd="18dp"
-                    android:text="Groups"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:text="👥 Groups"
                     android:textColor="#5D4037"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -127,12 +147,12 @@
                 <TextView
                     android:id="@+id/chip_channels"
                     android:layout_width="wrap_content"
-                    android:layout_height="36dp"
+                    android:layout_height="35dp"
                     android:layout_marginStart="8dp"
                     android:background="@drawable/tg_chip_inactive"
                     android:gravity="center"
-                    android:paddingStart="18dp"
-                    android:paddingEnd="18dp"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
                     android:text="📢 Channels"
                     android:textColor="#5D4037"
                     android:textSize="13sp"
@@ -141,13 +161,13 @@
                 <TextView
                     android:id="@+id/chip_qr"
                     android:layout_width="wrap_content"
-                    android:layout_height="36dp"
+                    android:layout_height="35dp"
                     android:layout_marginStart="8dp"
                     android:background="@drawable/tg_chip_inactive"
                     android:gravity="center"
-                    android:paddingStart="18dp"
-                    android:paddingEnd="18dp"
-                    android:text="Secret QR &amp; Link"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:text="🔐 Secret QR"
                     android:textColor="#5D4037"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -155,19 +175,20 @@
                 <TextView
                     android:id="@+id/chip_friends"
                     android:layout_width="wrap_content"
-                    android:layout_height="36dp"
+                    android:layout_height="35dp"
                     android:layout_marginStart="8dp"
                     android:background="@drawable/tg_chip_inactive"
                     android:gravity="center"
-                    android:paddingStart="18dp"
-                    android:paddingEnd="18dp"
-                    android:text="Find People"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:text="🔍 Find People"
                     android:textColor="#5D4037"
                     android:textSize="13sp"
                     android:textStyle="bold" />
             </LinearLayout>
         </HorizontalScrollView>
 
+        <!-- Royal 3D Gold Saved Vault Hero Card (image_fW4tS2 style) -->
         <LinearLayout
             android:id="@+id/pinned_saved_vault_card"
             android:layout_width="match_parent"
@@ -176,15 +197,15 @@
             android:layout_marginStart="14dp"
             android:layout_marginTop="10dp"
             android:layout_marginEnd="14dp"
-            android:background="@drawable/modern_card_bg"
-            android:elevation="3dp"
+            android:background="@drawable/vault_hero_gold_bg"
+            android:elevation="5dp"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:padding="12dp">
 
             <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:src="@drawable/app_brand_logo" />
 
             <LinearLayout
@@ -197,7 +218,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="🔐 Saved Vault (Personal Cloud)"
+                    android:text="👑 Saved Vault (Personal Cloud)"
                     android:textColor="#1A1200"
                     android:textSize="15sp"
                     android:textStyle="bold" />
@@ -205,17 +226,45 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Encrypted notes &amp; private locker • Tap to open"
-                    android:textColor="#6D4C41"
-                    android:textSize="12sp" />
+                    android:text="Encrypted notes &amp; private locker"
+                    android:textColor="#3E2723"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:background="@drawable/drawer_privacy_pill"
+                    android:paddingStart="12dp"
+                    android:paddingTop="2dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="2dp"
+                    android:text="Tap to open  ›"
+                    android:textColor="#1A1200"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
             </LinearLayout>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="📌"
-                android:textSize="16sp" />
+                android:textSize="18sp" />
         </LinearLayout>
+
+        <!-- Recent Chats Section Title -->
+        <TextView
+            android:id="@+id/recent_chats_header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/pinned_saved_vault_card"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="16dp"
+            android:text="🔥 Recent Chats"
+            android:textColor="#1A1200"
+            android:textSize="15sp"
+            android:textStyle="bold" />
 
         <com.google.android.material.tabs.TabLayout
             android:id="@+id/main_tabs"
@@ -228,10 +277,28 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_above="@+id/tg_bottom_dock"
-            android:layout_below="@id/pinned_saved_vault_card"
-            android:layout_marginTop="6dp" />
+            android:layout_below="@id/recent_chats_header"
+            android:layout_marginTop="4dp" />
 
-        <!-- Bottom Golden Wave Dock with Center Pencil Orb (Exact match to image_LB-ueJ) -->
+        <!-- Floating Right New Chat (+) Gold Button (image_fW4tS2 & image_X-h-Ux style) -->
+        <LinearLayout
+            android:id="@+id/fab_right_new_chat"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_above="@+id/tg_bottom_dock"
+            android:layout_alignParentEnd="true"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/gold_icon_circle"
+            android:elevation="10dp"
+            android:gravity="center">
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:src="@drawable/ic_vec_chat_plus" />
+        </LinearLayout>
+
+        <!-- Golden Wave Bottom Navigation Bar with Center Scan QR Orb (image_19H6zc style) -->
         <LinearLayout
             android:id="@+id/tg_bottom_dock"
             android:layout_width="match_parent"
@@ -288,18 +355,27 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Center Golden Pencil Orb -->
+            <!-- Center Golden Scan QR Orb (image_19H6zc exact match!) -->
             <LinearLayout
                 android:id="@+id/fab_new_conversation"
                 android:layout_width="60dp"
                 android:layout_height="60dp"
                 android:background="@drawable/gold_icon_circle"
                 android:elevation="10dp"
-                android:gravity="center">
+                android:gravity="center"
+                android:orientation="vertical">
                 <ImageView
-                    android:layout_width="26dp"
-                    android:layout_height="26dp"
-                    android:src="@drawable/ic_vec_pencil" />
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_vec_qr"
+                    android:tint="#1A1200" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Scan"
+                    android:textColor="#1A1200"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
             </LinearLayout>
 
             <LinearLayout

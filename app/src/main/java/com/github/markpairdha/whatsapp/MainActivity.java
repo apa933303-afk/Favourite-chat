@@ -80,6 +80,22 @@ public class MainActivity extends AppCompatActivity {
         myTabLayout.setupWithViewPager(myViewPager);
 
         bindAllClicksSafely();
+        View fabRight = findViewById(R.id.fab_right_new_chat);
+        if (fabRight != null) {
+            fabRight.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { openScreen(FindFriendsActivity.class, false); }
+            });
+        }
+        View micBtn = findViewById(R.id.btn_search_mic);
+        if (micBtn != null) {
+            micBtn.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    EditText sb = findViewById(R.id.tg_search_bar);
+                    if (sb != null) sb.requestFocus();
+                    Toast.makeText(MainActivity.this, "Type name to filter chats instantly", Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
         View cChan = findViewById(R.id.chip_channels);
         if (cChan != null) cChan.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { openScreen(ChannelsActivity.class, false); }
