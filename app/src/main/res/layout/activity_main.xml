@@ -37,15 +37,27 @@
                         android:layout_height="36dp"
                         android:src="@drawable/app_brand_logo" />
 
-                    <TextView
+                    <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="10dp"
-                        android:fontFamily="serif"
-                        android:text="Hello Messenger"
-                        android:textColor="#1A1200"
-                        android:textSize="22sp"
-                        android:textStyle="bold|italic" />
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="serif"
+                            android:text="Hello Messenger 👑"
+                            android:textColor="#1A1200"
+                            android:textSize="20sp"
+                            android:textStyle="bold|italic" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Chat Secure. Stay Private."
+                            android:textColor="#3E2723"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
                 </LinearLayout>
 
                 <ImageView
@@ -56,7 +68,7 @@
                     android:layout_centerVertical="true"
                     android:background="@drawable/drawer_gold_circle"
                     android:padding="8dp"
-                    android:src="@drawable/ic_vec_shield"
+                    android:src="@drawable/ic_nav_vault_lock"
                     android:tint="#1A1200" />
             </RelativeLayout>
         </androidx.appcompat.widget.Toolbar>
@@ -321,7 +333,7 @@
                 <ImageView
                     android:layout_width="24dp"
                     android:layout_height="24dp"
-                    android:src="@drawable/ic_vec_chat"
+                    android:src="@drawable/ic_nav_chats_3d"
                     android:tint="#1A1200" />
                 <TextView
                     android:layout_width="wrap_content"
@@ -343,7 +355,7 @@
                 <ImageView
                     android:layout_width="24dp"
                     android:layout_height="24dp"
-                    android:src="@drawable/ic_vec_shield"
+                    android:src="@drawable/ic_nav_vault_lock"
                     android:tint="#3E2723" />
                 <TextView
                     android:layout_width="wrap_content"
@@ -358,8 +370,8 @@
             <!-- Center Golden Scan QR Orb (image_19H6zc exact match!) -->
             <LinearLayout
                 android:id="@+id/fab_new_conversation"
-                android:layout_width="60dp"
-                android:layout_height="60dp"
+                android:layout_width="66dp"
+                android:layout_height="66dp"
                 android:background="@drawable/gold_icon_circle"
                 android:elevation="10dp"
                 android:gravity="center"
@@ -388,7 +400,7 @@
                 <ImageView
                     android:layout_width="24dp"
                     android:layout_height="24dp"
-                    android:src="@drawable/ic_vec_group"
+                    android:src="@drawable/ic_nav_contacts_3"
                     android:tint="#3E2723" />
                 <TextView
                     android:layout_width="wrap_content"
@@ -410,7 +422,7 @@
                 <ImageView
                     android:layout_width="24dp"
                     android:layout_height="24dp"
-                    android:src="@drawable/ic_vec_profile"
+                    android:src="@drawable/ic_nav_more_grid"
                     android:tint="#3E2723" />
                 <TextView
                     android:layout_width="wrap_content"
@@ -607,7 +619,7 @@
                         android:layout_height="38dp"
                         android:background="@drawable/drawer_gold_circle"
                         android:padding="9dp"
-                        android:src="@drawable/ic_vec_group"
+                        android:src="@drawable/ic_nav_contacts_3"
                         android:tint="#1A1200" />
 
                     <LinearLayout
@@ -705,7 +717,7 @@
                         android:layout_height="38dp"
                         android:background="@drawable/drawer_gold_circle"
                         android:padding="9dp"
-                        android:src="@drawable/ic_vec_shield"
+                        android:src="@drawable/ic_nav_vault_lock"
                         android:tint="#1A1200" />
 
                     <LinearLayout
@@ -803,7 +815,7 @@
                         android:layout_height="38dp"
                         android:background="@drawable/drawer_gold_circle"
                         android:padding="9dp"
-                        android:src="@drawable/ic_vec_profile"
+                        android:src="@drawable/ic_nav_more_grid"
                         android:tint="#1A1200" />
 
                     <LinearLayout
