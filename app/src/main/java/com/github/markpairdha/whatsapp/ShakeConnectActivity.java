@@ -49,8 +49,7 @@ public class ShakeConnectActivity extends AppCompatActivity implements SensorEve
 
         ImageView logo = new ImageView(this);
         logo.setImageResource(R.drawable.app_brand_logo);
-        LinearLayout.LayoutParams imgLp = new LinearLayout.LayoutParams(240, 240);
-        logo.setLayoutParams(imgLp);
+        logo.setLayoutParams(new LinearLayout.LayoutParams(240, 240));
         root.addView(logo);
 
         TextView title = new TextView(this);
@@ -75,9 +74,7 @@ public class ShakeConnectActivity extends AppCompatActivity implements SensorEve
         manualBtn.setBackgroundColor(0xFFFFC107);
         manualBtn.setTextColor(0xFF111111);
         manualBtn.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                triggerShakeMatch();
-            }
+            @Override public void onClick(View v) { triggerShakeMatch(); }
         });
         root.addView(manualBtn);
 
@@ -105,20 +102,14 @@ public class ShakeConnectActivity extends AppCompatActivity implements SensorEve
     @Override
     protected void onPause() {
         super.onPause();
-        if (sensorManager != null) {
-            sensorManager.unregisterListener(this);
-        }
-        if (myUid != null) {
-            rootRef.child("ShakeRoom").child(myUid).removeValue();
-        }
+        if (sensorManager != null) sensorManager.unregisterListener(this);
+        if (myUid != null) rootRef.child("ShakeRoom").child(myUid).removeValue();
     }
 
     @Override
     public void onSensorChanged(SensorEvent event) {
         if (event.sensor.getType() == Sensor.TYPE_ACCELEROMETER) {
-            float x = event.values[0];
-            float y = event.values[1];
-            float z = event.values[2];
+            float x = event.values[0], y = event.values[1], z = event.values[2];
             double gForce = Math.sqrt(x * x + y * y + z * z) / SensorManager.GRAVITY_EARTH;
             if (gForce > 2.2) {
                 long now = System.currentTimeMillis();
@@ -136,14 +127,12 @@ public class ShakeConnectActivity extends AppCompatActivity implements SensorEve
     private void triggerShakeMatch() {
         if (myUid == null || isSearching) return;
         isSearching = true;
-
         try {
             Vibrator vib = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
             if (vib != null) vib.vibrate(200);
         } catch (Exception ignored) {}
 
         statusText.setText("🔍 पास में Shake कर रहे दोस्त को खोजा जा रहा है...");
-
         final long now = System.currentTimeMillis();
         HashMap<String, Object> myEntry = new HashMap<>();
         myEntry.put("uid", myUid);
@@ -162,25 +151,20 @@ public class ShakeConnectActivity extends AppCompatActivity implements SensorEve
                         break;
                     }
                 }
-
                 if (matchedUid != null) {
                     rootRef.child("Contacts").child(myUid).child(matchedUid).child("Contacts").setValue("Saved");
                     rootRef.child("Contacts").child(matchedUid).child(myUid).child("Contacts").setValue("Saved");
                     rootRef.child("ShakeRoom").child(myUid).removeValue();
                     rootRef.child("ShakeRoom").child(matchedUid).removeValue();
-
                     statusText.setText("✅ Connected! पास खड़े दोस्त से सुरक्षित रूप से जुड़ गए!");
                     Toast.makeText(ShakeConnectActivity.this, "🎉 Shake Match Successful!", Toast.LENGTH_LONG).show();
-                    isSearching = false;
                 } else {
                     statusText.setText("⏳ 10 सेकंड के अंदर अपने दोस्त से भी फोन Shake करने को कहें...");
-                    isSearching = false;
                 }
-            }
-            @Override
-            public void onCancelled(@NonNull DatabaseError error) {
                 isSearching = false;
             }
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) { isSearching = false; }
         });
     }
 }

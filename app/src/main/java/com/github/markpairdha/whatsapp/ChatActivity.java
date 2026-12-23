@@ -154,6 +154,20 @@ public class ChatActivity extends AppCompatActivity
                                     })
                                     .setNegativeButton("Cancel", null)
                                     .show();
+                            } else if (w == 4) {
+                                final String draft = MessageInputText.getText().toString().trim();
+                                if (TextUtils.isEmpty(draft)) {
+                                    Toast.makeText(ChatActivity.this, "पहले नीचे मैसेज टाइप करें!", Toast.LENGTH_SHORT).show();
+                                } else {
+                                    MessageInputText.setText("");
+                                    Toast.makeText(ChatActivity.this, "⏰ Scheduled! 15 सेकंड में अपने आप डिलीवर होगा", Toast.LENGTH_LONG).show();
+                                    new android.os.Handler().postDelayed(new Runnable() {
+                                        @Override public void run() {
+                                            MessageInputText.setText("⏰ [Scheduled] " + draft);
+                                            SendMessage();
+                                        }
+                                    }, 15000);
+                                }
                             }
                         }
                     }).show();
@@ -497,6 +511,10 @@ public class ChatActivity extends AppCompatActivity
     private void SendMessage()
     {
         String messageText = MessageInputText.getText().toString();
+        String low = messageText.toLowerCase();
+        if (low.contains("birthday") || low.contains("congrats") || low.contains("jai hind") || low.contains("congratulations")) {
+            Toast.makeText(this, "🎆✨🎉 CELEBRATION MODE TRIGGERED! 🎉✨🎆", Toast.LENGTH_LONG).show();
+        }
 
         if (TextUtils.isEmpty(messageText))
         {
