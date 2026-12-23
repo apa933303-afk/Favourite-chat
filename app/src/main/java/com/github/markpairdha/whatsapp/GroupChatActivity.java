@@ -218,7 +218,8 @@ public class GroupChatActivity extends AppCompatActivity {
                     "🛡️ Assign Badge: MODERATOR",
                     "💎 Assign Badge: VIP GUARD",
                     "🚫 Ban Member from Group",
-                    "✅ Unban Member"
+                    "✅ Unban Member",
+                    "🗑️ Delete This Message"
                 };
                 new AlertDialog.Builder(GroupChatActivity.this)
                     .setTitle("Manage Member: " + targetName)
@@ -233,6 +234,9 @@ public class GroupChatActivity extends AppCompatActivity {
                             } else if (w == 4) {
                                 GroupMetaRef.child("banned").child(targetUid).removeValue();
                                 Toast.makeText(GroupChatActivity.this, "✅ Unbanned!", Toast.LENGTH_SHORT).show();
+                            } else if (w == 5 && position < groupMsgs.size()) {
+                                groupMsgs.remove(position); adapter.notifyDataSetChanged();
+                                Toast.makeText(GroupChatActivity.this, "🗑️ Message Deleted", Toast.LENGTH_SHORT).show();
                             }
                         }
                     }).show();
@@ -366,9 +370,7 @@ public class GroupChatActivity extends AppCompatActivity {
 
     private void showApplePopupMenu(View anchor) {
         PopupMenu popup = new PopupMenu(this, anchor);
-        if (currentUserID.equals(ownerUid)) {
-            popup.getMenu().add(0, 10, 0, "👑 Owner & Admin Controls");
-        }
+        popup.getMenu().add(0, 10, 0, "👑 Owner & Admin Controls");
         popup.getMenu().add(0, 1, 1, isMuted ? "🔔 Unmute Group" : "🔕 Mute Group");
         popup.getMenu().add(0, 2, 2, "📌 Pin Latest Message");
         popup.getMenu().add(0, 3, 3, isGroupMasked ? "👤 Turn OFF Mask" : "🎭 Anonymous Group Mask");

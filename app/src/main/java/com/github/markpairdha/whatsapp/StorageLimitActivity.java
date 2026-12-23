@@ -86,6 +86,30 @@ public class StorageLimitActivity extends AppCompatActivity {
             }
         });
         root.addView(saveBtn);
+        Button clearCacheBtn = new Button(this);
+        clearCacheBtn.setText("🧹 Clear Cache & Temp Media (Telegram Style)");
+        clearCacheBtn.setAllCaps(false);
+        clearCacheBtn.setBackgroundColor(0xFFFFEBEE);
+        clearCacheBtn.setTextColor(0xFFC62828);
+        clearCacheBtn.setTypeface(null, android.graphics.Typeface.BOLD);
+        LinearLayout.LayoutParams ccLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 125);
+        ccLp.setMargins(0, 20, 0, 0);
+        clearCacheBtn.setLayoutParams(ccLp);
+        clearCacheBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                long freedBytes = 0;
+                java.io.File cache = getCacheDir();
+                if (cache != null && cache.listFiles() != null) {
+                    for (java.io.File f : cache.listFiles()) {
+                        freedBytes += f.length();
+                        f.delete();
+                    }
+                }
+                HapticHelper.success(StorageLimitActivity.this);
+                Toast.makeText(StorageLimitActivity.this, "🧹 Cache Cleared! Freed " + (freedBytes / 1024) + " KB", Toast.LENGTH_LONG).show();
+            }
+        });
+        root.addView(clearCacheBtn);
         setContentView(root);
     }
 }

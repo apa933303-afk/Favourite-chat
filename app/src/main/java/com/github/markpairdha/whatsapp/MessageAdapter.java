@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
-import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
@@ -69,7 +68,7 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
     @Override
     public void onBindViewHolder(@NonNull final MessageViewHolder holder, int position) {
         final Context ctx = holder.itemView.getContext();
-        String messageSenderId = (mAuth.getCurrentUser() != null) ? mAuth.getCurrentUser().getUid() : "";
+        final String messageSenderId = (mAuth.getCurrentUser() != null) ? mAuth.getCurrentUser().getUid() : "";
         final Messages messages = userMessagesList.get(position);
 
         String fromUserID = messages.getFrom();
@@ -90,7 +89,6 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
             @Override public void onCancelled(@NonNull DatabaseError databaseError) {}
         });
 
-        // Reset all views cleanly
         holder.receiverMessageText.setVisibility(View.GONE);
         holder.receiverProfileImage.setVisibility(View.GONE);
         holder.senderMessageText.setVisibility(View.GONE);
@@ -113,62 +111,105 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
                 targetImg.setOnClickListener(new View.OnClickListener() {
                     @Override public void onClick(View v) {
                         showFullScreenPhoto(ctx, payload);
-                        DatabaseReference db = FirebaseDatabase.getInstance().getReference().child("Messages");
-                        if (messages.getMessageID() != null) {
-                            db.child(messages.getFrom()).child(messages.getTo()).child(messages.getMessageID()).removeValue();
-                            db.child(messages.getTo()).child(messages.getFrom()).child(messages.getMessageID()).removeValue();
-                        }
+                        deleteMessageFromDb(messages, true);
                     }
                 });
             } else {
                 loadImageIntoView(payload, targetImg);
                 targetImg.setOnClickListener(new View.OnClickListener() {
-                    @Override public void onClick(View v) {
-                        showFullScreenPhoto(ctx, payload);
-                    }
+                    @Override public void onClick(View v) { showFullScreenPhoto(ctx, payload); }
                 });
             }
+            targetImg.setOnLongClickListener(new View.OnLongClickListener() {
+                @Override public boolean onLongClick(View v) {
+                    showDeletePhotoDialog(ctx, messages, isMine);
+                    return true;
+                }
+            });
         } else {
             final String plain = CryptoHelper.decrypt(messages.getMessage(), messages.getFrom(), messages.getTo());
             final String timeStr = messages.getTime() + " - " + messages.getDate();
+            final boolean isMine = fromUserID.equals(messageSenderId);
+            final TextView activeBubble = isMine ? holder.senderMessageText : holder.receiverMessageText;
 
-            if (fromUserID.equals(messageSenderId)) {
-                holder.senderMessageText.setVisibility(View.VISIBLE);
-                holder.senderMessageText.setBackground(ThemeManagerHelper.makeBubbleDrawable(sCol, true));
-                holder.senderMessageText.setTextColor(Color.BLACK);
-                holder.senderMessageText.setText(plain + "\n\n" + timeStr);
-            } else {
-                holder.receiverProfileImage.setVisibility(View.VISIBLE);
-                holder.receiverMessageText.setVisibility(View.VISIBLE);
-                holder.receiverMessageText.setBackground(ThemeManagerHelper.makeBubbleDrawable(rCol, false));
-                holder.receiverMessageText.setTextColor(tCol);
-                holder.receiverMessageText.setText(plain + "\n\n" + timeStr);
+            if (!isMine) holder.receiverProfileImage.setVisibility(View.VISIBLE);
+            activeBubble.setVisibility(View.VISIBLE);
+            activeBubble.setBackground(ThemeManagerHelper.makeBubbleDrawable(isMine ? sCol : rCol, isMine));
+            activeBubble.setTextColor(isMine ? Color.BLACK : tCol);
+            activeBubble.setText(plain + "\n\n" + timeStr);
 
-                holder.receiverMessageText.setOnLongClickListener(new View.OnLongClickListener() {
-                    @Override
-                    public boolean onLongClick(View v) {
-                        final String[] opts = {"❤️", "🔥", "👑", "😂", "👍", "↩️ Quote Reply"};
-                        new AlertDialog.Builder(ctx)
-                            .setTitle("React or Reply")
-                            .setItems(opts, new DialogInterface.OnClickListener() {
-                                @Override
-                                public void onClick(DialogInterface dialog, int which) {
-                                    if (which == 5 && ctx instanceof Activity) {
-                                        EditText inp = ((Activity) ctx).findViewById(R.id.input_message);
-                                        if (inp != null) {
-                                            String sq = plain.length() > 26 ? plain.substring(0, 26) + "..." : plain;
-                                            inp.setText("↩️ [" + sq + "]\n➔ ");
-                                            inp.setSelection(inp.getText().length());
-                                        }
-                                    } else if (which < 5) {
-                                        holder.receiverMessageText.setText(plain + "   " + opts[which] + "\n\n" + timeStr);
+            activeBubble.setOnLongClickListener(new View.OnLongClickListener() {
+                @Override
+                public boolean onLongClick(View v) {
+                    final String[] opts = {
+                        "❤️ Love", "🔥 Fire", "👑 Crown", "😂 Haha", "👍 Like", "😮 Wow", "🙏 Namaste",
+                        "↩️ Quote Reply",
+                        "🗑️ Delete for Me",
+                        "🔥 Unsend for Everyone"
+                    };
+                    new AlertDialog.Builder(ctx)
+                        .setTitle("Message Actions & Reactions")
+                        .setItems(opts, new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int which) {
+                                if (which <= 6) {
+                                    String emoji = opts[which].substring(0, 2).trim();
+                                    activeBubble.setText(plain + "   " + emoji + "\n\n" + timeStr);
+                                    HapticHelper.tick(ctx);
+                                } else if (which == 7 && ctx instanceof Activity) {
+                                    EditText inp = ((Activity) ctx).findViewById(R.id.input_message);
+                                    if (inp != null) {
+                                        String sq = plain.length() > 26 ? plain.substring(0, 26) + "..." : plain;
+                                        inp.setText("↩️ [" + sq + "]\n➔ ");
+                                        inp.setSelection(inp.getText().length());
                                     }
+                                } else if (which == 8) {
+                                    deleteMessageFromDb(messages, false);
+                                    int pos = holder.getAdapterPosition();
+                                    if (pos >= 0 && pos < userMessagesList.size()) {
+                                        userMessagesList.remove(pos);
+                                        notifyItemRemoved(pos);
+                                    }
+                                    Toast.makeText(ctx, "🗑️ Deleted for You", Toast.LENGTH_SHORT).show();
+                                } else if (which == 9) {
+                                    deleteMessageFromDb(messages, true);
+                                    int pos = holder.getAdapterPosition();
+                                    if (pos >= 0 && pos < userMessagesList.size()) {
+                                        userMessagesList.remove(pos);
+                                        notifyItemRemoved(pos);
+                                    }
+                                    Toast.makeText(ctx, "🔥 Unsent for Everyone!", Toast.LENGTH_SHORT).show();
                                 }
-                            }).show();
-                        return true;
-                    }
-                });
-            }
+                            }
+                        }).show();
+                    return true;
+                }
+            });
+        }
+    }
+
+    private void showDeletePhotoDialog(final Context ctx, final Messages m, final boolean isMine) {
+        CharSequence[] opts = isMine ? new CharSequence[]{"🗑️ Delete for Me", "🔥 Unsend for Everyone"} : new CharSequence[]{"🗑️ Delete for Me"};
+        new AlertDialog.Builder(ctx)
+            .setTitle("Photo Options")
+            .setItems(opts, new DialogInterface.OnClickListener() {
+                @Override public void onClick(DialogInterface d, int w) {
+                    deleteMessageFromDb(m, w == 1);
+                    Toast.makeText(ctx, w == 1 ? "🔥 Photo Unsent!" : "🗑️ Photo Deleted", Toast.LENGTH_SHORT).show();
+                }
+            }).show();
+    }
+
+    private void deleteMessageFromDb(Messages m, boolean forEveryone) {
+        if (m == null || m.getMessageID() == null || m.getFrom() == null || m.getTo() == null) return;
+        DatabaseReference db = FirebaseDatabase.getInstance().getReference().child("Messages");
+        String myUid = SafeSessionHelper.getUid();
+        if (forEveryone) {
+            db.child(m.getFrom()).child(m.getTo()).child(m.getMessageID()).removeValue();
+            db.child(m.getTo()).child(m.getFrom()).child(m.getMessageID()).removeValue();
+        } else if (!myUid.isEmpty()) {
+            String peer = myUid.equals(m.getFrom()) ? m.getTo() : m.getFrom();
+            db.child(myUid).child(peer).child(m.getMessageID()).removeValue();
         }
     }
 
