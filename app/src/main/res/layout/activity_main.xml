@@ -315,10 +315,10 @@
 
     </RelativeLayout>
 
-    <!-- Royal Golden & White Side Drawer -->
+    <!-- Royal Golden & White Side Drawer (Step 1 Polished) -->
     <LinearLayout
         android:id="@+id/left_drawer_menu"
-        android:layout_width="290dp"
+        android:layout_width="305dp"
         android:layout_height="match_parent"
         android:layout_gravity="start"
         android:background="#FFFDF5"
@@ -326,15 +326,18 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="155dp"
+            android:layout_height="wrap_content"
             android:background="@drawable/golden_profile_header"
-            android:gravity="bottom"
+            android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:paddingStart="16dp"
+            android:paddingTop="22dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="16dp">
 
             <ImageView
-                android:layout_width="56dp"
-                android:layout_height="56dp"
+                android:layout_width="76dp"
+                android:layout_height="76dp"
                 android:src="@drawable/app_brand_logo" />
 
             <TextView
@@ -344,7 +347,7 @@
                 android:fontFamily="serif"
                 android:text="Hello Messenger"
                 android:textColor="#1A1200"
-                android:textSize="20sp"
+                android:textSize="22sp"
                 android:textStyle="bold|italic" />
 
             <TextView
@@ -353,6 +356,20 @@
                 android:text="Zero-Knowledge • Made in India"
                 android:textColor="#3E2723"
                 android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/drawer_privacy_pill"
+                android:paddingStart="12dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="4dp"
+                android:text="🛡️ Your Privacy, Our Priority"
+                android:textColor="#1A1200"
+                android:textSize="11sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
@@ -368,19 +385,22 @@
                 <LinearLayout
                     android:id="@+id/drawer_qr"
                     android:layout_width="match_parent"
-                    android:layout_height="56dp"
+                    android:layout_height="58dp"
                     android:layout_marginBottom="7dp"
                     android:background="@drawable/drawer_item_card"
-                    android:elevation="1dp"
+                    android:elevation="2dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingStart="12dp"
+                    android:paddingStart="10dp"
                     android:paddingEnd="12dp">
 
                     <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@drawable/ext_qr" />
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/drawer_gold_circle"
+                        android:padding="9dp"
+                        android:src="@drawable/ic_vec_qr"
+                        android:tint="#1A1200" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -408,25 +428,28 @@
                         android:layout_height="wrap_content"
                         android:text="›"
                         android:textColor="#1A1200"
-                        android:textSize="20sp"
+                        android:textSize="22sp"
                         android:textStyle="bold" />
                 </LinearLayout>
                 <LinearLayout
                     android:id="@+id/drawer_friends"
                     android:layout_width="match_parent"
-                    android:layout_height="56dp"
+                    android:layout_height="58dp"
                     android:layout_marginBottom="7dp"
                     android:background="@drawable/drawer_item_card"
-                    android:elevation="1dp"
+                    android:elevation="2dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingStart="12dp"
+                    android:paddingStart="10dp"
                     android:paddingEnd="12dp">
 
                     <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@drawable/ext_search" />
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/drawer_gold_circle"
+                        android:padding="9dp"
+                        android:src="@drawable/ic_vec_search"
+                        android:tint="#1A1200" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -454,25 +477,28 @@
                         android:layout_height="wrap_content"
                         android:text="›"
                         android:textColor="#1A1200"
-                        android:textSize="20sp"
+                        android:textSize="22sp"
                         android:textStyle="bold" />
                 </LinearLayout>
                 <LinearLayout
                     android:id="@+id/drawer_group"
                     android:layout_width="match_parent"
-                    android:layout_height="56dp"
+                    android:layout_height="58dp"
                     android:layout_marginBottom="7dp"
                     android:background="@drawable/drawer_item_card"
-                    android:elevation="1dp"
+                    android:elevation="2dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingStart="12dp"
+                    android:paddingStart="10dp"
                     android:paddingEnd="12dp">
 
                     <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@drawable/ext_group" />
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/drawer_gold_circle"
+                        android:padding="9dp"
+                        android:src="@drawable/ic_vec_group"
+                        android:tint="#1A1200" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -500,25 +526,28 @@
                         android:layout_height="wrap_content"
                         android:text="›"
                         android:textColor="#1A1200"
-                        android:textSize="20sp"
+                        android:textSize="22sp"
                         android:textStyle="bold" />
                 </LinearLayout>
                 <LinearLayout
                     android:id="@+id/drawer_recovery"
                     android:layout_width="match_parent"
-                    android:layout_height="56dp"
+                    android:layout_height="58dp"
                     android:layout_marginBottom="7dp"
                     android:background="@drawable/drawer_item_card"
-                    android:elevation="1dp"
+                    android:elevation="2dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingStart="12dp"
+                    android:paddingStart="10dp"
                     android:paddingEnd="12dp">
 
                     <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@drawable/ext_key" />
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/drawer_gold_circle"
+                        android:padding="9dp"
+                        android:src="@drawable/ext_key"
+                        android:tint="#1A1200" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -546,25 +575,28 @@
                         android:layout_height="wrap_content"
                         android:text="›"
                         android:textColor="#1A1200"
-                        android:textSize="20sp"
+                        android:textSize="22sp"
                         android:textStyle="bold" />
                 </LinearLayout>
                 <LinearLayout
                     android:id="@+id/drawer_applock"
                     android:layout_width="match_parent"
-                    android:layout_height="56dp"
+                    android:layout_height="58dp"
                     android:layout_marginBottom="7dp"
                     android:background="@drawable/drawer_item_card"
-                    android:elevation="1dp"
+                    android:elevation="2dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingStart="12dp"
+                    android:paddingStart="10dp"
                     android:paddingEnd="12dp">
 
                     <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@drawable/ext_shield" />
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/drawer_gold_circle"
+                        android:padding="9dp"
+                        android:src="@drawable/ic_vec_shield"
+                        android:tint="#1A1200" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -592,25 +624,28 @@
                         android:layout_height="wrap_content"
                         android:text="›"
                         android:textColor="#1A1200"
-                        android:textSize="20sp"
+                        android:textSize="22sp"
                         android:textStyle="bold" />
                 </LinearLayout>
                 <LinearLayout
                     android:id="@+id/drawer_storage"
                     android:layout_width="match_parent"
-                    android:layout_height="56dp"
+                    android:layout_height="58dp"
                     android:layout_marginBottom="7dp"
                     android:background="@drawable/drawer_item_card"
-                    android:elevation="1dp"
+                    android:elevation="2dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingStart="12dp"
+                    android:paddingStart="10dp"
                     android:paddingEnd="12dp">
 
                     <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@drawable/ext_timer" />
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/drawer_gold_circle"
+                        android:padding="9dp"
+                        android:src="@drawable/ic_vec_timer"
+                        android:tint="#1A1200" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -638,25 +673,28 @@
                         android:layout_height="wrap_content"
                         android:text="›"
                         android:textColor="#1A1200"
-                        android:textSize="20sp"
+                        android:textSize="22sp"
                         android:textStyle="bold" />
                 </LinearLayout>
                 <LinearLayout
                     android:id="@+id/drawer_settings"
                     android:layout_width="match_parent"
-                    android:layout_height="56dp"
+                    android:layout_height="58dp"
                     android:layout_marginBottom="7dp"
                     android:background="@drawable/drawer_item_card"
-                    android:elevation="1dp"
+                    android:elevation="2dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingStart="12dp"
+                    android:paddingStart="10dp"
                     android:paddingEnd="12dp">
 
                     <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@drawable/ext_settings" />
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/drawer_gold_circle"
+                        android:padding="9dp"
+                        android:src="@drawable/ic_vec_profile"
+                        android:tint="#1A1200" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -684,25 +722,28 @@
                         android:layout_height="wrap_content"
                         android:text="›"
                         android:textColor="#1A1200"
-                        android:textSize="20sp"
+                        android:textSize="22sp"
                         android:textStyle="bold" />
                 </LinearLayout>
                 <LinearLayout
                     android:id="@+id/drawer_theme"
                     android:layout_width="match_parent"
-                    android:layout_height="56dp"
+                    android:layout_height="58dp"
                     android:layout_marginBottom="7dp"
                     android:background="@drawable/drawer_item_card"
-                    android:elevation="1dp"
+                    android:elevation="2dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingStart="12dp"
+                    android:paddingStart="10dp"
                     android:paddingEnd="12dp">
 
                     <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@drawable/ext_moon" />
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/drawer_gold_circle"
+                        android:padding="9dp"
+                        android:src="@drawable/ic_vec_theme"
+                        android:tint="#1A1200" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -730,25 +771,28 @@
                         android:layout_height="wrap_content"
                         android:text="›"
                         android:textColor="#1A1200"
-                        android:textSize="20sp"
+                        android:textSize="22sp"
                         android:textStyle="bold" />
                 </LinearLayout>
                 <LinearLayout
                     android:id="@+id/drawer_help"
                     android:layout_width="match_parent"
-                    android:layout_height="56dp"
+                    android:layout_height="58dp"
                     android:layout_marginBottom="7dp"
                     android:background="@drawable/drawer_item_card"
-                    android:elevation="1dp"
+                    android:elevation="2dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingStart="12dp"
+                    android:paddingStart="10dp"
                     android:paddingEnd="12dp">
 
                     <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@drawable/ext_help" />
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/drawer_gold_circle"
+                        android:padding="9dp"
+                        android:src="@drawable/ext_help"
+                        android:tint="#1A1200" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -776,25 +820,28 @@
                         android:layout_height="wrap_content"
                         android:text="›"
                         android:textColor="#1A1200"
-                        android:textSize="20sp"
+                        android:textSize="22sp"
                         android:textStyle="bold" />
                 </LinearLayout>
                 <LinearLayout
                     android:id="@+id/drawer_logout"
                     android:layout_width="match_parent"
-                    android:layout_height="56dp"
+                    android:layout_height="58dp"
                     android:layout_marginBottom="7dp"
                     android:background="@drawable/drawer_item_card"
-                    android:elevation="1dp"
+                    android:elevation="2dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingStart="12dp"
+                    android:paddingStart="10dp"
                     android:paddingEnd="12dp">
 
                     <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@drawable/ext_logout" />
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/drawer_red_circle"
+                        android:padding="9dp"
+                        android:src="@drawable/ext_logout"
+                        android:tint="#B71C1C" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -822,7 +869,7 @@
                         android:layout_height="wrap_content"
                         android:text="›"
                         android:textColor="#1A1200"
-                        android:textSize="20sp"
+                        android:textSize="22sp"
                         android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
