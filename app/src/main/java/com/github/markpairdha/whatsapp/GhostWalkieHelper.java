@@ -39,10 +39,11 @@ public class GhostWalkieHelper {
                 recorder.prepare();
                 recorder.start();
                 isRecording = true;
-                Toast.makeText(ctx, "🎙️ WALKIE LIVE: बोलिए... (बंद करके भेजने के लिए दोबारा दबाएं)", Toast.LENGTH_LONG).show();
+                HapticHelper.tick(ctx);
+                Toast.makeText(ctx, "🎙️ WALKIE LIVE: बोलिए... (भेजने के लिए दोबारा दबाएं)", Toast.LENGTH_LONG).show();
             } catch (Exception e) {
                 isRecording = false;
-                Toast.makeText(ctx, "Mic Permission दें या दोबारा प्रयास करें", Toast.LENGTH_SHORT).show();
+                Toast.makeText(ctx, "Mic Permission दें या दोबारा दबाएं", Toast.LENGTH_SHORT).show();
             }
         } else {
             try {
@@ -70,6 +71,7 @@ public class GhostWalkieHelper {
                 packet.put("ts", System.currentTimeMillis());
                 ref.push().setValue(packet);
 
+                HapticHelper.success(ctx);
                 Toast.makeText(ctx, "📡 Walkie Voice Transmitted & Wiped!", Toast.LENGTH_SHORT).show();
             } catch (Exception e) {
                 isRecording = false;
@@ -86,7 +88,7 @@ public class GhostWalkieHelper {
             public void onChildAdded(@NonNull DataSnapshot snapshot, String prev) {
                 if (!snapshot.exists()) return;
                 String encAudio = snapshot.child("audio").getValue(String.class);
-                snapshot.getRef().removeValue(); // Self-destruct immediately after receiving!
+                snapshot.getRef().removeValue();
                 if (encAudio == null) return;
 
                 try {

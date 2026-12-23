@@ -44,7 +44,7 @@ public class HelloAIAssistant {
         } else if (t.contains("quote") || t.contains("motivation")) {
             return "🤖 Hello AI • Daily Inspiration:\n" + QUOTES[new SecureRandom().nextInt(QUOTES.length)];
         } else {
-            return "🤖 Hello AI Assistant (Zero-Knowledge):\n• Type '@ai password' for 16-char strong key\n• Type '@ai tip' for privacy advice\n• Type '@ai quote' for leadership quote";
+            return "🤖 Hello AI Assistant:\n• @ai password (16-char key)\n• @ai tip (Privacy advice)\n• @ai quote (Inspiration)";
         }
     }
 }

@@ -400,7 +400,7 @@ public class ChatActivity extends AppCompatActivity {
             loadingBar.setCanceledOnTouchOutside(false);
             loadingBar.show();
 
-            fileUri = data.getData();
+            fileUri = ImageCompressorHelper.compressToCache(this, data.getData());
 
             final String messageSenderRef = "Messages/" + messageSenderID + "/" + messageReceiverID;
             final String messageReceiverRef = "Messages/" + messageReceiverID + "/" + messageSenderID;
