@@ -3,12 +3,12 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginStart="14dp"
+    android:layout_marginStart="12dp"
     android:layout_marginTop="4dp"
-    android:layout_marginEnd="14dp"
+    android:layout_marginEnd="12dp"
     android:layout_marginBottom="4dp"
     android:background="@drawable/royal_setting_card"
-    android:elevation="3dp"
+    android:elevation="2dp"
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:paddingStart="12dp"
@@ -16,13 +16,27 @@
     android:paddingEnd="14dp"
     android:paddingBottom="10dp">
 
-    <de.hdodenhof.circleimageview.CircleImageView
-        android:id="@+id/users_profile_image"
-        android:layout_width="54dp"
-        android:layout_height="54dp"
-        android:src="@drawable/profile_image"
-        app:civ_border_color="#FFB300"
-        app:civ_border_width="2.5dp" />
+    <RelativeLayout
+        android:layout_width="58dp"
+        android:layout_height="58dp">
+
+        <de.hdodenhof.circleimageview.CircleImageView
+            android:id="@+id/users_profile_image"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:src="@drawable/profile_image"
+            app:civ_border_color="#FFB300"
+            app:civ_border_width="2.5dp" />
+
+        <ImageView
+            android:id="@+id/user_online_status"
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentBottom="true"
+            android:src="@drawable/online"
+            android:visibility="invisible" />
+    </RelativeLayout>
 
     <LinearLayout
         android:layout_width="0dp"
@@ -49,26 +63,26 @@
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
-            <ImageView
-                android:id="@+id/user_online_status"
-                android:layout_width="11dp"
-                android:layout_height="11dp"
-                android:layout_marginStart="6dp"
-                android:src="@drawable/online"
-                android:visibility="invisible" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🛡️ Encrypted"
+                android:textColor="#B28704"
+                android:textSize="10sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="3dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="4dp"
+                android:layout_marginEnd="5dp"
                 android:text="✓✓"
                 android:textColor="#1E88E5"
                 android:textSize="12sp"
@@ -81,9 +95,19 @@
                 android:layout_weight="1"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:text="Encrypted on Hello Messenger"
+                android:text="Chat Secure. Stay Private."
                 android:textColor="#616161"
                 android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:background="@drawable/drawer_gold_circle"
+                android:gravity="center"
+                android:text="›"
+                android:textColor="#1A1200"
+                android:textSize="13sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
         <LinearLayout
@@ -95,10 +119,10 @@
             <Button
                 android:id="@+id/request_accept_btn"
                 android:layout_width="wrap_content"
-                android:layout_height="30dp"
+                android:layout_height="28dp"
                 android:background="@drawable/btn_emerald_pill"
-                android:paddingStart="14dp"
-                android:paddingEnd="14dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
                 android:text="Accept"
                 android:textAllCaps="false"
                 android:textColor="#1A1200"
@@ -109,11 +133,11 @@
             <Button
                 android:id="@+id/request_cancel_btn"
                 android:layout_width="wrap_content"
-                android:layout_height="30dp"
+                android:layout_height="28dp"
                 android:layout_marginStart="8dp"
                 android:background="#FFEBEE"
-                android:paddingStart="14dp"
-                android:paddingEnd="14dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
                 android:text="Decline"
                 android:textAllCaps="false"
                 android:textColor="#C62828"
@@ -122,14 +146,5 @@
                 android:visibility="invisible" />
         </LinearLayout>
     </LinearLayout>
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="6dp"
-        android:text="›"
-        android:textColor="#1A1200"
-        android:textSize="22sp"
-        android:textStyle="bold" />
 
 </LinearLayout>
