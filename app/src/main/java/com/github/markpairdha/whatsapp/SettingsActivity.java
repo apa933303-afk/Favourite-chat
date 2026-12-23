@@ -233,9 +233,6 @@ public class SettingsActivity extends AppCompatActivity {
 
         loadingBar = new ProgressDialog(this);
 
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        getSupportActionBar().setDisplayShowCustomEnabled(true);
-        getSupportActionBar().setTitle("Account Settings");
     }
 
     @Override
