@@ -3,6 +3,9 @@ package com.github.markpairdha.whatsapp;
 import android.Manifest;
 import android.content.pm.PackageManager;
 import android.media.AudioManager;
+import android.media.Ringtone;
+import android.media.RingtoneManager;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.view.Gravity;
@@ -51,8 +54,9 @@ import java.util.Locale;
 
 public class EncryptedCallActivity extends AppCompatActivity implements WebRTCSignalingClient.SignalingCallback {
 
+    public static boolean isCallMinimized = false;
     private String myUid, peerUid, peerName, callType, roomId;
-    private boolean isIncoming;
+    private boolean isIncoming, isAccepted = false;
     private DatabaseReference roomRef;
 
     private EglBase eglBase;
@@ -63,8 +67,11 @@ public class EncryptedCallActivity extends AppCompatActivity implements WebRTCSi
     private VideoTrack localVideoTrack;
     private SurfaceViewRenderer remoteRenderer, localRenderer;
     private WebRTCSignalingClient signalingClient;
+    private SessionDescription pendingOffer;
 
     private TextView statusTv, timerTv;
+    private LinearLayout incomingBar, activeControlsBar;
+    private Ringtone ringtone;
     private boolean isMuted = false, isMasked = false;
     private int seconds = 0;
     private Handler timerHandler = new Handler();
@@ -97,13 +104,11 @@ public class EncryptedCallActivity extends AppCompatActivity implements WebRTCSi
 
         roomId = myUid.compareTo(peerUid) < 0 ? (myUid + "_" + peerUid) : (peerUid + "_" + myUid);
         roomRef = FirebaseDatabase.getInstance().getReference().child("CallRooms").child(roomId);
-
         eglBase = EglBase.create();
 
         FrameLayout container = new FrameLayout(this);
         container.setBackgroundColor(0xFF0A0A0C);
 
-        // Full-screen Remote Video Renderer
         remoteRenderer = new SurfaceViewRenderer(this);
         remoteRenderer.init(eglBase.getEglBaseContext(), null);
         remoteRenderer.setMirror(false);
@@ -111,44 +116,68 @@ public class EncryptedCallActivity extends AppCompatActivity implements WebRTCSi
         container.addView(remoteRenderer, new FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
 
-        // Picture-in-Picture Local Video Renderer (Top-Right)
         localRenderer = new SurfaceViewRenderer(this);
         localRenderer.init(eglBase.getEglBaseContext(), null);
         localRenderer.setMirror(true);
         localRenderer.setZOrderMediaOverlay(true);
         localRenderer.setVisibility("video".equals(callType) ? View.VISIBLE : View.GONE);
-        FrameLayout.LayoutParams pipLp = new FrameLayout.LayoutParams(260, 360);
+        FrameLayout.LayoutParams pipLp = new FrameLayout.LayoutParams(250, 340);
         pipLp.gravity = Gravity.TOP | Gravity.END;
         pipLp.setMargins(0, 170, 32, 0);
         container.addView(localRenderer, pipLp);
 
-        // Royal Gold Overlay Controls
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setGravity(Gravity.CENTER_HORIZONTAL);
-        root.setPadding(48, 60, 48, 60);
+        root.setPadding(44, 56, 44, 56);
+
+        // Top Bar: Badge + Chat During Call Button
+        LinearLayout topRow = new LinearLayout(this);
+        topRow.setOrientation(LinearLayout.HORIZONTAL);
+        topRow.setGravity(Gravity.CENTER_VERTICAL);
 
         TextView badge = new TextView(this);
-        badge.setText("🛡️ P2P WEBRTC ENCRYPTED " + ("video".equals(callType) ? "HD VIDEO" : "AUDIO"));
+        badge.setText("🛡️ P2P ENCRYPTED " + ("video".equals(callType) ? "VIDEO" : "AUDIO"));
         badge.setTextColor(0xFF1A1200);
         badge.setTextSize(11f);
         badge.setTypeface(null, android.graphics.Typeface.BOLD);
         badge.setBackgroundResource(R.drawable.btn_emerald_pill);
-        badge.setPadding(36, 14, 36, 14);
-        root.addView(badge);
+        badge.setPadding(28, 12, 28, 12);
+        topRow.addView(badge);
+
+        View topSpacer = new View(this);
+        topSpacer.setLayoutParams(new LinearLayout.LayoutParams(0, 1, 1f));
+        topRow.addView(topSpacer);
+
+        Button chatWhileCallBtn = new Button(this);
+        chatWhileCallBtn.setText("💬 Chat");
+        chatWhileCallBtn.setAllCaps(false);
+        chatWhileCallBtn.setBackgroundResource(R.drawable.drawer_privacy_pill);
+        chatWhileCallBtn.setTextColor(0xFF1A1200);
+        chatWhileCallBtn.setTypeface(null, android.graphics.Typeface.BOLD);
+        chatWhileCallBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                isCallMinimized = true;
+                Toast.makeText(EncryptedCallActivity.this, "💬 Call active in background — You can chat now!", Toast.LENGTH_LONG).show();
+                moveTaskToBack(false);
+                finish();
+            }
+        });
+        topRow.addView(chatWhileCallBtn);
+        root.addView(topRow);
 
         if (!"video".equals(callType)) {
             LinearLayout avatarRing = new LinearLayout(this);
             avatarRing.setGravity(Gravity.CENTER);
             avatarRing.setBackgroundResource(R.drawable.drawer_gold_circle);
             avatarRing.setPadding(16, 16, 16, 16);
-            LinearLayout.LayoutParams ringLp = new LinearLayout.LayoutParams(240, 240);
-            ringLp.setMargins(0, 56, 0, 28);
+            LinearLayout.LayoutParams ringLp = new LinearLayout.LayoutParams(230, 230);
+            ringLp.setMargins(0, 48, 0, 24);
             avatarRing.setLayoutParams(ringLp);
 
             ImageView avatar = new ImageView(this);
             avatar.setImageResource(R.drawable.app_brand_logo);
-            avatarRing.addView(avatar, new LinearLayout.LayoutParams(200, 200));
+            avatarRing.addView(avatar, new LinearLayout.LayoutParams(190, 190));
             root.addView(avatarRing);
         }
 
@@ -160,9 +189,9 @@ public class EncryptedCallActivity extends AppCompatActivity implements WebRTCSi
         root.addView(nameTv);
 
         statusTv = new TextView(this);
-        statusTv.setText(isIncoming ? "🔒 Answering P2P Call..." : "📡 Connecting via STUN/TURN...");
+        statusTv.setText(isIncoming ? "📲 Incoming Encrypted Call..." : "📡 Ringing Securely...");
         statusTv.setTextColor(0xFFFFE082);
-        statusTv.setTextSize(14f);
+        statusTv.setTextSize(15f);
         statusTv.setPadding(0, 8, 0, 6);
         root.addView(statusTv);
 
@@ -177,9 +206,65 @@ public class EncryptedCallActivity extends AppCompatActivity implements WebRTCSi
         spacer.setLayoutParams(new LinearLayout.LayoutParams(1, 0, 1f));
         root.addView(spacer);
 
-        LinearLayout controls = new LinearLayout(this);
-        controls.setOrientation(LinearLayout.HORIZONTAL);
-        controls.setGravity(Gravity.CENTER);
+        // Incoming Accept / Decline Bar
+        incomingBar = new LinearLayout(this);
+        incomingBar.setOrientation(LinearLayout.HORIZONTAL);
+        incomingBar.setGravity(Gravity.CENTER);
+        incomingBar.setVisibility(isIncoming ? View.VISIBLE : View.GONE);
+
+        Button acceptBtn = new Button(this);
+        acceptBtn.setText("✅ Accept Call");
+        acceptBtn.setAllCaps(false);
+        acceptBtn.setBackgroundColor(0xFF2E7D32);
+        acceptBtn.setTextColor(0xFFFFFFFF);
+        acceptBtn.setTextSize(16f);
+        acceptBtn.setTypeface(null, android.graphics.Typeface.BOLD);
+        acceptBtn.setPadding(48, 28, 48, 28);
+        acceptBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                stopRingtone();
+                isAccepted = true;
+                incomingBar.setVisibility(View.GONE);
+                activeControlsBar.setVisibility(View.VISIBLE);
+                statusTv.setText("🔒 Connected • Live P2P Stream");
+                roomRef.child("status").setValue("connected");
+                timerHandler.postDelayed(timerRunnable, 1000);
+                if (pendingOffer != null) answerPendingOffer(pendingOffer);
+            }
+        });
+        incomingBar.addView(acceptBtn);
+
+        Button declineBtn = new Button(this);
+        declineBtn.setText("❌ Decline");
+        declineBtn.setAllCaps(false);
+        declineBtn.setBackgroundColor(0xFFC62828);
+        declineBtn.setTextColor(0xFFFFFFFF);
+        declineBtn.setTextSize(16f);
+        declineBtn.setTypeface(null, android.graphics.Typeface.BOLD);
+        declineBtn.setPadding(48, 28, 48, 28);
+        LinearLayout.LayoutParams dLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        dLp.setMargins(28, 0, 0, 0);
+        declineBtn.setLayoutParams(dLp);
+        declineBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                stopRingtone();
+                isCallMinimized = false;
+                if (signalingClient != null) signalingClient.destroyRoom();
+                finish();
+            }
+        });
+        incomingBar.addView(declineBtn);
+        root.addView(incomingBar);
+
+        // Active Call Controls (Mute + Voice Mask + End)
+        activeControlsBar = new LinearLayout(this);
+        activeControlsBar.setOrientation(LinearLayout.VERTICAL);
+        activeControlsBar.setGravity(Gravity.CENTER);
+        activeControlsBar.setVisibility(isIncoming ? View.GONE : View.VISIBLE);
+
+        LinearLayout btnRow = new LinearLayout(this);
+        btnRow.setOrientation(LinearLayout.HORIZONTAL);
+        btnRow.setGravity(Gravity.CENTER);
 
         final Button muteBtn = new Button(this);
         muteBtn.setText("🎙️ Mute");
@@ -197,7 +282,7 @@ public class EncryptedCallActivity extends AppCompatActivity implements WebRTCSi
                 muteBtn.setText(isMuted ? "🔇 Muted" : "🎙️ Mute");
             }
         });
-        controls.addView(muteBtn);
+        btnRow.addView(muteBtn);
 
         final Button maskBtn = new Button(this);
         maskBtn.setText("🎭 Voice Mask");
@@ -216,8 +301,8 @@ public class EncryptedCallActivity extends AppCompatActivity implements WebRTCSi
                 Toast.makeText(EncryptedCallActivity.this, isMasked ? "🎭 Voice Pitch Masking Active!" : "Normal Voice", Toast.LENGTH_SHORT).show();
             }
         });
-        controls.addView(maskBtn);
-        root.addView(controls);
+        btnRow.addView(maskBtn);
+        activeControlsBar.addView(btnRow);
 
         Button endBtn = new Button(this);
         endBtn.setText("🔴 End & Wipe Call");
@@ -226,16 +311,18 @@ public class EncryptedCallActivity extends AppCompatActivity implements WebRTCSi
         endBtn.setTextColor(0xFFFFFFFF);
         endBtn.setTextSize(16f);
         endBtn.setTypeface(null, android.graphics.Typeface.BOLD);
-        LinearLayout.LayoutParams eLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 135);
-        eLp.setMargins(0, 28, 0, 0);
+        LinearLayout.LayoutParams eLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 130);
+        eLp.setMargins(0, 24, 0, 0);
         endBtn.setLayoutParams(eLp);
         endBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
+                isCallMinimized = false;
                 if (signalingClient != null) signalingClient.destroyRoom();
                 finish();
             }
         });
-        root.addView(endBtn);
+        activeControlsBar.addView(endBtn);
+        root.addView(activeControlsBar);
 
         container.addView(root);
         setContentView(container);
@@ -243,53 +330,56 @@ public class EncryptedCallActivity extends AppCompatActivity implements WebRTCSi
         initWebRTCEngine();
 
         if (!isIncoming) {
+            isAccepted = true;
             HashMap<String, Object> callMap = new HashMap<>();
             callMap.put("caller", myUid);
             callMap.put("callee", peerUid);
             callMap.put("type", callType);
             callMap.put("status", "ringing");
             roomRef.setValue(callMap);
+        } else {
+            startRingtone();
         }
 
         signalingClient = new WebRTCSignalingClient(roomId, myUid, this);
+        if (!isIncoming) createAndSendOffer();
+    }
 
-        if (!isIncoming) {
-            createAndSendOffer();
-        }
+    private void startRingtone() {
+        try {
+            Uri uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE);
+            ringtone = RingtoneManager.getRingtone(getApplicationContext(), uri);
+            if (ringtone != null) ringtone.play();
+            HapticHelper.success(this);
+        } catch (Exception ignored) {}
+    }
+
+    private void stopRingtone() {
+        try {
+            if (ringtone != null && ringtone.isPlaying()) ringtone.stop();
+        } catch (Exception ignored) {}
     }
 
     private void initWebRTCEngine() {
-        PeerConnectionFactory.InitializationOptions initOptions =
-            PeerConnectionFactory.InitializationOptions.builder(this).createInitializationOptions();
-        PeerConnectionFactory.initialize(initOptions);
-
+        PeerConnectionFactory.initialize(PeerConnectionFactory.InitializationOptions.builder(this).createInitializationOptions());
         factory = PeerConnectionFactory.builder()
             .setVideoEncoderFactory(new DefaultVideoEncoderFactory(eglBase.getEglBaseContext(), true, true))
             .setVideoDecoderFactory(new DefaultVideoDecoderFactory(eglBase.getEglBaseContext()))
             .createPeerConnectionFactory();
 
         peerConnection = factory.createPeerConnection(WebRTCConfig.getIceConfiguration(), new PeerConnection.Observer() {
-            @Override
-            public void onIceCandidate(IceCandidate iceCandidate) {
-                if (signalingClient != null) signalingClient.sendIceCandidate(iceCandidate);
-            }
-            @Override
-            public void onAddStream(MediaStream mediaStream) {
-                if (!mediaStream.videoTracks.isEmpty()) {
-                    final VideoTrack remoteTrack = mediaStream.videoTracks.get(0);
-                    runOnUiThread(new Runnable() {
-                        @Override public void run() {
-                            remoteTrack.addSink(remoteRenderer);
-                        }
-                    });
+            @Override public void onIceCandidate(IceCandidate c) { if (signalingClient != null) signalingClient.sendIceCandidate(c); }
+            @Override public void onAddStream(MediaStream ms) {
+                if (!ms.videoTracks.isEmpty()) {
+                    final VideoTrack rt = ms.videoTracks.get(0);
+                    runOnUiThread(new Runnable() { @Override public void run() { rt.addSink(remoteRenderer); } });
                 }
             }
-            @Override
-            public void onIceConnectionChange(final PeerConnection.IceConnectionState newState) {
+            @Override public void onIceConnectionChange(final PeerConnection.IceConnectionState st) {
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
-                        if (newState == PeerConnection.IceConnectionState.CONNECTED) {
-                            statusTv.setText("🔒 Live P2P Encrypted Stream");
+                        if (st == PeerConnection.IceConnectionState.CONNECTED) {
+                            statusTv.setText("🔒 Connected • Live P2P Encrypted Stream");
                             timerHandler.removeCallbacks(timerRunnable);
                             timerHandler.postDelayed(timerRunnable, 1000);
                         }
@@ -308,9 +398,7 @@ public class EncryptedCallActivity extends AppCompatActivity implements WebRTCSi
 
         AudioSource audioSource = factory.createAudioSource(new MediaConstraints());
         localAudioTrack = factory.createAudioTrack("HELLO_AUDIO_0", audioSource);
-        if (peerConnection != null) {
-            peerConnection.addTrack(localAudioTrack, Collections.singletonList("HELLO_STREAM"));
-        }
+        if (peerConnection != null) peerConnection.addTrack(localAudioTrack, Collections.singletonList("HELLO_STREAM"));
 
         if ("video".equals(callType)) {
             videoCapturer = createCameraCapturer();
@@ -319,12 +407,9 @@ public class EncryptedCallActivity extends AppCompatActivity implements WebRTCSi
                 VideoSource videoSource = factory.createVideoSource(videoCapturer.isScreencast());
                 videoCapturer.initialize(sth, this, videoSource.getCapturerObserver());
                 try { videoCapturer.startCapture(640, 480, 24); } catch (Exception ignored) {}
-
                 localVideoTrack = factory.createVideoTrack("HELLO_VIDEO_0", videoSource);
                 localVideoTrack.addSink(localRenderer);
-                if (peerConnection != null) {
-                    peerConnection.addTrack(localVideoTrack, Collections.singletonList("HELLO_STREAM"));
-                }
+                if (peerConnection != null) peerConnection.addTrack(localVideoTrack, Collections.singletonList("HELLO_STREAM"));
             }
         }
     }
@@ -349,10 +434,8 @@ public class EncryptedCallActivity extends AppCompatActivity implements WebRTCSi
         MediaConstraints mc = new MediaConstraints();
         mc.mandatory.add(new MediaConstraints.KeyValuePair("OfferToReceiveAudio", "true"));
         mc.mandatory.add(new MediaConstraints.KeyValuePair("OfferToReceiveVideo", "video".equals(callType) ? "true" : "false"));
-
         peerConnection.createOffer(new SimpleSdpObserver() {
-            @Override
-            public void onCreateSuccess(SessionDescription sdp) {
+            @Override public void onCreateSuccess(SessionDescription sdp) {
                 peerConnection.setLocalDescription(new SimpleSdpObserver(), sdp);
                 if (signalingClient != null) signalingClient.sendOffer(sdp);
             }
@@ -361,16 +444,20 @@ public class EncryptedCallActivity extends AppCompatActivity implements WebRTCSi
 
     @Override
     public void onRemoteOfferReceived(SessionDescription sdp) {
-        if (!isIncoming || peerConnection == null) return;
+        if (!isIncoming) return;
+        pendingOffer = sdp;
+        if (isAccepted) answerPendingOffer(sdp);
+    }
+
+    private void answerPendingOffer(SessionDescription sdp) {
+        if (peerConnection == null) return;
         peerConnection.setRemoteDescription(new SimpleSdpObserver() {
-            @Override
-            public void onSetSuccess() {
+            @Override public void onSetSuccess() {
                 MediaConstraints mc = new MediaConstraints();
                 mc.mandatory.add(new MediaConstraints.KeyValuePair("OfferToReceiveAudio", "true"));
                 mc.mandatory.add(new MediaConstraints.KeyValuePair("OfferToReceiveVideo", "video".equals(callType) ? "true" : "false"));
                 peerConnection.createAnswer(new SimpleSdpObserver() {
-                    @Override
-                    public void onCreateSuccess(SessionDescription ans) {
+                    @Override public void onCreateSuccess(SessionDescription ans) {
                         peerConnection.setLocalDescription(new SimpleSdpObserver(), ans);
                         if (signalingClient != null) signalingClient.sendAnswer(ans);
                     }
@@ -381,21 +468,29 @@ public class EncryptedCallActivity extends AppCompatActivity implements WebRTCSi
 
     @Override
     public void onRemoteAnswerReceived(SessionDescription sdp) {
-        if (isIncoming || peerConnection == null) return;
-        peerConnection.setRemoteDescription(new SimpleSdpObserver(), sdp);
+        if (!isIncoming && peerConnection != null) {
+            peerConnection.setRemoteDescription(new SimpleSdpObserver(), sdp);
+            runOnUiThread(new Runnable() {
+                @Override public void run() {
+                    statusTv.setText("🔒 Connected • Live P2P Encrypted Stream");
+                    timerHandler.removeCallbacks(timerRunnable);
+                    timerHandler.postDelayed(timerRunnable, 1000);
+                }
+            });
+        }
     }
 
     @Override
     public void onRemoteIceCandidateReceived(IceCandidate candidate) {
-        if (peerConnection != null) {
-            peerConnection.addIceCandidate(candidate);
-        }
+        if (peerConnection != null) peerConnection.addIceCandidate(candidate);
     }
 
     @Override
     public void onCallEnded() {
         runOnUiThread(new Runnable() {
             @Override public void run() {
+                stopRingtone();
+                isCallMinimized = false;
                 Toast.makeText(EncryptedCallActivity.this, "Call Ended • Zero Trace Left", Toast.LENGTH_SHORT).show();
                 finish();
             }
@@ -405,15 +500,18 @@ public class EncryptedCallActivity extends AppCompatActivity implements WebRTCSi
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        stopRingtone();
         timerHandler.removeCallbacks(timerRunnable);
-        try {
-            if (videoCapturer != null) { videoCapturer.stopCapture(); videoCapturer.dispose(); }
-            if (localRenderer != null) localRenderer.release();
-            if (remoteRenderer != null) remoteRenderer.release();
-            if (peerConnection != null) peerConnection.close();
-            if (eglBase != null) eglBase.release();
-        } catch (Exception ignored) {}
-        if (signalingClient != null) signalingClient.destroyRoom();
+        if (!isCallMinimized) {
+            try {
+                if (videoCapturer != null) { videoCapturer.stopCapture(); videoCapturer.dispose(); }
+                if (localRenderer != null) localRenderer.release();
+                if (remoteRenderer != null) remoteRenderer.release();
+                if (peerConnection != null) peerConnection.close();
+                if (eglBase != null) eglBase.release();
+            } catch (Exception ignored) {}
+            if (signalingClient != null) signalingClient.destroyRoom();
+        }
     }
 
     private static class SimpleSdpObserver implements SdpObserver {

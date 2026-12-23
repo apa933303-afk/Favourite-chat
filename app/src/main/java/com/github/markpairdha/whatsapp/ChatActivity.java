@@ -256,7 +256,7 @@ public class ChatActivity extends AppCompatActivity {
                 android.widget.PopupMenu pm = new android.widget.PopupMenu(ChatActivity.this, v);
                 pm.getMenu().add(0, 1, 0, "⚡ Chat Super Powers (Timer, Ink, Alias)");
                 pm.getMenu().add(0, 2, 1, "🖼️ Change Wallpaper / Theme Studio");
-                pm.getMenu().add(0, 3, 2, "🔕 Mute Notifications");
+                pm.getMenu().add(0, 3, 2, "🔍 Search in Chat");
                 pm.getMenu().add(0, 4, 3, "🧹 Clear History");
                 pm.getMenu().add(0, 5, 4, "🗑️ Delete Chat");
                 pm.setOnMenuItemClickListener(new android.widget.PopupMenu.OnMenuItemClickListener() {
@@ -264,7 +264,27 @@ public class ChatActivity extends AppCompatActivity {
                         int id = item.getItemId();
                         if (id == 1) showChatSuperPowersDialog();
                         else if (id == 2) startActivity(new Intent(ChatActivity.this, ThemeStudioActivity.class));
-                        else if (id == 3) Toast.makeText(ChatActivity.this, "🔕 Chat Muted", Toast.LENGTH_SHORT).show();
+                        else if (id == 3) {
+                            final EditText sEt = new EditText(ChatActivity.this);
+                            sEt.setHint("Type word to search in chat...");
+                            new AlertDialog.Builder(ChatActivity.this)
+                                .setTitle("🔍 Search Messages")
+                                .setView(sEt)
+                                .setPositiveButton("Find", new DialogInterface.OnClickListener() {
+                                    @Override public void onClick(DialogInterface d, int w) {
+                                        String q = sEt.getText().toString().trim().toLowerCase();
+                                        for (int idx = 0; idx < messagesList.size(); idx++) {
+                                            String dec = CryptoHelper.decrypt(messagesList.get(idx).getMessage(), messageSenderID, messageReceiverID);
+                                            if (dec.toLowerCase().contains(q)) {
+                                                userMessagesList.smoothScrollToPosition(idx);
+                                                Toast.makeText(ChatActivity.this, "✅ Found message #" + (idx + 1), Toast.LENGTH_SHORT).show();
+                                                return;
+                                            }
+                                        }
+                                        Toast.makeText(ChatActivity.this, "No matching message found", Toast.LENGTH_SHORT).show();
+                                    }
+                                }).setNegativeButton("Cancel", null).show();
+                        }
                         else if (id == 4) {
                             RootRef.child("Messages").child(messageSenderID).child(messageReceiverID).removeValue();
                             messagesList.clear(); messageAdapter.notifyDataSetChanged();
@@ -487,6 +507,39 @@ public class ChatActivity extends AppCompatActivity {
             final String messagePushID = userMessageKeyRef.getKey();
             if (isVanishMode && messagePushID != null) vanishKeys.add(messagePushID);
 
+            if (checker.equals("image") || checker.equals("view_once")) {
+                try {
+                    java.io.InputStream is = getContentResolver().openInputStream(fileUri);
+                    android.graphics.Bitmap bmp = android.graphics.BitmapFactory.decodeStream(is);
+                    if (bmp != null) {
+                        int maxW = 640;
+                        if (bmp.getWidth() > maxW) {
+                            int nh = (int) (bmp.getHeight() * ((float) maxW / bmp.getWidth()));
+                            bmp = android.graphics.Bitmap.createScaledBitmap(bmp, maxW, nh, true);
+                        }
+                        java.io.ByteArrayOutputStream baos = new java.io.ByteArrayOutputStream();
+                        bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 70, baos);
+                        String b64 = "BASE64:" + android.util.Base64.encodeToString(baos.toByteArray(), android.util.Base64.NO_WRAP);
+
+                        Map<String, Object> messageTextBody = new HashMap<>();
+                        messageTextBody.put("message", b64);
+                        messageTextBody.put("name", "photo.jpg");
+                        messageTextBody.put("type", checker);
+                        messageTextBody.put("from", messageSenderID);
+                        messageTextBody.put("to", messageReceiverID);
+                        messageTextBody.put("messageID", messagePushID);
+                        messageTextBody.put("time", saveCurrentTime);
+                        messageTextBody.put("date", saveCurrentDate);
+
+                        Map<String, Object> messageBodyDetails = new HashMap<>();
+                        messageBodyDetails.put(messageSenderRef + "/" + messagePushID, messageTextBody);
+                        messageBodyDetails.put(messageReceiverRef + "/" + messagePushID, messageTextBody);
+                        RootRef.updateChildren(messageBodyDetails);
+                    }
+                } catch (Exception ignored) {}
+                loadingBar.dismiss();
+                return;
+            }
             if (!checker.equals("image") && !checker.equals("view_once")) {
                 StorageReference storageReference = FirebaseStorage.getInstance().getReference().child("Document Files");
                 final StorageReference filePath = storageReference.child(messagePushID + "." + checker);
