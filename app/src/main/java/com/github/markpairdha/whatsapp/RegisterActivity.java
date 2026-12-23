@@ -84,7 +84,7 @@ public class RegisterActivity extends AppCompatActivity {
                    if(task.isSuccessful())
                    {
                        String deviceToken = "default_token";
-                       String currentUserID = mAuth.getCurrentUser().getUid();
+                       String currentUserID = (mAuth.getCurrentUser() != null ? mAuth.getCurrentUser().getUid() : "");
                        RootRef.child("Users").child(currentUserID).setValue("");
                        RootRef.child("Users").child(currentUserID).child("device_token").setValue(deviceToken);
                        SendUserToMainActivity();

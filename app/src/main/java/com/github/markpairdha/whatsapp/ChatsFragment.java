@@ -48,7 +48,7 @@ public class ChatsFragment extends Fragment
         PrivateChatsView = inflater.inflate(R.layout.fragment_chats, container, false);
 
         mAuth = FirebaseAuth.getInstance();
-        currentUserID = mAuth.getCurrentUser().getUid();
+        currentUserID = (mAuth.getCurrentUser() != null ? mAuth.getCurrentUser().getUid() : "");
         ChatsRef = FirebaseDatabase.getInstance().getReference().child("Contacts").child(currentUserID);
         UsersRef = FirebaseDatabase.getInstance().getReference().child("Users");
 

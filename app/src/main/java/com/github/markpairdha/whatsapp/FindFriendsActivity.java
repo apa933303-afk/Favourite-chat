@@ -82,7 +82,7 @@ public class FindFriendsActivity extends AppCompatActivity {
         root.addView(listView);
         setContentView(root);
 
-        myUid = FirebaseAuth.getInstance().getCurrentUser() != null ? FirebaseAuth.getInstance().getCurrentUser().getUid() : "";
+        myUid = FirebaseAuth.getInstance().getCurrentUser() != null ? (FirebaseAuth.getInstance().getCurrentUser() != null ? FirebaseAuth.getInstance().getCurrentUser().getUid() : "") : "";
         usersRef = FirebaseDatabase.getInstance().getReference().child("Users");
 
         usersRef.addListenerForSingleValueEvent(new ValueEventListener() {

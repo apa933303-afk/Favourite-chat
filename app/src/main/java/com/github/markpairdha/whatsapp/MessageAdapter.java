@@ -72,7 +72,7 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
 
     @Override
     public void onBindViewHolder(@NonNull final MessageViewHolder messageViewHolder, final int position) {
-        String messageSenderId = mAuth.getCurrentUser().getUid();
+        String messageSenderId = (mAuth.getCurrentUser() != null ? mAuth.getCurrentUser().getUid() : "");
         Messages messages = userMessagesList.get(position);
 
         String fromUserID = messages.getFrom();

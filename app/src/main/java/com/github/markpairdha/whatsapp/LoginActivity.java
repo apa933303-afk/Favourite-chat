@@ -100,7 +100,7 @@ public class LoginActivity extends AppCompatActivity {
                     public void onComplete(@NonNull Task<AuthResult> task) {
                         loadingBar.dismiss();
                         if (task.isSuccessful() && mAuth.getCurrentUser() != null) {
-                            String uid = mAuth.getCurrentUser().getUid();
+                            String uid = (mAuth.getCurrentUser() != null ? mAuth.getCurrentUser().getUid() : "");
                             HashMap<String, Object> map = new HashMap<>();
                             map.put("uid", uid);
                             map.put("name", chosenName);
@@ -161,7 +161,7 @@ public class LoginActivity extends AppCompatActivity {
                     mAuth.createUserWithEmailAndPassword(em, pw).addOnCompleteListener(new OnCompleteListener<AuthResult>() {
                         @Override public void onComplete(@NonNull Task<AuthResult> task) {
                             if (task.isSuccessful() && mAuth.getCurrentUser() != null) {
-                                String uid = mAuth.getCurrentUser().getUid();
+                                String uid = (mAuth.getCurrentUser() != null ? mAuth.getCurrentUser().getUid() : "");
                                 RootRef.child("Users").child(uid).child("uid").setValue(uid);
                                 startActivity(new Intent(LoginActivity.this, MainActivity.class));
                                 finish();

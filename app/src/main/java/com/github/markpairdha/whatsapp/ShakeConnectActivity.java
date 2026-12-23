@@ -81,7 +81,7 @@ public class ShakeConnectActivity extends AppCompatActivity implements SensorEve
         setContentView(root);
 
         if (FirebaseAuth.getInstance().getCurrentUser() != null) {
-            myUid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+            myUid = (FirebaseAuth.getInstance().getCurrentUser() != null ? FirebaseAuth.getInstance().getCurrentUser().getUid() : "");
         }
         rootRef = FirebaseDatabase.getInstance().getReference();
 

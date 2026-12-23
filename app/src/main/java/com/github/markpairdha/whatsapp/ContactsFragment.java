@@ -54,7 +54,7 @@ public class ContactsFragment extends Fragment
 
 
         mAuth = FirebaseAuth.getInstance();
-        currentUserID = mAuth.getCurrentUser().getUid();
+        currentUserID = (mAuth.getCurrentUser() != null ? mAuth.getCurrentUser().getUid() : "");
 
 
         ContacsRef = FirebaseDatabase.getInstance().getReference().child("Contacts").child(currentUserID);

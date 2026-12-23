@@ -94,7 +94,7 @@ public class ChatActivity extends AppCompatActivity
         setContentView(R.layout.activity_chat);
 
         mAuth = FirebaseAuth.getInstance();
-        messageSenderID = mAuth.getCurrentUser().getUid();
+        messageSenderID = (mAuth.getCurrentUser() != null ? mAuth.getCurrentUser().getUid() : "");
         RootRef = FirebaseDatabase.getInstance().getReference();
 
 

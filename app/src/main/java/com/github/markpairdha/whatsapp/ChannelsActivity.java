@@ -89,7 +89,7 @@ public class ChannelsActivity extends AppCompatActivity {
         root.addView(inputBar);
         setContentView(root);
 
-        uid = FirebaseAuth.getInstance().getCurrentUser() != null ? FirebaseAuth.getInstance().getCurrentUser().getUid() : "anon";
+        uid = FirebaseAuth.getInstance().getCurrentUser() != null ? (FirebaseAuth.getInstance().getCurrentUser() != null ? FirebaseAuth.getInstance().getCurrentUser().getUid() : "") : "anon";
         channelRef = FirebaseDatabase.getInstance().getReference().child("BroadcastChannels").child("GlobalIndia");
 
         sendBtn.setOnClickListener(new View.OnClickListener() {

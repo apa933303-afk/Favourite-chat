@@ -307,7 +307,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void VerifyUserExistence() {
         if (mAuth.getCurrentUser() == null) return;
-        String uid = mAuth.getCurrentUser().getUid();
+        String uid = (mAuth.getCurrentUser() != null ? mAuth.getCurrentUser().getUid() : "");
         RootRef.child("Users").child(uid).addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {

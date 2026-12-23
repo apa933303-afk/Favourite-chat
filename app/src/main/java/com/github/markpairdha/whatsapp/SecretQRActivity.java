@@ -52,7 +52,7 @@ public class SecretQRActivity extends AppCompatActivity {
         codeDisplay = findViewById(R.id.invite_code_display);
         friendInviteInput = findViewById(R.id.input_friend_invite);
 
-        currentUserId = FirebaseAuth.getInstance().getCurrentUser().getUid();
+        currentUserId = (FirebaseAuth.getInstance().getCurrentUser() != null ? FirebaseAuth.getInstance().getCurrentUser().getUid() : "");
         rootRef = FirebaseDatabase.getInstance().getReference();
 
         generateOneTimeInvite();

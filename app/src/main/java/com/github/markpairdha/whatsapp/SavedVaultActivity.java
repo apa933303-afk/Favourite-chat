@@ -106,7 +106,7 @@ public class SavedVaultActivity extends AppCompatActivity {
         setContentView(root);
 
         if (FirebaseAuth.getInstance().getCurrentUser() == null) return;
-        uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+        uid = (FirebaseAuth.getInstance().getCurrentUser() != null ? FirebaseAuth.getInstance().getCurrentUser().getUid() : "");
         vaultRef = FirebaseDatabase.getInstance().getReference().child("SavedVault").child(uid);
 
         saveBtn.setOnClickListener(new View.OnClickListener() {

@@ -44,7 +44,7 @@ public class ProfileActivity extends AppCompatActivity {
 
         // from FindFriendsActivity.java
         receiverUserID = getIntent().getExtras().get("visit_user_id").toString();
-        senderUserID = mAuth.getCurrentUser().getUid();
+        senderUserID = (mAuth.getCurrentUser() != null ? mAuth.getCurrentUser().getUid() : "");
 
         userProfileImage = (CircleImageView) findViewById(R.id.visit_profile_image);
         userProfileName = (TextView) findViewById(R.id.visit_user_name);

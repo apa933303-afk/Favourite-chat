@@ -143,7 +143,7 @@ public class RecoveryActivity extends AppCompatActivity {
         sp.edit().putString("seed_phrase_12", phrase).apply();
 
         if (FirebaseAuth.getInstance().getCurrentUser() != null) {
-            String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+            String uid = (FirebaseAuth.getInstance().getCurrentUser() != null ? FirebaseAuth.getInstance().getCurrentUser().getUid() : "");
             String hash = sha256(phrase);
             FirebaseDatabase.getInstance().getReference().child("RecoveryMap").child(hash).setValue(uid);
         }
@@ -165,7 +165,7 @@ public class RecoveryActivity extends AppCompatActivity {
                     @Override
                     public void onComplete(@NonNull Task<AuthResult> task) {
                         if (task.isSuccessful() && FirebaseAuth.getInstance().getCurrentUser() != null && oldUid != null) {
-                            final String newUid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+                            final String newUid = (FirebaseAuth.getInstance().getCurrentUser() != null ? FirebaseAuth.getInstance().getCurrentUser().getUid() : "");
                             rootRef.child("Users").child(oldUid).addListenerForSingleValueEvent(new ValueEventListener() {
                                 @Override
                                 public void onDataChange(@NonNull DataSnapshot userSnap) {
