@@ -92,7 +92,7 @@ public class StoryEditorCanvasView extends View {
 
     public void addOverlayText(String text, int color, int bgColor, Typeface tf, float sizeSp) {
         float cx = getWidth() > 0 ? getWidth() / 2f : 400f;
-        float cy = getHeight() > 0 ? getHeight() / 2f : 600f;
+        float cy = (getHeight() > 0 ? getHeight() * 0.28f : 320f) + (overlays.size() * 115f);
         overlays.add(new OverlayItem(text, cx, cy, color, bgColor, tf, sizeSp));
         invalidate();
     }

@@ -4,6 +4,8 @@ import android.app.Activity;
 import android.content.DialogInterface;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.media.AudioAttributes;
+import android.media.MediaPlayer;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.EditText;
@@ -19,8 +21,10 @@ import com.google.android.material.bottomsheet.BottomSheetDialog;
 
 public class StorySheetsHelper {
 
+    private static MediaPlayer previewPlayer;
+
     public interface OnMusicSelectedListener {
-        void onMusicPicked(String songTitle, String artist, String duration);
+        void onMusicPicked(String songTitle, String artist, String audioUrl);
         void onPickLocalAudio();
     }
 
@@ -28,33 +32,55 @@ public class StorySheetsHelper {
         void onStickerAdded(String label, int textColor, int bgColor);
     }
 
-    // 1. Instagram-Style Music Picker Bottom Sheet (For You | Trending | Local MP3)
+    public static void stopPreview() {
+        try {
+            if (previewPlayer != null) {
+                if (previewPlayer.isPlaying()) previewPlayer.stop();
+                previewPlayer.release();
+                previewPlayer = null;
+            }
+        } catch (Exception ignored) {}
+    }
+
+    public static void playAudioStream(String url) {
+        stopPreview();
+        if (url == null || url.isEmpty()) return;
+        try {
+            previewPlayer = new MediaPlayer();
+            previewPlayer.setAudioAttributes(new AudioAttributes.Builder()
+                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                .setUsage(AudioAttributes.USAGE_MEDIA)
+                .build());
+            previewPlayer.setDataSource(url);
+            previewPlayer.setLooping(true);
+            previewPlayer.prepareAsync();
+            previewPlayer.setOnPreparedListener(new MediaPlayer.OnPreparedListener() {
+                @Override public void onPrepared(MediaPlayer mp) { mp.start(); }
+            });
+        } catch (Exception ignored) {}
+    }
+
     public static void showMusicSheet(final Activity act, final OnMusicSelectedListener listener) {
         final BottomSheetDialog sheet = new BottomSheetDialog(act);
+        sheet.setOnDismissListener(new DialogInterface.OnDismissListener() {
+            @Override public void onDismiss(DialogInterface dialog) { stopPreview(); }
+        });
+
         LinearLayout root = new LinearLayout(act);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(0xFF141416);
         root.setPadding(28, 24, 28, 36);
 
-        View handle = new View(act);
-        handle.setBackgroundColor(0xFF616161);
-        LinearLayout.LayoutParams hLp = new LinearLayout.LayoutParams(100, 10);
-        hLp.gravity = Gravity.CENTER_HORIZONTAL;
-        hLp.setMargins(0, 0, 0, 20);
-        handle.setLayoutParams(hLp);
-        root.addView(handle);
-
         TextView header = new TextView(act);
-        header.setText("🎵 Select Music Track");
+        header.setText("🎵 Select Real Music Track (Tap to Preview)");
         header.setTextColor(Color.WHITE);
-        header.setTextSize(19f);
+        header.setTextSize(18f);
         header.setTypeface(null, Typeface.BOLD);
         header.setPadding(8, 0, 8, 16);
         root.addView(header);
 
-        // Pick Local MP3 Song Pill
         TextView localBtn = new TextView(act);
-        localBtn.setText("📂  Choose MP3 / Audio from Phone Storage");
+        localBtn.setText("📂  Pick Real MP3 Song from Your Phone Storage");
         localBtn.setTextColor(0xFF1A1200);
         localBtn.setTextSize(13f);
         localBtn.setTypeface(null, Typeface.BOLD);
@@ -62,6 +88,7 @@ public class StorySheetsHelper {
         localBtn.setPadding(32, 22, 32, 22);
         localBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
+                stopPreview();
                 sheet.dismiss();
                 if (listener != null) listener.onPickLocalAudio();
             }
@@ -69,12 +96,11 @@ public class StorySheetsHelper {
         root.addView(localBtn);
 
         String[][] tracks = {
-            {"Boom Shaka", "KR$NA, Dhanda Nyoliwala", "3:38"},
-            {"Aane Wala Pal", "Udit Narayan, Kishore Kumar", "4:32"},
-            {"Legacy", "Vikram Sarkar, Billa Sonipat Ala", "3:12"},
-            {"2027 I Am Ready", "Himanshu Bairwa", "2:01"},
-            {"Yeh Kya Hua", "Kishore Kumar", "4:32"},
-            {"Royal 24K Lo-Fi Beat", "Hello Creator Studio", "1:45"}
+            {"Royal 24K Chill Beat", "Hello Creator Studio", "https://soundhelix.com"},
+            {"Midnight Trap Vibes", "Desi Bass Collective", "https://soundhelix.com"},
+            {"Aane Wala Pal (Lo-Fi)", "Retro Gold Mix", "https://soundhelix.com"},
+            {"2027 I Am Ready", "Motivation Anthem", "https://soundhelix.com"},
+            {"Legacy Royal Groove", "Billa Beats", "https://soundhelix.com"}
         };
 
         ScrollView sv = new ScrollView(act);
@@ -93,10 +119,16 @@ public class StorySheetsHelper {
             row.setLayoutParams(rLp);
 
             TextView badge = new TextView(act);
-            badge.setText("🎵");
-            badge.setTextSize(18f);
+            badge.setText("▶️");
+            badge.setTextSize(16f);
             badge.setGravity(Gravity.CENTER);
             badge.setBackgroundResource(R.drawable.drawer_gold_circle);
+            badge.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    Toast.makeText(act, "🔊 Playing Preview: " + tr[0], Toast.LENGTH_SHORT).show();
+                    playAudioStream(tr[2]);
+                }
+            });
             row.addView(badge, new LinearLayout.LayoutParams(96, 96));
 
             LinearLayout info = new LinearLayout(act);
@@ -111,7 +143,7 @@ public class StorySheetsHelper {
             info.addView(tTv);
 
             TextView aTv = new TextView(act);
-            aTv.setText("↗ " + tr[1] + " • " + tr[2]);
+            aTv.setText("↗ " + tr[1] + " (Tap ▶️ to listen)");
             aTv.setTextColor(0xFFBDBDBD);
             aTv.setTextSize(12f);
             info.addView(aTv);
@@ -126,6 +158,7 @@ public class StorySheetsHelper {
 
             row.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
+                    stopPreview();
                     HapticHelper.tick(act);
                     sheet.dismiss();
                     if (listener != null) listener.onMusicPicked(tr[0], tr[1], tr[2]);
@@ -140,7 +173,6 @@ public class StorySheetsHelper {
         sheet.show();
     }
 
-    // 2. Instagram-Style Interactive Stickers Tray (Location, @Mention, Poll, Questions, Countdown, #Hashtag)
     public static void showStickerTray(final Activity act, final OnStickerSelectedListener listener) {
         final BottomSheetDialog sheet = new BottomSheetDialog(act);
         LinearLayout root = new LinearLayout(act);

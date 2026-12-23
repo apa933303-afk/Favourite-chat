@@ -50,6 +50,7 @@ public class StoryEditorActivity extends AppCompatActivity {
     private int currentBrushColor = 0xFFFF1744;
     private int durationSec = 15;
     private String selectedMusicTag = "";
+    private String selectedAudioUrl = "";
     private String myUid, myName = "Hello Creator";
 
     @Override
@@ -309,7 +310,8 @@ public class StoryEditorActivity extends AppCompatActivity {
             });
         } else if (idx == 2) {
             StorySheetsHelper.showMusicSheet(this, new StorySheetsHelper.OnMusicSelectedListener() {
-                @Override public void onMusicPicked(String songTitle, String artist, String duration) {
+                @Override public void onMusicPicked(String songTitle, String artist, String audioUrl) {
+                    selectedAudioUrl = audioUrl;
                     selectedMusicTag = "🎵 " + songTitle + " • " + artist;
                     canvasView.addOverlayText(selectedMusicTag, 0xFF1A1200, 0xFFFFC107, Typeface.DEFAULT_BOLD, 36f);
                 }
@@ -375,6 +377,7 @@ public class StoryEditorActivity extends AppCompatActivity {
         postMap.put("caption", cap);
         postMap.put("media", b64);
         postMap.put("music", selectedMusicTag);
+        postMap.put("audioUrl", selectedAudioUrl);
         postMap.put("duration", durationSec);
         postMap.put("privacy", privacy);
         postMap.put("time", timeStr);

@@ -179,7 +179,7 @@ public class StoriesFeedActivity extends AppCompatActivity {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 storyRingsContainer.removeAllViews();
-                addStoryRing("＋", "Add Story", null, "", 0, 15, null);
+                addStoryRing("＋", "Add Story", null, "", null, 0, 15, null);
 
                 long now = System.currentTimeMillis();
                 long dayMs = 24L * 60L * 60L * 1000L;
@@ -197,11 +197,12 @@ public class StoriesFeedActivity extends AppCompatActivity {
                     String author = ds.child("author").getValue(String.class);
                     String caption = ds.child("caption").getValue(String.class);
                     String media = ds.child("media").getValue(String.class);
+                    String audioUrl = ds.child("audioUrl").getValue(String.class);
                     Long views = ds.child("views").getValue(Long.class);
                     Long dur = ds.child("duration").getValue(Long.class);
                     if (author != null) {
                         String init = !author.isEmpty() ? author.substring(0, 1).toUpperCase(Locale.ROOT) : "S";
-                        addStoryRing(init, author, media, caption, views != null ? views : 1, dur != null ? dur.intValue() : 15, ds.getKey());
+                        addStoryRing(init, author, media, caption, audioUrl, views != null ? views : 1, dur != null ? dur.intValue() : 15, ds.getKey());
                     }
                 }
             }
@@ -209,7 +210,7 @@ public class StoriesFeedActivity extends AppCompatActivity {
         });
     }
 
-    private void addStoryRing(String initial, final String author, final String media, final String caption,
+    private void addStoryRing(String initial, final String author, final String media, final String caption, final String audioUrl,
                               final long views, final int durationSec, final String key) {
         LinearLayout cell = new LinearLayout(this);
         cell.setOrientation(LinearLayout.VERTICAL);
@@ -244,13 +245,14 @@ public class StoriesFeedActivity extends AppCompatActivity {
                     return;
                 }
                 rootRef.child("Stories24h").child(key).child("views").setValue(views + 1);
-                openFullscreenStoryViewer(author, media, caption, views + 1, durationSec);
+                openFullscreenStoryViewer(author, media, caption, audioUrl, views + 1, durationSec);
             }
         });
         storyRingsContainer.addView(cell);
     }
 
-    private void openFullscreenStoryViewer(String author, String media, String caption, long views, int durationSec) {
+    private void openFullscreenStoryViewer(String author, String media, String caption, String audioUrl, long views, int durationSec) {
+        if (audioUrl != null && !audioUrl.isEmpty()) StorySheetsHelper.playAudioStream(audioUrl);
         final android.app.Dialog dialog = new android.app.Dialog(this, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
         FrameLayout box = new FrameLayout(this);
         box.setBackgroundColor(Color.BLACK);
@@ -293,7 +295,7 @@ public class StoriesFeedActivity extends AppCompatActivity {
         closeX.setTextColor(Color.WHITE);
         closeX.setTextSize(22f);
         closeX.setPadding(20, 8, 20, 8);
-        closeX.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { dialog.dismiss(); } });
+        closeX.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { StorySheetsHelper.stopPreview(); dialog.dismiss(); } });
         userRow.addView(closeX);
         topHud.addView(userRow);
         box.addView(topHud, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.TOP));
@@ -315,7 +317,7 @@ public class StoriesFeedActivity extends AppCompatActivity {
                 p += 2;
                 pb.setProgress(p);
                 if (p < 100 && dialog.isShowing()) h.postDelayed(this, stepDelayMs);
-                else if (dialog.isShowing()) dialog.dismiss();
+                else if (dialog.isShowing()) { StorySheetsHelper.stopPreview(); dialog.dismiss(); }
             }
         };
         h.postDelayed(tick, stepDelayMs);
