@@ -7,6 +7,7 @@ import android.view.Gravity;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowManager;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.ImageButton;
@@ -41,6 +42,8 @@ public class GroupChatActivity extends AppCompatActivity {
     private TextView pinnedMsgTv, translateBannerTv, gSub;
     private ArrayList<String> groupMsgs = new ArrayList<>();
     private ArrayList<String> rawMsgs = new ArrayList<>();
+    private ArrayList<String> msgSenderUids = new ArrayList<>();
+    private ArrayList<String> msgSenderNames = new ArrayList<>();
     private ArrayList<Boolean> isMineList = new ArrayList<>();
     private ArrayAdapter<String> adapter;
 
@@ -48,6 +51,16 @@ public class GroupChatActivity extends AppCompatActivity {
     private String currentGroupName, currentUserID, currentUserName = "Member";
     private boolean isGroupMasked = false, isMuted = false, isTranslateOn = false;
     private int maskId;
+
+    // Telegram Owner & Admin State
+    private String ownerUid = "";
+    private boolean onlyAdminsCanSend = false;
+    private boolean restrictSaving = false;
+    private int slowModeSeconds = 0;
+    private long lastSentTimestamp = 0;
+    private String myCustomBadge = "";
+    private final HashMap<String, Boolean> bannedUsers = new HashMap<>();
+    private final HashMap<String, String> userBadges = new HashMap<>();
 
     private static final String[] TRUTHS = {
         "अपना सबसे बड़ा सीक्रेट बताओ जो किसी को नहीं पता!",
@@ -133,11 +146,11 @@ public class GroupChatActivity extends AppCompatActivity {
         pinBar.addView(pinnedMsgTv, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
         root.addView(pinBar);
 
-        // 3. Telegram-Style Translate Bar
+        // 3. Translate & Protected Content Status Bar
         translateBannerTv = new TextView(this);
-        translateBannerTv.setText("🌐 Translate Messages (Tap to Toggle Hindi / English Mode)");
+        translateBannerTv.setText("🌐 Translate Messages (Tap to Toggle Hindi / English)");
         translateBannerTv.setTextColor(0xFF1A1200);
-        translateBannerTv.setTextSize(12f);
+        translateBannerTv.setTextSize(11f);
         translateBannerTv.setTypeface(null, android.graphics.Typeface.BOLD);
         translateBannerTv.setGravity(Gravity.CENTER);
         translateBannerTv.setBackgroundColor(0xFFFFECB3);
@@ -175,6 +188,7 @@ public class GroupChatActivity extends AppCompatActivity {
                 bubble.setText(groupMsgs.get(position));
                 bubble.setTextColor(mine ? 0xFF111111 : tCol);
                 bubble.setTextSize(14f);
+                bubble.setTextIsSelectable(!restrictSaving);
                 bubble.setPadding(34, 22, 34, 22);
                 bubble.setBackground(ThemeManagerHelper.makeBubbleDrawable(mine ? sCol : rCol, mine));
                 bubble.setMaxWidth(780);
@@ -183,6 +197,49 @@ public class GroupChatActivity extends AppCompatActivity {
             }
         };
         groupListView.setAdapter(adapter);
+
+        // Owner Long-Press on any member's message to Assign Badge or Ban Member
+        groupListView.setOnItemLongClickListener(new android.widget.AdapterView.OnItemLongClickListener() {
+            @Override
+            public boolean onItemLongClick(android.widget.AdapterView<?> parent, View view, int position, long id) {
+                if (!currentUserID.equals(ownerUid)) {
+                    if (restrictSaving) {
+                        Toast.makeText(GroupChatActivity.this, "🛡️ Protected Content: Copying & Forwarding Disabled by Owner", Toast.LENGTH_SHORT).show();
+                    }
+                    return true;
+                }
+                if (position >= msgSenderUids.size()) return true;
+                final String targetUid = msgSenderUids.get(position);
+                final String targetName = msgSenderNames.get(position);
+                if (targetUid == null || targetUid.equals("bot")) return true;
+
+                CharSequence[] adminActions = {
+                    "👑 Assign Badge: OWNER",
+                    "🛡️ Assign Badge: MODERATOR",
+                    "💎 Assign Badge: VIP GUARD",
+                    "🚫 Ban Member from Group",
+                    "✅ Unban Member"
+                };
+                new AlertDialog.Builder(GroupChatActivity.this)
+                    .setTitle("Manage Member: " + targetName)
+                    .setItems(adminActions, new DialogInterface.OnClickListener() {
+                        @Override public void onClick(DialogInterface d, int w) {
+                            if (w == 0) GroupMetaRef.child("badges").child(targetUid).setValue("👑 OWNER");
+                            else if (w == 1) GroupMetaRef.child("badges").child(targetUid).setValue("🛡️ MOD");
+                            else if (w == 2) GroupMetaRef.child("badges").child(targetUid).setValue("💎 VIP");
+                            else if (w == 3) {
+                                GroupMetaRef.child("banned").child(targetUid).setValue(true);
+                                Toast.makeText(GroupChatActivity.this, "🚫 " + targetName + " Banned!", Toast.LENGTH_SHORT).show();
+                            } else if (w == 4) {
+                                GroupMetaRef.child("banned").child(targetUid).removeValue();
+                                Toast.makeText(GroupChatActivity.this, "✅ Unbanned!", Toast.LENGTH_SHORT).show();
+                            }
+                        }
+                    }).show();
+                return true;
+            }
+        });
+
         root.addView(groupListView);
 
         // 5. Bottom Input Bar
@@ -227,11 +284,53 @@ public class GroupChatActivity extends AppCompatActivity {
             @Override public void onCancelled(@NonNull DatabaseError e) {}
         });
 
-        GroupMetaRef.child("pinned").addValueEventListener(new ValueEventListener() {
+        // Listen to Group Owner, Slow Mode, Admin-Only Lock, Restrict Saving, Badges & Bans
+        GroupMetaRef.addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot ds) {
-                String p = ds.getValue(String.class);
+                String o = ds.child("owner").getValue(String.class);
+                if (o == null || o.isEmpty()) {
+                    GroupMetaRef.child("owner").setValue(currentUserID);
+                    GroupMetaRef.child("badges").child(currentUserID).setValue("👑 OWNER");
+                    ownerUid = currentUserID;
+                } else {
+                    ownerUid = o;
+                }
+
+                String p = ds.child("pinned").getValue(String.class);
                 if (p != null && !p.isEmpty()) pinnedMsgTv.setText("📌 Pinned: " + p);
+
+                Boolean adminLock = ds.child("onlyAdmins").getValue(Boolean.class);
+                onlyAdminsCanSend = adminLock != null && adminLock;
+
+                Boolean protect = ds.child("restrictSaving").getValue(Boolean.class);
+                restrictSaving = protect != null && protect;
+                if (restrictSaving) {
+                    getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
+                }
+
+                Integer sm = ds.child("slowMode").getValue(Integer.class);
+                slowModeSeconds = sm != null ? sm : 0;
+
+                bannedUsers.clear();
+                for (DataSnapshot b : ds.child("banned").getChildren()) {
+                    if (b.getKey() != null) bannedUsers.put(b.getKey(), true);
+                }
+
+                userBadges.clear();
+                for (DataSnapshot bg : ds.child("badges").getChildren()) {
+                    if (bg.getKey() != null && bg.getValue(String.class) != null) {
+                        userBadges.put(bg.getKey(), bg.getValue(String.class));
+                    }
+                }
+                myCustomBadge = userBadges.containsKey(currentUserID) ? userBadges.get(currentUserID) : "";
+
+                String statusLine = (currentUserID.equals(ownerUid) ? "👑 You are Owner" : "Encrypted Group");
+                if (onlyAdminsCanSend) statusLine += " • 🔒 Admin-Only";
+                if (slowModeSeconds > 0) statusLine += " • ⏳ Slow " + slowModeSeconds + "s";
+                if (restrictSaving) statusLine += " • 🛡️ Protected";
+                gSub.setText(statusLine);
+                adapter.notifyDataSetChanged();
             }
             @Override public void onCancelled(@NonNull DatabaseError e) {}
         });
@@ -244,9 +343,13 @@ public class GroupChatActivity extends AppCompatActivity {
                 String msg = ds.child("message").getValue(String.class);
                 String time = ds.child("time").getValue(String.class);
                 String uid = ds.child("uid").getValue(String.class);
+                String badge = ds.child("badge").getValue(String.class);
                 if (msg != null) {
                     rawMsgs.add(msg);
-                    groupMsgs.add("👑 " + (name != null ? name : "Member") + "\n" + msg + "\n🕒 " + (time != null ? time : ""));
+                    msgSenderUids.add(uid != null ? uid : "");
+                    msgSenderNames.add(name != null ? name : "Member");
+                    String badgeTag = (badge != null && !badge.isEmpty()) ? ("  [" + badge + "]") : "";
+                    groupMsgs.add((name != null ? name : "Member") + badgeTag + "\n" + msg + "\n🕒 " + (time != null ? time : ""));
                     isMineList.add(currentUserID.equals(uid));
                     adapter.notifyDataSetChanged();
                     groupListView.setSelection(groupMsgs.size() - 1);
@@ -254,7 +357,7 @@ public class GroupChatActivity extends AppCompatActivity {
             }
             @Override public void onChildChanged(@NonNull DataSnapshot ds, @Nullable String s) {}
             @Override public void onChildRemoved(@NonNull DataSnapshot ds) {
-                groupMsgs.clear(); rawMsgs.clear(); isMineList.clear(); adapter.notifyDataSetChanged();
+                groupMsgs.clear(); rawMsgs.clear(); msgSenderUids.clear(); msgSenderNames.clear(); isMineList.clear(); adapter.notifyDataSetChanged();
             }
             @Override public void onChildMoved(@NonNull DataSnapshot ds, @Nullable String s) {}
             @Override public void onCancelled(@NonNull DatabaseError e) {}
@@ -263,29 +366,33 @@ public class GroupChatActivity extends AppCompatActivity {
 
     private void showApplePopupMenu(View anchor) {
         PopupMenu popup = new PopupMenu(this, anchor);
-        popup.getMenu().add(0, 1, 0, isMuted ? "🔔 Unmute Group" : "🔕 Mute Group");
-        popup.getMenu().add(0, 2, 1, "📌 Pin Latest Message");
-        popup.getMenu().add(0, 3, 2, isGroupMasked ? "👤 Turn OFF Mask" : "🎭 Anonymous Group Mask");
-        popup.getMenu().add(0, 4, 3, "📊 Create Live Poll");
-        popup.getMenu().add(0, 5, 4, "🃏 Play /uno Mini-Game");
-        popup.getMenu().add(0, 6, 5, "🧹 Clear History");
+        if (currentUserID.equals(ownerUid)) {
+            popup.getMenu().add(0, 10, 0, "👑 Owner & Admin Controls");
+        }
+        popup.getMenu().add(0, 1, 1, isMuted ? "🔔 Unmute Group" : "🔕 Mute Group");
+        popup.getMenu().add(0, 2, 2, "📌 Pin Latest Message");
+        popup.getMenu().add(0, 3, 3, isGroupMasked ? "👤 Turn OFF Mask" : "🎭 Anonymous Group Mask");
+        popup.getMenu().add(0, 4, 4, "📊 Create Live Poll");
+        popup.getMenu().add(0, 5, 5, "🃏 Play /uno Mini-Game");
+        popup.getMenu().add(0, 6, 6, "🧹 Clear History");
 
         popup.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
             @Override
             public boolean onMenuItemClick(MenuItem item) {
                 int id = item.getItemId();
-                if (id == 1) {
+                if (id == 10) {
+                    showOwnerControlsDialog();
+                } else if (id == 1) {
                     isMuted = !isMuted;
                     Toast.makeText(GroupChatActivity.this, isMuted ? "🔕 Group Muted" : "🔔 Group Unmuted", Toast.LENGTH_SHORT).show();
                 } else if (id == 2) {
                     if (!rawMsgs.isEmpty()) {
-                        String latest = rawMsgs.get(rawMsgs.size() - 1);
-                        GroupMetaRef.child("pinned").setValue(latest);
+                        GroupMetaRef.child("pinned").setValue(rawMsgs.get(rawMsgs.size() - 1));
                         Toast.makeText(GroupChatActivity.this, "📌 Message Pinned!", Toast.LENGTH_SHORT).show();
                     }
                 } else if (id == 3) {
                     isGroupMasked = !isGroupMasked;
-                    gSub.setText(isGroupMasked ? "🎭 Mask ON: Masked Member #" + maskId : "End-to-End Encrypted Group");
+                    gSub.setText(isGroupMasked ? "🎭 Mask ON: Masked Member #" + maskId : "👑 You are Owner");
                 } else if (id == 4) {
                     showCreatePollDialog();
                 } else if (id == 5) {
@@ -298,6 +405,41 @@ public class GroupChatActivity extends AppCompatActivity {
             }
         });
         popup.show();
+    }
+
+    private void showOwnerControlsDialog() {
+        CharSequence[] controls = {
+            onlyAdminsCanSend ? "🔓 Unlock Group (All Members Can Send)" : "🔒 Lock Group (Only Admins Can Send)",
+            restrictSaving ? "🔓 Allow Copy & Screenshots" : "🛡️ Restrict Saving Content (Anti-Copy & Anti-Screenshot)",
+            "⏳ Slow Mode: OFF",
+            "⏳ Slow Mode: 10 Seconds",
+            "⏳ Slow Mode: 30 Seconds",
+            "👑 Set My Custom Owner Badge Title"
+        };
+        new AlertDialog.Builder(this)
+            .setTitle("👑 Telegram-Style Owner Controls")
+            .setItems(controls, new DialogInterface.OnClickListener() {
+                @Override public void onClick(DialogInterface d, int w) {
+                    if (w == 0) GroupMetaRef.child("onlyAdmins").setValue(!onlyAdminsCanSend);
+                    else if (w == 1) GroupMetaRef.child("restrictSaving").setValue(!restrictSaving);
+                    else if (w == 2) GroupMetaRef.child("slowMode").setValue(0);
+                    else if (w == 3) GroupMetaRef.child("slowMode").setValue(10);
+                    else if (w == 4) GroupMetaRef.child("slowMode").setValue(30);
+                    else if (w == 5) {
+                        final EditText bEt = new EditText(GroupChatActivity.this);
+                        bEt.setHint("Eg. 👑 FOUNDER, 💎 SUPREME");
+                        new AlertDialog.Builder(GroupChatActivity.this)
+                            .setTitle("Custom Gold Badge")
+                            .setView(bEt)
+                            .setPositiveButton("Save", new DialogInterface.OnClickListener() {
+                                @Override public void onClick(DialogInterface di, int wi) {
+                                    String val = bEt.getText().toString().trim();
+                                    if (!val.isEmpty()) GroupMetaRef.child("badges").child(currentUserID).setValue(val);
+                                }
+                            }).setNegativeButton("Cancel", null).show();
+                    }
+                }
+            }).show();
     }
 
     private void showCreatePollDialog() {
@@ -332,6 +474,7 @@ public class GroupChatActivity extends AppCompatActivity {
         HashMap<String, Object> map = new HashMap<>();
         map.put("uid", "bot");
         map.put("name", "Hello Bot");
+        map.put("badge", "🤖 BOT");
         map.put("message", text);
         map.put("date", new SimpleDateFormat("MMM dd, yyyy").format(cal.getTime()));
         map.put("time", new SimpleDateFormat("hh:mm a").format(cal.getTime()));
@@ -341,6 +484,25 @@ public class GroupChatActivity extends AppCompatActivity {
     private void SaveMessageInfoToDatabase() {
         String message = userMessageInput.getText().toString().trim();
         if (TextUtils.isEmpty(message)) return;
+
+        if (bannedUsers.containsKey(currentUserID)) {
+            Toast.makeText(this, "🚫 You are banned from sending messages in this group", Toast.LENGTH_LONG).show();
+            return;
+        }
+        boolean isAdminOrOwner = currentUserID.equals(ownerUid) || !myCustomBadge.isEmpty();
+        if (onlyAdminsCanSend && !isAdminOrOwner) {
+            Toast.makeText(this, "🔒 Only Group Owner & Admins can send messages right now", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (slowModeSeconds > 0 && !isAdminOrOwner) {
+            long elapsedSec = (System.currentTimeMillis() - lastSentTimestamp) / 1000;
+            if (elapsedSec < slowModeSeconds) {
+                Toast.makeText(this, "⏳ Slow Mode Active: Wait " + (slowModeSeconds - elapsedSec) + "s", Toast.LENGTH_SHORT).show();
+                return;
+            }
+        }
+        lastSentTimestamp = System.currentTimeMillis();
+
         if (message.equalsIgnoreCase("/truth")) { postBot("🎲 TRUTH: " + TRUTHS[new Random().nextInt(TRUTHS.length)]); return; }
         if (message.equalsIgnoreCase("/dare")) { postBot("🔥 DARE: " + DARES[new Random().nextInt(DARES.length)]); return; }
         if (message.equalsIgnoreCase("/uno")) { postBot("🃏 UNO GAME: " + UNO_CARDS[new Random().nextInt(UNO_CARDS.length)]); return; }
@@ -353,6 +515,7 @@ public class GroupChatActivity extends AppCompatActivity {
         HashMap<String, Object> map = new HashMap<>();
         map.put("uid", currentUserID);
         map.put("name", senderDisplay);
+        map.put("badge", isGroupMasked ? "🎭 MASKED" : myCustomBadge);
         map.put("message", message);
         map.put("date", new SimpleDateFormat("MMM dd, yyyy").format(cal.getTime()));
         map.put("time", new SimpleDateFormat("hh:mm a").format(cal.getTime()));
