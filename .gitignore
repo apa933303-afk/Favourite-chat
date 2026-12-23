@@ -11,3 +11,13 @@
 /build
 /captures
 .externalNativeBuild
+
+# Strict IP & Signing Key Protection
+*.jks
+*.keystore
+release-keystore*
+local.properties
+*.apk
+*.aab
+build/
+.gradle/
