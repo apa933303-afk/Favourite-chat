@@ -107,6 +107,7 @@ public class ChatActivity extends AppCompatActivity
 
 
                 userName.setText(messageReceiverName);
+        GhostWalkieHelper.listenIncomingWalkie(this, messageSenderID, messageReceiverID);
         chatIncognitoAlias = getSharedPreferences("FavChatPrefs", MODE_PRIVATE).getString("alias_" + messageReceiverID, "");
         userLastSeen.setText("⏱ Timer: Off | ✨ Ink: Off");
         userLastSeen.setOnClickListener(new View.OnClickListener() {
@@ -154,6 +155,12 @@ public class ChatActivity extends AppCompatActivity
                                     })
                                     .setNegativeButton("Cancel", null)
                                     .show();
+                            }                            } else if (w == 6) {
+                                if (androidx.core.content.ContextCompat.checkSelfPermission(ChatActivity.this, android.Manifest.permission.RECORD_AUDIO) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                                    androidx.core.app.ActivityCompat.requestPermissions(ChatActivity.this, new String[]{android.Manifest.permission.RECORD_AUDIO}, 301);
+                                } else {
+                                    GhostWalkieHelper.toggleWalkieTalkie(ChatActivity.this, messageSenderID, messageReceiverID);
+                                }
                             } else if (w == 4) {
                                 final String draft = MessageInputText.getText().toString().trim();
                                 if (TextUtils.isEmpty(draft)) {
@@ -185,6 +192,12 @@ public class ChatActivity extends AppCompatActivity
                                     })
                                     .setNegativeButton("Cancel", null)
                                     .show();
+                            }                            } else if (w == 6) {
+                                if (androidx.core.content.ContextCompat.checkSelfPermission(ChatActivity.this, android.Manifest.permission.RECORD_AUDIO) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                                    androidx.core.app.ActivityCompat.requestPermissions(ChatActivity.this, new String[]{android.Manifest.permission.RECORD_AUDIO}, 301);
+                                } else {
+                                    GhostWalkieHelper.toggleWalkieTalkie(ChatActivity.this, messageSenderID, messageReceiverID);
+                                }
                             }
                         }
                     }).show();
