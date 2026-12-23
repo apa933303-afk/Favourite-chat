@@ -6,11 +6,11 @@ android {
     
     defaultConfig {
         multiDexEnabled true
-        applicationId "com.favouritechat.messenger"
+        applicationId "com.hellomessenger.india"
         minSdkVersion 19
         targetSdkVersion 33
         versionCode 1
-        versionName "1.0"
+        versionName "1.0.0-India"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
