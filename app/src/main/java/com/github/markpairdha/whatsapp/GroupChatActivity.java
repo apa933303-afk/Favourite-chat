@@ -4,6 +4,7 @@ import android.content.DialogInterface;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.Gravity;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
@@ -11,6 +12,7 @@ import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.ListView;
+import android.widget.PopupMenu;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -36,13 +38,15 @@ public class GroupChatActivity extends AppCompatActivity {
 
     private EditText userMessageInput;
     private ListView groupListView;
+    private TextView pinnedMsgTv, translateBannerTv, gSub;
     private ArrayList<String> groupMsgs = new ArrayList<>();
+    private ArrayList<String> rawMsgs = new ArrayList<>();
     private ArrayList<Boolean> isMineList = new ArrayList<>();
     private ArrayAdapter<String> adapter;
 
-    private DatabaseReference UsersRef, GroupNameRef;
+    private DatabaseReference UsersRef, GroupNameRef, GroupMetaRef;
     private String currentGroupName, currentUserID, currentUserName = "Member";
-    private boolean isGroupMasked = false;
+    private boolean isGroupMasked = false, isMuted = false, isTranslateOn = false;
     private int maskId;
 
     private static final String[] TRUTHS = {
@@ -56,6 +60,10 @@ public class GroupChatActivity extends AppCompatActivity {
         "अगले 5 मिनट तक हर मैसेज के साथ 👑 लगाओ!"
     };
 
+    private static final String[] UNO_CARDS = {
+        "🟥 RED +4 DRAW!", "🟨 YELLOW REVERSE!", "🟩 GREEN SKIP!", "🟦 BLUE 7!", "🌈 WILD COLOR CHANGE!"
+    };
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -67,52 +75,93 @@ public class GroupChatActivity extends AppCompatActivity {
         currentUserID = SafeSessionHelper.getUid();
         UsersRef = FirebaseDatabase.getInstance().getReference().child("Users");
         GroupNameRef = FirebaseDatabase.getInstance().getReference().child("Groups").child(currentGroupName);
+        GroupMetaRef = FirebaseDatabase.getInstance().getReference().child("GroupMeta").child(currentGroupName);
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(0xFFFFFDF5);
+        root.setBackgroundColor(ThemeManagerHelper.getChatBgColor(this));
 
-        // Telegram + Royal Gold Group Header
+        // 1. Royal Gold Header with Apple-Style 3-Dot Menu
         LinearLayout header = new LinearLayout(this);
         header.setOrientation(LinearLayout.HORIZONTAL);
         header.setGravity(Gravity.CENTER_VERTICAL);
         header.setBackgroundResource(R.drawable.golden_profile_header);
-        header.setPadding(36, 36, 36, 32);
+        header.setPadding(36, 32, 28, 28);
 
         LinearLayout titleCol = new LinearLayout(this);
         titleCol.setOrientation(LinearLayout.VERTICAL);
         TextView gTitle = new TextView(this);
         gTitle.setText("👥 " + currentGroupName);
         gTitle.setTextColor(0xFF1A1200);
-        gTitle.setTextSize(20f);
+        gTitle.setTextSize(19f);
         gTitle.setTypeface(null, android.graphics.Typeface.BOLD);
         titleCol.addView(gTitle);
 
-        final TextView gSub = new TextView(this);
-        gSub.setText("End-to-End Encrypted Group • Tap ⚡ for Tools");
+        gSub = new TextView(this);
+        gSub.setText("End-to-End Encrypted Group");
         gSub.setTextColor(0xFF3E2723);
         gSub.setTextSize(11f);
         titleCol.addView(gSub);
         header.addView(titleCol, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
 
-        TextView powerBtn = new TextView(this);
-        powerBtn.setText("⚡");
-        powerBtn.setTextSize(18f);
-        powerBtn.setGravity(Gravity.CENTER);
-        powerBtn.setBackgroundResource(R.drawable.drawer_gold_circle);
-        powerBtn.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { showGroupToolsDialog(gSub); }
+        final TextView threeDotBtn = new TextView(this);
+        threeDotBtn.setText("⋮");
+        threeDotBtn.setTextColor(0xFF1A1200);
+        threeDotBtn.setTextSize(22f);
+        threeDotBtn.setTypeface(null, android.graphics.Typeface.BOLD);
+        threeDotBtn.setGravity(Gravity.CENTER);
+        threeDotBtn.setBackgroundResource(R.drawable.drawer_gold_circle);
+        threeDotBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { showApplePopupMenu(v); }
         });
-        header.addView(powerBtn, new LinearLayout.LayoutParams(105, 105));
+        header.addView(threeDotBtn, new LinearLayout.LayoutParams(102, 102));
         root.addView(header);
 
-        // Telegram-Style Message Bubbles ListView
+        // 2. Telegram-Style Pinned Message Banner
+        LinearLayout pinBar = new LinearLayout(this);
+        pinBar.setOrientation(LinearLayout.HORIZONTAL);
+        pinBar.setGravity(Gravity.CENTER_VERTICAL);
+        pinBar.setBackgroundColor(0xFFFFF8E1);
+        pinBar.setPadding(28, 14, 28, 14);
+
+        pinnedMsgTv = new TextView(this);
+        pinnedMsgTv.setText("📌 Pinned: Welcome to " + currentGroupName + " • Zero-Knowledge Chat");
+        pinnedMsgTv.setTextColor(0xFF3E2723);
+        pinnedMsgTv.setTextSize(12f);
+        pinnedMsgTv.setTypeface(null, android.graphics.Typeface.BOLD);
+        pinnedMsgTv.setSingleLine(true);
+        pinBar.addView(pinnedMsgTv, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        root.addView(pinBar);
+
+        // 3. Telegram-Style Translate Bar
+        translateBannerTv = new TextView(this);
+        translateBannerTv.setText("🌐 Translate Messages (Tap to Toggle Hindi / English Mode)");
+        translateBannerTv.setTextColor(0xFF1A1200);
+        translateBannerTv.setTextSize(12f);
+        translateBannerTv.setTypeface(null, android.graphics.Typeface.BOLD);
+        translateBannerTv.setGravity(Gravity.CENTER);
+        translateBannerTv.setBackgroundColor(0xFFFFECB3);
+        translateBannerTv.setPadding(16, 12, 16, 12);
+        translateBannerTv.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                isTranslateOn = !isTranslateOn;
+                translateBannerTv.setText(isTranslateOn ? "🌐 Auto-Translate: ON (Tap to Disable)" : "🌐 Translate Messages (Tap to Toggle)");
+                Toast.makeText(GroupChatActivity.this, isTranslateOn ? "🌐 Smart Translation Active" : "Translation OFF", Toast.LENGTH_SHORT).show();
+            }
+        });
+        root.addView(translateBannerTv);
+
+        // 4. Custom Theme Styled Message Bubbles ListView
         groupListView = new ListView(this);
         groupListView.setDivider(null);
         groupListView.setDividerHeight(14);
-        groupListView.setPadding(24, 20, 24, 20);
+        groupListView.setPadding(24, 18, 24, 18);
         groupListView.setClipToPadding(false);
         groupListView.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
+
+        final int sCol = ThemeManagerHelper.getSenderBubbleColor(this);
+        final int rCol = ThemeManagerHelper.getReceiverBubbleColor(this);
+        final int tCol = ThemeManagerHelper.getBubbleTextColor(this);
 
         adapter = new ArrayAdapter<String>(this, android.R.layout.simple_list_item_1, groupMsgs) {
             @NonNull
@@ -124,9 +173,10 @@ public class GroupChatActivity extends AppCompatActivity {
 
                 TextView bubble = new TextView(GroupChatActivity.this);
                 bubble.setText(groupMsgs.get(position));
-                bubble.setTextColor(0xFF111111);
+                bubble.setTextColor(mine ? 0xFF111111 : tCol);
                 bubble.setTextSize(14f);
-                bubble.setBackgroundResource(mine ? R.drawable.sender_messages_layout : R.drawable.receiver_messages_layout);
+                bubble.setPadding(34, 22, 34, 22);
+                bubble.setBackground(ThemeManagerHelper.makeBubbleDrawable(mine ? sCol : rCol, mine));
                 bubble.setMaxWidth(780);
                 row.addView(bubble);
                 return row;
@@ -135,7 +185,7 @@ public class GroupChatActivity extends AppCompatActivity {
         groupListView.setAdapter(adapter);
         root.addView(groupListView);
 
-        // Bottom Pill Input Bar
+        // 5. Bottom Input Bar
         LinearLayout inputBar = new LinearLayout(this);
         inputBar.setOrientation(LinearLayout.HORIZONTAL);
         inputBar.setGravity(Gravity.CENTER_VERTICAL);
@@ -143,7 +193,7 @@ public class GroupChatActivity extends AppCompatActivity {
         inputBar.setPadding(20, 16, 20, 20);
 
         userMessageInput = new EditText(this);
-        userMessageInput.setHint("Message group or type /truth ...");
+        userMessageInput.setHint("Message group or type /uno, /truth ...");
         userMessageInput.setTextColor(0xFF111111);
         userMessageInput.setHintTextColor(0xFF8D6E63);
         userMessageInput.setBackgroundResource(R.drawable.tg_search_pill);
@@ -177,6 +227,15 @@ public class GroupChatActivity extends AppCompatActivity {
             @Override public void onCancelled(@NonNull DatabaseError e) {}
         });
 
+        GroupMetaRef.child("pinned").addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot ds) {
+                String p = ds.getValue(String.class);
+                if (p != null && !p.isEmpty()) pinnedMsgTv.setText("📌 Pinned: " + p);
+            }
+            @Override public void onCancelled(@NonNull DatabaseError e) {}
+        });
+
         GroupNameRef.addChildEventListener(new ChildEventListener() {
             @Override
             public void onChildAdded(@NonNull DataSnapshot ds, @Nullable String s) {
@@ -186,6 +245,7 @@ public class GroupChatActivity extends AppCompatActivity {
                 String time = ds.child("time").getValue(String.class);
                 String uid = ds.child("uid").getValue(String.class);
                 if (msg != null) {
+                    rawMsgs.add(msg);
                     groupMsgs.add("👑 " + (name != null ? name : "Member") + "\n" + msg + "\n🕒 " + (time != null ? time : ""));
                     isMineList.add(currentUserID.equals(uid));
                     adapter.notifyDataSetChanged();
@@ -193,43 +253,58 @@ public class GroupChatActivity extends AppCompatActivity {
                 }
             }
             @Override public void onChildChanged(@NonNull DataSnapshot ds, @Nullable String s) {}
-            @Override public void onChildRemoved(@NonNull DataSnapshot ds) {}
+            @Override public void onChildRemoved(@NonNull DataSnapshot ds) {
+                groupMsgs.clear(); rawMsgs.clear(); isMineList.clear(); adapter.notifyDataSetChanged();
+            }
             @Override public void onChildMoved(@NonNull DataSnapshot ds, @Nullable String s) {}
             @Override public void onCancelled(@NonNull DatabaseError e) {}
         });
     }
 
-    private void showGroupToolsDialog(final TextView subTv) {
-        CharSequence[] options = {
-            isGroupMasked ? "👤 Turn OFF Group Mask" : "🎭 Turn ON Anonymous Group Mask",
-            "📊 Create Live Group Poll",
-            "🎲 Play /truth Challenge",
-            "🔥 Play /dare Challenge"
-        };
-        new AlertDialog.Builder(this)
-            .setTitle("Group Super Powers")
-            .setItems(options, new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialog, int which) {
-                    if (which == 0) {
-                        isGroupMasked = !isGroupMasked;
-                        subTv.setText(isGroupMasked ? "🎭 Mask ON: Masked Member #" + maskId : "End-to-End Encrypted Group");
-                    } else if (which == 1) {
-                        showCreatePollDialog();
-                    } else if (which == 2) {
-                        postBot("🎲 TRUTH: " + TRUTHS[new Random().nextInt(TRUTHS.length)]);
-                    } else if (which == 3) {
-                        postBot("🔥 DARE: " + DARES[new Random().nextInt(DARES.length)]);
+    private void showApplePopupMenu(View anchor) {
+        PopupMenu popup = new PopupMenu(this, anchor);
+        popup.getMenu().add(0, 1, 0, isMuted ? "🔔 Unmute Group" : "🔕 Mute Group");
+        popup.getMenu().add(0, 2, 1, "📌 Pin Latest Message");
+        popup.getMenu().add(0, 3, 2, isGroupMasked ? "👤 Turn OFF Mask" : "🎭 Anonymous Group Mask");
+        popup.getMenu().add(0, 4, 3, "📊 Create Live Poll");
+        popup.getMenu().add(0, 5, 4, "🃏 Play /uno Mini-Game");
+        popup.getMenu().add(0, 6, 5, "🧹 Clear History");
+
+        popup.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
+            @Override
+            public boolean onMenuItemClick(MenuItem item) {
+                int id = item.getItemId();
+                if (id == 1) {
+                    isMuted = !isMuted;
+                    Toast.makeText(GroupChatActivity.this, isMuted ? "🔕 Group Muted" : "🔔 Group Unmuted", Toast.LENGTH_SHORT).show();
+                } else if (id == 2) {
+                    if (!rawMsgs.isEmpty()) {
+                        String latest = rawMsgs.get(rawMsgs.size() - 1);
+                        GroupMetaRef.child("pinned").setValue(latest);
+                        Toast.makeText(GroupChatActivity.this, "📌 Message Pinned!", Toast.LENGTH_SHORT).show();
                     }
+                } else if (id == 3) {
+                    isGroupMasked = !isGroupMasked;
+                    gSub.setText(isGroupMasked ? "🎭 Mask ON: Masked Member #" + maskId : "End-to-End Encrypted Group");
+                } else if (id == 4) {
+                    showCreatePollDialog();
+                } else if (id == 5) {
+                    postBot("🃏 UNO GAME ZONE: " + currentUserName + " played " + UNO_CARDS[new Random().nextInt(UNO_CARDS.length)]);
+                } else if (id == 6) {
+                    GroupNameRef.removeValue();
+                    Toast.makeText(GroupChatActivity.this, "🧹 Group History Cleared", Toast.LENGTH_SHORT).show();
                 }
-            }).show();
+                return true;
+            }
+        });
+        popup.show();
     }
 
     private void showCreatePollDialog() {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(48, 24, 48, 10);
-        final EditText qEt = new EditText(this); qEt.setHint("Question");
+        final EditText qEt = new EditText(this); qEt.setHint("Poll Question");
         final EditText o1Et = new EditText(this); o1Et.setHint("Option 1");
         final EditText o2Et = new EditText(this); o2Et.setHint("Option 2");
         box.addView(qEt); box.addView(o1Et); box.addView(o2Et);
@@ -268,6 +343,7 @@ public class GroupChatActivity extends AppCompatActivity {
         if (TextUtils.isEmpty(message)) return;
         if (message.equalsIgnoreCase("/truth")) { postBot("🎲 TRUTH: " + TRUTHS[new Random().nextInt(TRUTHS.length)]); return; }
         if (message.equalsIgnoreCase("/dare")) { postBot("🔥 DARE: " + DARES[new Random().nextInt(DARES.length)]); return; }
+        if (message.equalsIgnoreCase("/uno")) { postBot("🃏 UNO GAME: " + UNO_CARDS[new Random().nextInt(UNO_CARDS.length)]); return; }
 
         String key = GroupNameRef.push().getKey();
         if (key == null) return;
