@@ -59,6 +59,43 @@ public class SettingsActivity extends AppCompatActivity {
         UserProfileImagesRef = FirebaseStorage.getInstance().getReference().child("Profile Images");
 
         InitializeFields();
+
+        findViewById(R.id.card_privacy_vault).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                Intent i = new Intent(SettingsActivity.this, AppLockActivity.class);
+                i.putExtra("setup_mode", true);
+                startActivity(i);
+            }
+        });
+        findViewById(R.id.card_recovery_key).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                startActivity(new Intent(SettingsActivity.this, RecoveryActivity.class));
+            }
+        });
+        findViewById(R.id.card_chat_limits).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                startActivity(new Intent(SettingsActivity.this, StorageLimitActivity.class));
+            }
+        });
+        findViewById(R.id.card_secret_qr).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                startActivity(new Intent(SettingsActivity.this, SecretQRActivity.class));
+            }
+        });
+        findViewById(R.id.card_help_support).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                Toast.makeText(SettingsActivity.this, "Hello Messenger: 100% Free, Zero-Knowledge Encrypted", Toast.LENGTH_LONG).show();
+            }
+        });
+        findViewById(R.id.card_logout_btn).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                mAuth.signOut();
+                Intent loginIntent = new Intent(SettingsActivity.this, LoginActivity.class);
+                loginIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(loginIntent);
+                finish();
+            }
+        });
         userName.setVisibility(View.VISIBLE);
 
         UpdateAccountSettings.setOnClickListener(new View.OnClickListener() {

@@ -3,140 +3,213 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFDF7"
+    android:background="#FFFDF5"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:paddingBottom="28dp">
 
+        <!-- Top Royal Golden Brand Header -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@drawable/golden_profile_header"
-            android:gravity="center_horizontal"
-            android:orientation="vertical"
-            android:paddingTop="24dp"
-            android:paddingBottom="26dp">
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="18dp">
+
+            <ImageView
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:src="@drawable/app_brand_logo" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="serif"
+                    android:text="Hello Messenger"
+                    android:textColor="#1A1200"
+                    android:textSize="24sp"
+                    android:textStyle="bold|italic" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Chat Secure. Stay Private. 🛡️"
+                    android:textColor="#3E2723"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- User Identity Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="14dp"
+            android:background="@drawable/royal_setting_card"
+            android:elevation="4dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="14dp">
 
             <de.hdodenhof.circleimageview.CircleImageView
                 android:id="@+id/set_profile_image"
-                android:layout_width="104dp"
-                android:layout_height="104dp"
-                android:src="@drawable/app_brand_logo"
-                app:civ_border_color="#1A1200"
-                app:civ_border_width="3dp" />
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:src="@drawable/profile_image"
+                app:civ_border_color="#FFC107"
+                app:civ_border_width="2dp" />
 
-            <TextView
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:fontFamily="serif"
-                android:text="Hello Messenger"
-                android:textColor="#1A1200"
-                android:textSize="28sp"
-                android:textStyle="bold|italic" />
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
 
-            <TextView
+                <EditText
+                    android:id="@+id/set_user_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@android:color/transparent"
+                    android:hint="Your Name..."
+                    android:inputType="textPersonName"
+                    android:padding="2dp"
+                    android:textColor="#111111"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/set_profile_status"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@android:color/transparent"
+                    android:hint="Online • Zero-Knowledge User"
+                    android:inputType="textCapSentences"
+                    android:padding="2dp"
+                    android:textColor="#2E7D32"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/update_settings_button"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="Chat Secure. Stay Private."
-                android:textColor="#3E2723"
+                android:layout_height="38dp"
+                android:background="@drawable/btn_emerald_pill"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="Save"
+                android:textAllCaps="false"
+                android:textColor="#111111"
                 android:textSize="13sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
+        <!-- Clean Action Cards (Inspired by your mockup, 100% Functional) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="18dp">
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="14dp"
+            android:orientation="vertical">
 
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Hello Messenger  ✔️"
-                android:textColor="#111111"
-                android:textSize="17sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                android:text="End-to-End Encrypted Messaging • 🇮🇳 Made in India"
-                android:textColor="#616161"
-                android:textSize="12sp" />
-
-            <TextView
+                android:id="@+id/card_privacy_vault"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Your Display Name (Username)"
-                android:textColor="#111111"
-                android:textSize="13sp"
-                android:textStyle="bold" />
-
-            <EditText
-                android:id="@+id/set_user_name"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginTop="6dp"
-                android:background="@drawable/gold_input_box"
-                android:hint="Enter your display name..."
-                android:inputType="textPersonName"
+                android:layout_height="58dp"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/royal_setting_card"
+                android:elevation="2dp"
+                android:gravity="center_vertical"
                 android:paddingStart="16dp"
                 android:paddingEnd="16dp"
+                android:text="🛡️   Privacy &amp; Security (Vault PIN &amp; Panic Wipe)      >"
                 android:textColor="#111111"
-                android:textColorHint="#757575"
-                android:textSize="16sp"
+                android:textSize="14sp"
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/card_recovery_key"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:text="Bio / Status"
-                android:textColor="#111111"
-                android:textSize="13sp"
-                android:textStyle="bold" />
-
-            <EditText
-                android:id="@+id/set_profile_status"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginTop="6dp"
-                android:background="@drawable/gold_input_box"
-                android:hint="Chat Secure. Stay Private."
-                android:inputType="textCapSentences"
+                android:layout_height="58dp"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/royal_setting_card"
+                android:elevation="2dp"
+                android:gravity="center_vertical"
                 android:paddingStart="16dp"
                 android:paddingEnd="16dp"
-                android:textColor="#212121"
-                android:textColorHint="#757575"
-                android:textSize="15sp" />
+                android:text="🔑   12-Word Secret Recovery Key                           >"
+                android:textColor="#111111"
+                android:textSize="14sp"
+                android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/card_chat_limits"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="#FFF8E1"
-                android:padding="10dp"
-                android:text="🛡️ Privacy &amp; Security: नाम बदलने पर पुरानी सारी चैट हमेशा के लिए साफ हो जाएगी।"
-                android:textColor="#5D4037"
-                android:textSize="12sp" />
-
-            <Button
-                android:id="@+id/update_settings_button"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="16dp"
-                android:background="@drawable/btn_emerald_pill"
-                android:elevation="4dp"
-                android:text="Save Profile &amp; Identity"
-                android:textAllCaps="false"
+                android:layout_height="58dp"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/royal_setting_card"
+                android:elevation="2dp"
+                android:gravity="center_vertical"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="⏱   Chat Settings (Storage &amp; Auto-Clean Limit)       >"
                 android:textColor="#111111"
-                android:textSize="16sp"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/card_secret_qr"
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/royal_setting_card"
+                android:elevation="2dp"
+                android:gravity="center_vertical"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="🔐   One-Time Secret QR &amp; Invite Link                     >"
+                android:textColor="#111111"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/card_help_support"
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/royal_setting_card"
+                android:elevation="2dp"
+                android:gravity="center_vertical"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="🎧   Help &amp; Security Policy                                      >"
+                android:textColor="#111111"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/card_logout_btn"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:background="#FFEBEE"
+                android:elevation="2dp"
+                android:gravity="center"
+                android:text="🚪   Logout from Account"
+                android:textColor="#C62828"
+                android:textSize="15sp"
                 android:textStyle="bold" />
 
         </LinearLayout>
