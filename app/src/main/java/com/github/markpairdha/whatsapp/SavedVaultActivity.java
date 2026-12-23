@@ -1,9 +1,10 @@
 package com.github.markpairdha.whatsapp;
-import android.view.WindowManager;
 
+import android.graphics.Color;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
@@ -13,6 +14,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.auth.FirebaseAuth;
@@ -39,23 +41,22 @@ public class SavedVaultActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(0xFF0B141A);
+        root.setBackgroundColor(0xFF0D0D0D);
         root.setPadding(40, 50, 40, 40);
 
         TextView title = new TextView(this);
         title.setText("🔐 Saved Vault • Personal Cloud");
         title.setTextColor(0xFFFFC107);
-        title.setTextSize(21f);
+        title.setTextSize(22f);
         title.setTypeface(null, android.graphics.Typeface.BOLD);
         root.addView(title);
 
         TextView sub = new TextView(this);
-        sub.setText("Only you can read these AES-256 encrypted notes (Tap note to delete)");
-        sub.setTextColor(0xFF8696A0);
+        sub.setText("AES-256 Encrypted Private Locker (Tap any note to delete)");
+        sub.setTextColor(0xFFBDBDBD);
         sub.setTextSize(12f);
         sub.setPadding(0, 8, 0, 24);
         root.addView(sub);
@@ -64,7 +65,20 @@ public class SavedVaultActivity extends AppCompatActivity {
         LinearLayout.LayoutParams listLp = new LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f);
         listView.setLayoutParams(listLp);
-        adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, notesList);
+
+        adapter = new ArrayAdapter<String>(this, android.R.layout.simple_list_item_1, notesList) {
+            @NonNull
+            @Override
+            public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
+                View v = super.getView(position, convertView, parent);
+                TextView tv = v.findViewById(android.R.id.text1);
+                tv.setTextColor(Color.WHITE);
+                tv.setTextSize(15f);
+                tv.setBackgroundColor(0xFF1A1A1A);
+                tv.setPadding(28, 24, 28, 24);
+                return v;
+            }
+        };
         listView.setAdapter(adapter);
         root.addView(listView);
 
@@ -75,8 +89,8 @@ public class SavedVaultActivity extends AppCompatActivity {
         final EditText noteInput = new EditText(this);
         noteInput.setHint("Write encrypted note to self...");
         noteInput.setTextColor(0xFFFFFFFF);
-        noteInput.setHintTextColor(0xFF8696A0);
-        noteInput.setBackgroundColor(0xFF182229);
+        noteInput.setHintTextColor(0xFF9E9E9E);
+        noteInput.setBackgroundColor(0xFF1F1F1F);
         noteInput.setPadding(30, 24, 30, 24);
         LinearLayout.LayoutParams etLp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
         noteInput.setLayoutParams(etLp);
@@ -120,7 +134,7 @@ public class SavedVaultActivity extends AppCompatActivity {
                     String time = ds.child("time").getValue(String.class);
                     if (enc != null) {
                         String plain = CryptoHelper.decrypt(enc, uid, uid);
-                        notesList.add("🔒 " + plain + "\n     (" + (time != null ? time : "") + ")");
+                        notesList.add("🔒  " + plain + "\n      🕒 " + (time != null ? time : ""));
                         keysList.add(ds.getKey());
                     }
                 }
