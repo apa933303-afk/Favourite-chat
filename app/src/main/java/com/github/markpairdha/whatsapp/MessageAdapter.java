@@ -138,7 +138,7 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
             if (!isMine) holder.receiverProfileImage.setVisibility(View.VISIBLE);
             activeBubble.setVisibility(View.VISIBLE);
             activeBubble.setBackground(ThemeManagerHelper.makeBubbleDrawable(isMine ? sCol : rCol, isMine));
-            activeBubble.setTextColor(Color.WHITE);
+            activeBubble.setTextColor(isMine ? Color.BLACK : tCol);
             activeBubble.setText(plain + "\n\n" + timeStr);
 
             activeBubble.setOnLongClickListener(new View.OnLongClickListener() {

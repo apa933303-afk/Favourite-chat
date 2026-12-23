@@ -4,7 +4,7 @@
     android:id="@+id/chat_root_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#000000">
+    android:background="#FFFDF5">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/chat_toolbar"
@@ -14,51 +14,13 @@
         android:background="@drawable/golden_profile_header"
         app:contentInsetStartWithNavigation="0dp" />
 
-    <TextView
-        android:id="@+id/chat_translate_bar"
-        android:layout_width="match_parent"
-        android:layout_height="32dp"
-        android:layout_below="@id/chat_toolbar"
-        android:background="#161616"
-        android:gravity="center"
-        android:text="🌐 Translate Messages (Tap to Toggle Hindi / English)"
-        android:textColor="#00D1FF"
-        android:textSize="11sp"
-        android:textStyle="bold" />
-
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/private_messages_list_of_users"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_above="@+id/chat_magic_bar"
-        android:layout_below="@id/chat_translate_bar"
-        android:padding="8dp" />
-
-    <HorizontalScrollView
-        android:id="@+id/chat_magic_bar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
         android:layout_above="@+id/chat_linear_layout"
-        android:background="#161616"
-        android:paddingTop="6dp"
-        android:paddingBottom="6dp"
-        android:scrollbars="none">
-
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp">
-
-            <TextView android:id="@+id/magic_split" android:layout_width="wrap_content" android:layout_height="30dp" android:layout_marginEnd="8dp" android:background="@drawable/drawer_privacy_pill" android:gravity="center" android:paddingStart="12dp" android:paddingEnd="12dp" android:text="₹ Split" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" />
-            <TextView android:id="@+id/magic_walkie" android:layout_width="wrap_content" android:layout_height="30dp" android:layout_marginEnd="8dp" android:background="@drawable/drawer_privacy_pill" android:gravity="center" android:paddingStart="12dp" android:paddingEnd="12dp" android:text="🎙️ Walkie" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" />
-            <TextView android:id="@+id/magic_ink" android:layout_width="wrap_content" android:layout_height="30dp" android:layout_marginEnd="8dp" android:background="@drawable/drawer_privacy_pill" android:gravity="center" android:paddingStart="12dp" android:paddingEnd="12dp" android:text="✨ Ink" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" />
-            <TextView android:id="@+id/magic_timer" android:layout_width="wrap_content" android:layout_height="30dp" android:layout_marginEnd="8dp" android:background="@drawable/drawer_privacy_pill" android:gravity="center" android:paddingStart="12dp" android:paddingEnd="12dp" android:text="⏱ Timer" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" />
-            <TextView android:id="@+id/magic_checklist" android:layout_width="wrap_content" android:layout_height="30dp" android:layout_marginEnd="8dp" android:background="@drawable/drawer_privacy_pill" android:gravity="center" android:paddingStart="12dp" android:paddingEnd="12dp" android:text="☑️ Checklist" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" />
-            <TextView android:id="@+id/magic_ai" android:layout_width="wrap_content" android:layout_height="30dp" android:background="@drawable/drawer_privacy_pill" android:gravity="center" android:paddingStart="12dp" android:paddingEnd="12dp" android:text="🤖 @ai" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" />
-        </LinearLayout>
-    </HorizontalScrollView>
+        android:layout_below="@id/chat_toolbar"
+        android:padding="10dp" />
 
     <LinearLayout
         android:id="@+id/chat_linear_layout"
@@ -66,10 +28,10 @@
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
         android:background="#FFFFFF"
-        android:elevation="8dp"
+        android:elevation="6dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="8dp">
+        android:padding="10dp">
 
         <ImageButton
             android:id="@+id/send_files_btn"
@@ -86,21 +48,20 @@
             android:layout_marginEnd="8dp"
             android:layout_weight="1"
             android:background="@drawable/tg_search_pill"
-            android:hint="Write encrypted message..."
-            android:imeOptions="actionSend"
+            android:hint="Message..."
             android:maxLines="4"
             android:paddingStart="16dp"
             android:paddingTop="10dp"
             android:paddingEnd="16dp"
             android:paddingBottom="10dp"
-            android:textColor="#FFFFFF"
-            android:textColorHint="#8E8E93"
+            android:textColor="#111111"
+            android:textColorHint="#8D6E63"
             android:textSize="15sp" />
 
         <ImageButton
             android:id="@+id/send_message_btn"
-            android:layout_width="46dp"
-            android:layout_height="46dp"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
             android:background="@drawable/gold_icon_circle"
             android:src="@drawable/ic_vec_send_plane" />
     </LinearLayout>

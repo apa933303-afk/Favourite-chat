@@ -82,7 +82,7 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:text="Encrypted"
-            android:textColor="#00D1FF"
+            android:textColor="#3E2723"
             android:textSize="11sp"
             android:textStyle="bold" />
     </LinearLayout>
