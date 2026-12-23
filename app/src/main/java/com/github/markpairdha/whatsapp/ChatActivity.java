@@ -271,6 +271,7 @@ public class ChatActivity extends AppCompatActivity {
                 pm.getMenu().add(0, 3, 2, "🔍 Search in Chat");
                 pm.getMenu().add(0, 4, 3, "🧹 Clear History");
                 pm.getMenu().add(0, 5, 4, "🗑️ Delete Chat");
+                        pm.getMenu().add(0, 6, 5, "🚫 Block & Report User");
                 pm.setOnMenuItemClickListener(new android.widget.PopupMenu.OnMenuItemClickListener() {
                     @Override public boolean onMenuItemClick(android.view.MenuItem item) {
                         int id = item.getItemId();
@@ -531,7 +532,7 @@ public class ChatActivity extends AppCompatActivity {
                 String messagePushID = RootRef.child("Messages").child(messageSenderID).child(messageReceiverID).push().getKey();
 
                 Map<String, Object> messageTextBody = new HashMap<>();
-                messageTextBody.put("message", b64);
+                messageTextBody.put("message", CryptoHelper.encrypt(b64, messageSenderID, messageReceiverID));
                 messageTextBody.put("name", "camera.jpg");
                 messageTextBody.put("type", "image");
                 messageTextBody.put("from", messageSenderID);
@@ -577,7 +578,7 @@ public class ChatActivity extends AppCompatActivity {
                         String b64 = "BASE64:" + android.util.Base64.encodeToString(baos.toByteArray(), android.util.Base64.NO_WRAP);
 
                         Map<String, Object> messageTextBody = new HashMap<>();
-                        messageTextBody.put("message", b64);
+                        messageTextBody.put("message", CryptoHelper.encrypt(b64, messageSenderID, messageReceiverID));
                         messageTextBody.put("name", "photo.jpg");
                         messageTextBody.put("type", checker);
                         messageTextBody.put("from", messageSenderID);
