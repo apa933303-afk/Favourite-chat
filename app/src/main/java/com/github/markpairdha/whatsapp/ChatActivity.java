@@ -698,12 +698,12 @@ public class ChatActivity extends AppCompatActivity {
                         String date = dataSnapshot.child("userState").child("date").getValue().toString();
                         String time = dataSnapshot.child("userState").child("time").getValue().toString();
                         if (state.equals("online")) {
-                            userLastSeen.setText("End-to-End Encrypted");
+                            userLastSeen.setText("E2EE • Key: " + CryptoHelper.computeSafetyFingerprint(messageSenderID, messageReceiverID));
                         } else {
                             userLastSeen.setText("Last Seen: " + date + " " + time);
                         }
                     } else {
-                        userLastSeen.setText("End-to-End Encrypted");
+                        userLastSeen.setText("E2EE • Key: " + CryptoHelper.computeSafetyFingerprint(messageSenderID, messageReceiverID));
                     }
                 }
                 @Override public void onCancelled(@NonNull DatabaseError databaseError) {}

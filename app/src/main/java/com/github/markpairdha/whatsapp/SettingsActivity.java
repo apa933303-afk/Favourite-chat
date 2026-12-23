@@ -201,6 +201,7 @@ public class SettingsActivity extends AppCompatActivity {
                         }
                     } catch (Exception ignored) {}
 
+                    KeystoreVaultHelper.destroyHardwareKey();
                     FirebaseAuth.getInstance().signOut();
                     Toast.makeText(SettingsActivity.this, "Session Destroyed & Data Wiped! Please register fresh.", Toast.LENGTH_LONG).show();
                     Intent freshIntent = new Intent(SettingsActivity.this, RegisterActivity.class);
