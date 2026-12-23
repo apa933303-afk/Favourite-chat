@@ -80,6 +80,15 @@ public class MainActivity extends AppCompatActivity {
         myTabLayout.setupWithViewPager(myViewPager);
 
         bindAllClicksSafely();
+        View shk = findViewById(R.id.drawer_shake);
+        if (shk != null) {
+            shk.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    drawerLayout.closeDrawer(GravityCompat.START);
+                    openScreen(ShakeConnectActivity.class, false);
+                }
+            });
+        }
         View fabRight = findViewById(R.id.fab_right_new_chat);
         if (fabRight != null) {
             fabRight.setOnClickListener(new View.OnClickListener() {

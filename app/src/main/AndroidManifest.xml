@@ -3,6 +3,7 @@
     package="com.github.markpairdha.whatsapp">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.CAMERA" />
@@ -52,5 +53,6 @@
                 android:resource="@xml/file_paths" />
         </provider>
         <activity android:name="com.github.markpairdha.whatsapp.ChannelsActivity" android:exported="false" />
+        <activity android:name="com.github.markpairdha.whatsapp.ShakeConnectActivity" android:exported="false" />
     </application>
 </manifest>
