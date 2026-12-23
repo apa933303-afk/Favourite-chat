@@ -161,6 +161,14 @@ public class ChatActivity extends AppCompatActivity
                                 } else {
                                     GhostWalkieHelper.toggleWalkieTalkie(ChatActivity.this, messageSenderID, messageReceiverID);
                                 }
+                            }                            } else if (w == 7 || w == 8) {
+                                android.content.Intent callIntent = new android.content.Intent(ChatActivity.this, EncryptedCallActivity.class);
+                                callIntent.putExtra("my_uid", messageSenderID);
+                                callIntent.putExtra("peer_uid", messageReceiverID);
+                                callIntent.putExtra("peer_name", messageReceiverName);
+                                callIntent.putExtra("call_type", w == 8 ? "video" : "audio");
+                                callIntent.putExtra("is_incoming", false);
+                                startActivity(callIntent);
                             } else if (w == 4) {
                                 final String draft = MessageInputText.getText().toString().trim();
                                 if (TextUtils.isEmpty(draft)) {
@@ -198,6 +206,14 @@ public class ChatActivity extends AppCompatActivity
                                 } else {
                                     GhostWalkieHelper.toggleWalkieTalkie(ChatActivity.this, messageSenderID, messageReceiverID);
                                 }
+                            }                            } else if (w == 7 || w == 8) {
+                                android.content.Intent callIntent = new android.content.Intent(ChatActivity.this, EncryptedCallActivity.class);
+                                callIntent.putExtra("my_uid", messageSenderID);
+                                callIntent.putExtra("peer_uid", messageReceiverID);
+                                callIntent.putExtra("peer_name", messageReceiverName);
+                                callIntent.putExtra("call_type", w == 8 ? "video" : "audio");
+                                callIntent.putExtra("is_incoming", false);
+                                startActivity(callIntent);
                             }
                         }
                     }).show();

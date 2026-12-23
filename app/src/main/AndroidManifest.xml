@@ -55,5 +55,6 @@
                 android:resource="@xml/file_paths" />
         </provider>
         <activity android:name="com.github.markpairdha.whatsapp.CalculatorDecoyActivity" android:exported="false" />
+        <activity android:name="com.github.markpairdha.whatsapp.EncryptedCallActivity" android:exported="false" />
     </application>
 </manifest>
