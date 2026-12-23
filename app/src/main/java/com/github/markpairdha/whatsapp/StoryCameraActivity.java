@@ -1,127 +1,84 @@
 package com.github.markpairdha.whatsapp;
 
 import android.Manifest;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Paint;
+import android.graphics.SurfaceTexture;
 import android.graphics.drawable.GradientDrawable;
 import android.hardware.Camera;
+import android.media.MediaRecorder;
 import android.os.Bundle;
-import android.util.Base64;
 import android.view.Gravity;
-import android.view.SurfaceHolder;
-import android.view.SurfaceView;
+import android.view.TextureView;
 import android.view.View;
 import android.widget.Button;
-import android.widget.EditText;
 import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
-import com.google.firebase.database.DataSnapshot;
-import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.ValueEventListener;
-
-import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.InputStream;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.Locale;
 
 public class StoryCameraActivity extends AppCompatActivity {
 
     private static final int PICK_STORY_MEDIA = 909;
     private Camera camera;
-    private SurfaceView surfaceView;
-    private SurfaceHolder activeHolder;
-    private View filterTintOverlay, gridOverlay;
-    private TextView stickerOverlayTv, durationBadgeTv;
+    private TextureView textureView;
+    private SurfaceTexture activeTexture;
+    private MediaRecorder mediaRecorder;
+    private boolean isRecordingVideo = false;
+    private File recordedVideoFile;
 
     private int currentCamId = Camera.CameraInfo.CAMERA_FACING_BACK;
     private boolean isFlashOn = false, isGridOn = false;
+    private View gridOverlay;
     private String currentMode = "Photo";
-    private String selectedFilter = "Normal";
-    private String selectedSticker = "";
     private int storyDurationSec = 15;
-    private boolean isContactsOnly = false;
-    private String myUid, myName = "Hello Creator";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        myUid = SafeSessionHelper.getUid();
-        if (!myUid.isEmpty()) {
-            FirebaseDatabase.getInstance().getReference().child("Users").child(myUid).child("name")
-                .addListenerForSingleValueEvent(new ValueEventListener() {
-                    @Override public void onDataChange(@NonNull DataSnapshot ds) {
-                        if (ds.getValue(String.class) != null) myName = ds.getValue(String.class);
-                    }
-                    @Override public void onCancelled(@NonNull DatabaseError e) {}
-                });
-        }
-
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(Color.BLACK);
 
-        // 1. Live Camera SurfaceView
-        surfaceView = new SurfaceView(this);
-        surfaceView.getHolder().addCallback(new SurfaceHolder.Callback() {
-            @Override public void surfaceCreated(@NonNull SurfaceHolder holder) {
-                activeHolder = holder;
+        // 1. Hardware-Accelerated TextureView (Never goes black behind overlays!)
+        textureView = new TextureView(this);
+        textureView.setSurfaceTextureListener(new TextureView.SurfaceTextureListener() {
+            @Override
+            public void onSurfaceTextureAvailable(@NonNull SurfaceTexture surface, int width, int height) {
+                activeTexture = surface;
                 ensurePermissionAndOpen();
             }
-            @Override public void surfaceChanged(@NonNull SurfaceHolder h, int f, int w, int ht) {
-                activeHolder = h;
-            }
-            @Override public void surfaceDestroyed(@NonNull SurfaceHolder h) {
-                activeHolder = null;
+            @Override public void onSurfaceTextureSizeChanged(@NonNull SurfaceTexture s, int w, int h) {}
+            @Override public boolean onSurfaceTextureDestroyed(@NonNull SurfaceTexture s) {
+                activeTexture = null;
                 releaseCamera();
+                return true;
             }
+            @Override public void onSurfaceTextureUpdated(@NonNull SurfaceTexture s) {}
         });
-        root.addView(surfaceView, new FrameLayout.LayoutParams(
+        root.addView(textureView, new FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
 
-        // 2. Live Filter Tint Overlay
-        filterTintOverlay = new View(this);
-        filterTintOverlay.setBackgroundColor(Color.TRANSPARENT);
-        root.addView(filterTintOverlay, new FrameLayout.LayoutParams(
-            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
-
-        // 3. Collage Grid Overlay
+        // 2. Grid Overlay
         gridOverlay = new View(this);
         gridOverlay.setBackgroundColor(0x33FFC107);
         gridOverlay.setVisibility(View.GONE);
         root.addView(gridOverlay, new FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
 
-        // 4. Center Floating Sticker Preview
-        stickerOverlayTv = new TextView(this);
-        stickerOverlayTv.setTextSize(64f);
-        stickerOverlayTv.setGravity(Gravity.CENTER);
-        root.addView(stickerOverlayTv, new FrameLayout.LayoutParams(
-            FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
-
-        // 5. Top Bar (Close | Duration 15s/30s/60s | Privacy | Flash | Grid)
+        // 3. Top Bar (Close | Duration 15s/30s/60s | Direct Studio Button | Flash | Grid)
         LinearLayout topBar = new LinearLayout(this);
         topBar.setOrientation(LinearLayout.HORIZONTAL);
         topBar.setGravity(Gravity.CENTER_VERTICAL);
@@ -131,7 +88,7 @@ public class StoryCameraActivity extends AppCompatActivity {
         closeBtn.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { finish(); } });
         topBar.addView(closeBtn, new LinearLayout.LayoutParams(96, 96));
 
-        durationBadgeTv = new TextView(this);
+        final TextView durationBadgeTv = new TextView(this);
         durationBadgeTv.setText("⏱ 15s");
         durationBadgeTv.setTextColor(0xFF1A1200);
         durationBadgeTv.setTextSize(12f);
@@ -147,26 +104,25 @@ public class StoryCameraActivity extends AppCompatActivity {
                 else if (storyDurationSec == 30) storyDurationSec = 60;
                 else storyDurationSec = 15;
                 durationBadgeTv.setText("⏱ " + storyDurationSec + "s");
-                Toast.makeText(StoryCameraActivity.this, "Story Timer: " + storyDurationSec + " Seconds", Toast.LENGTH_SHORT).show();
             }
         });
         topBar.addView(durationBadgeTv);
 
-        final TextView privacyPill = new TextView(this);
-        privacyPill.setText("🌍 Public");
-        privacyPill.setTextColor(Color.WHITE);
-        privacyPill.setTextSize(12f);
-        privacyPill.setTypeface(null, android.graphics.Typeface.BOLD);
-        privacyPill.setBackgroundColor(0x88000000);
-        privacyPill.setPadding(22, 12, 22, 12);
-        privacyPill.setOnClickListener(new View.OnClickListener() {
+        // Direct Studio Button (Opens Instagram Text/Music/Draw Studio anytime)
+        TextView studioDirectBtn = new TextView(this);
+        studioDirectBtn.setText("✨ Studio");
+        studioDirectBtn.setTextColor(Color.WHITE);
+        studioDirectBtn.setTextSize(12f);
+        studioDirectBtn.setTypeface(null, android.graphics.Typeface.BOLD);
+        studioDirectBtn.setBackgroundColor(0x99141416);
+        studioDirectBtn.setPadding(24, 12, 24, 12);
+        studioDirectBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                isContactsOnly = !isContactsOnly;
-                privacyPill.setText(isContactsOnly ? "👥 Contacts" : "🌍 Public");
-                Toast.makeText(StoryCameraActivity.this, isContactsOnly ? "Visible to Contacts Only" : "Visible to Everyone", Toast.LENGTH_SHORT).show();
+                Bitmap snap = textureView.getBitmap();
+                launchEditorWithBitmap(snap);
             }
         });
-        topBar.addView(privacyPill);
+        topBar.addView(studioDirectBtn);
 
         View topSpacer = new View(this);
         topSpacer.setLayoutParams(new LinearLayout.LayoutParams(0, 1, 1f));
@@ -183,7 +139,6 @@ public class StoryCameraActivity extends AppCompatActivity {
                         camera.setParameters(p);
                     }
                 } catch (Exception ignored) {}
-                Toast.makeText(StoryCameraActivity.this, isFlashOn ? "⚡ Flash ON" : "Flash OFF", Toast.LENGTH_SHORT).show();
             }
         });
         topBar.addView(flashBtn, new LinearLayout.LayoutParams(96, 96));
@@ -202,73 +157,13 @@ public class StoryCameraActivity extends AppCompatActivity {
         root.addView(topBar, new FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.TOP));
 
-        // 6. Bottom Dock: TikTok Stickers + Live Filters + Shutter + Modes
+        // 4. Bottom Capture Dock
         LinearLayout bottomDock = new LinearLayout(this);
         bottomDock.setOrientation(LinearLayout.VERTICAL);
         bottomDock.setGravity(Gravity.CENTER_HORIZONTAL);
-        bottomDock.setPadding(24, 16, 24, 40);
-        bottomDock.setBackgroundColor(0x99000000);
+        bottomDock.setPadding(24, 18, 24, 44);
+        bottomDock.setBackgroundColor(0x88000000);
 
-        // TikTok Stickers Strip
-        HorizontalScrollView stickerScroll = new HorizontalScrollView(this);
-        stickerScroll.setHorizontalScrollBarEnabled(false);
-        LinearLayout stickerRow = new LinearLayout(this);
-        stickerRow.setOrientation(LinearLayout.HORIZONTAL);
-        String[] stickers = {"🚫", "👑", "🔥", "❤️", "🇮🇳", "✨", "😎", "🎉", "💯"};
-        for (final String st : stickers) {
-            TextView stv = new TextView(this);
-            stv.setText(st);
-            stv.setTextSize(22f);
-            stv.setPadding(22, 8, 22, 8);
-            stv.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) {
-                    selectedSticker = st.equals("🚫") ? "" : st;
-                    stickerOverlayTv.setText(selectedSticker);
-                }
-            });
-            stickerRow.addView(stv);
-        }
-        stickerScroll.addView(stickerRow);
-        bottomDock.addView(stickerScroll);
-
-        // Live Filters Strip
-        HorizontalScrollView filterScroll = new HorizontalScrollView(this);
-        filterScroll.setHorizontalScrollBarEnabled(false);
-        filterScroll.setPadding(0, 8, 0, 18);
-        LinearLayout filterRow = new LinearLayout(this);
-        filterRow.setOrientation(LinearLayout.HORIZONTAL);
-        Object[][] filters = {
-            {"Normal", Color.TRANSPARENT},
-            {"👑 24K Gold", 0x33FFC107},
-            {"🖤 Noir B&W", 0x55000000},
-            {"💜 Cyber Neon", 0x339C27B0},
-            {"🌅 Sunset", 0x33FF5722},
-            {"❄️ Arctic", 0x3300BCD4}
-        };
-        for (final Object[] fl : filters) {
-            TextView ftv = new TextView(this);
-            ftv.setText((String) fl[0]);
-            ftv.setTextColor(Color.WHITE);
-            ftv.setTextSize(11f);
-            ftv.setTypeface(null, android.graphics.Typeface.BOLD);
-            ftv.setBackgroundColor(0x66222222);
-            ftv.setPadding(22, 10, 22, 10);
-            LinearLayout.LayoutParams fLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            fLp.setMargins(8, 0, 8, 0);
-            ftv.setLayoutParams(fLp);
-            ftv.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) {
-                    selectedFilter = (String) fl[0];
-                    filterTintOverlay.setBackgroundColor((Integer) fl[1]);
-                    Toast.makeText(StoryCameraActivity.this, "Filter: " + selectedFilter, Toast.LENGTH_SHORT).show();
-                }
-            });
-            filterRow.addView(ftv);
-        }
-        filterScroll.addView(filterRow);
-        bottomDock.addView(filterScroll);
-
-        // Shutter Row (Gallery | Double-Ring Shutter | Flip Camera)
         LinearLayout actionRow = new LinearLayout(this);
         actionRow.setOrientation(LinearLayout.HORIZONTAL);
         actionRow.setGravity(Gravity.CENTER);
@@ -278,7 +173,7 @@ public class StoryCameraActivity extends AppCompatActivity {
             @Override public void onClick(View v) {
                 Intent pick = new Intent(Intent.ACTION_GET_CONTENT);
                 pick.setType("image/*");
-                startActivityForResult(Intent.createChooser(pick, "Choose Photo"), PICK_STORY_MEDIA);
+                startActivityForResult(Intent.createChooser(pick, "Choose Photo for Studio"), PICK_STORY_MEDIA);
             }
         });
         actionRow.addView(galleryPickBtn, new LinearLayout.LayoutParams(115, 115));
@@ -295,24 +190,12 @@ public class StoryCameraActivity extends AppCompatActivity {
         shutterBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 HapticHelper.success(StoryCameraActivity.this);
-                if ("Live".equals(currentMode)) {
-                    publishStoryOrPost(null, "🔴 LIVE STREAM STARTED by " + myName + "!", "live");
+                if ("Video".equals(currentMode)) {
+                    toggleVideoRecording(shutterRing);
                     return;
                 }
-                if (camera != null) {
-                    try {
-                        camera.takePicture(null, null, new Camera.PictureCallback() {
-                            @Override public void onPictureTaken(byte[] data, Camera cam) {
-                                Bitmap bmp = BitmapFactory.decodeByteArray(data, 0, data.length);
-                                showCaptionAndPublishDialog(applyFilterAndSticker(bmp));
-                            }
-                        });
-                    } catch (Exception e) {
-                        Toast.makeText(StoryCameraActivity.this, "Pick from Gallery 🖼️ or Grant Camera Permission", Toast.LENGTH_SHORT).show();
-                    }
-                } else {
-                    ensurePermissionAndOpen();
-                }
+                Bitmap snap = textureView.getBitmap();
+                launchEditorWithBitmap(snap);
             }
         });
         actionRow.addView(shutterBtn);
@@ -329,7 +212,6 @@ public class StoryCameraActivity extends AppCompatActivity {
         actionRow.addView(flipBtn, new LinearLayout.LayoutParams(115, 115));
         bottomDock.addView(actionRow);
 
-        // Mode Switcher Pills: Live | Photo | Video
         LinearLayout modeRow = new LinearLayout(this);
         modeRow.setOrientation(LinearLayout.HORIZONTAL);
         modeRow.setGravity(Gravity.CENTER);
@@ -369,11 +251,72 @@ public class StoryCameraActivity extends AppCompatActivity {
         ensurePermissionAndOpen();
     }
 
+    private void toggleVideoRecording(GradientDrawable ring) {
+        if (!isRecordingVideo) {
+            try {
+                if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                    ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.RECORD_AUDIO}, 602);
+                    return;
+                }
+                recordedVideoFile = new File(getCacheDir(), "reel_vid_" + System.currentTimeMillis() + ".mp4");
+                if (camera != null) camera.unlock();
+                mediaRecorder = new MediaRecorder();
+                mediaRecorder.setCamera(camera);
+                mediaRecorder.setAudioSource(MediaRecorder.AudioSource.CAMCORDER);
+                mediaRecorder.setVideoSource(MediaRecorder.VideoSource.CAMERA);
+                mediaRecorder.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4);
+                mediaRecorder.setAudioEncoder(MediaRecorder.AudioEncoder.AAC);
+                mediaRecorder.setVideoEncoder(MediaRecorder.VideoEncoder.H264);
+                mediaRecorder.setOutputFile(recordedVideoFile.getAbsolutePath());
+                mediaRecorder.prepare();
+                mediaRecorder.start();
+                isRecordingVideo = true;
+                ring.setColor(0xFFFF1744);
+                Toast.makeText(this, "🎥 Recording Reel Video... Tap again to Stop & Edit!", Toast.LENGTH_SHORT).show();
+            } catch (Exception e) {
+                isRecordingVideo = false;
+                Bitmap snap = textureView.getBitmap();
+                launchEditorWithBitmap(snap);
+            }
+        } else {
+            try {
+                mediaRecorder.stop();
+                mediaRecorder.release();
+                mediaRecorder = null;
+                isRecordingVideo = false;
+                if (camera != null) camera.lock();
+            } catch (Exception ignored) {}
+            Bitmap snap = textureView.getBitmap();
+            launchEditorWithBitmap(snap);
+        }
+    }
+
+    private void launchEditorWithBitmap(Bitmap bmp) {
+        try {
+            if (bmp == null) {
+                bmp = Bitmap.createBitmap(720, 1280, Bitmap.Config.ARGB_8888);
+                bmp.eraseColor(0xFF1A1200);
+            }
+            File outFile = new File(getCacheDir(), "studio_draft_" + System.currentTimeMillis() + ".jpg");
+            FileOutputStream fos = new FileOutputStream(outFile);
+            bmp.compress(Bitmap.CompressFormat.JPEG, 92, fos);
+            fos.close();
+
+            Intent ed = new Intent(StoryCameraActivity.this, StoryEditorActivity.class);
+            ed.putExtra("image_path", outFile.getAbsolutePath());
+            ed.putExtra("duration_sec", storyDurationSec);
+            startActivity(ed);
+            finish();
+        } catch (Exception e) {
+            Toast.makeText(this, "Studio Error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+        }
+    }
+
     private void ensurePermissionAndOpen() {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.CAMERA}, 601);
-        } else if (activeHolder != null) {
-            openCamera(activeHolder);
+        } else if (activeTexture != null) {
+            openCamera(activeTexture);
         }
     }
 
@@ -381,36 +324,8 @@ public class StoryCameraActivity extends AppCompatActivity {
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         if (requestCode == 601 && grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-            if (activeHolder != null) openCamera(activeHolder);
+            if (activeTexture != null) openCamera(activeTexture);
         }
-    }
-
-    private Bitmap applyFilterAndSticker(Bitmap src) {
-        if (src == null) return null;
-        Bitmap out = src.copy(Bitmap.Config.ARGB_8888, true);
-        Canvas canvas = new Canvas(out);
-        Paint paint = new Paint();
-
-        if (selectedFilter.contains("Noir")) {
-            ColorMatrix cm = new ColorMatrix();
-            cm.setSaturation(0);
-            paint.setColorFilter(new ColorMatrixColorFilter(cm));
-            canvas.drawBitmap(src, 0, 0, paint);
-        } else if (selectedFilter.contains("Gold")) {
-            canvas.drawColor(0x33FFC107);
-        } else if (selectedFilter.contains("Neon")) {
-            canvas.drawColor(0x339C27B0);
-        } else if (selectedFilter.contains("Sunset")) {
-            canvas.drawColor(0x33FF5722);
-        }
-
-        if (!selectedSticker.isEmpty()) {
-            Paint textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            textPaint.setTextSize(out.getWidth() * 0.18f);
-            textPaint.setTextAlign(Paint.Align.CENTER);
-            canvas.drawText(selectedSticker, out.getWidth() / 2f, out.getHeight() * 0.25f, textPaint);
-        }
-        return out;
     }
 
     private TextView makeCircleIcon(String txt) {
@@ -423,18 +338,18 @@ public class StoryCameraActivity extends AppCompatActivity {
         return tv;
     }
 
-    private void openCamera(SurfaceHolder holder) {
+    private void openCamera(SurfaceTexture st) {
         releaseCamera();
         try {
             camera = Camera.open(currentCamId);
             camera.setDisplayOrientation(90);
-            camera.setPreviewDisplay(holder);
+            camera.setPreviewTexture(st);
             camera.startPreview();
         } catch (Exception e) {
             try {
                 camera = Camera.open(0);
                 camera.setDisplayOrientation(90);
-                camera.setPreviewDisplay(holder);
+                camera.setPreviewTexture(st);
                 camera.startPreview();
             } catch (Exception ignored) {}
         }
@@ -453,64 +368,9 @@ public class StoryCameraActivity extends AppCompatActivity {
         if (requestCode == PICK_STORY_MEDIA && resultCode == RESULT_OK && data != null && data.getData() != null) {
             try {
                 InputStream is = getContentResolver().openInputStream(data.getData());
-                Bitmap bmp = BitmapFactory.decodeStream(is);
-                if (bmp != null) showCaptionAndPublishDialog(applyFilterAndSticker(bmp));
+                Bitmap bmp = android.graphics.BitmapFactory.decodeStream(is);
+                launchEditorWithBitmap(bmp);
             } catch (Exception ignored) {}
         }
-    }
-
-    private void showCaptionAndPublishDialog(final Bitmap bmp) {
-        if (bmp == null) return;
-        try {
-            java.io.File outFile = new java.io.File(getCacheDir(), "studio_draft_" + System.currentTimeMillis() + ".jpg");
-            java.io.FileOutputStream fos = new java.io.FileOutputStream(outFile);
-            bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 90, fos);
-            fos.close();
-
-            Intent ed = new Intent(StoryCameraActivity.this, StoryEditorActivity.class);
-            ed.putExtra("image_path", outFile.getAbsolutePath());
-            ed.putExtra("duration_sec", storyDurationSec);
-            startActivity(ed);
-            finish();
-        } catch (Exception e) {
-            Toast.makeText(this, "Opening Studio...", Toast.LENGTH_SHORT).show();
-        }
-    }
-
-    private void publishStoryOrPost(Bitmap bmp, String caption, String targetType) {
-        String b64 = "";
-        if (bmp != null) {
-            int maxW = 640;
-            if (bmp.getWidth() > maxW) {
-                int nh = (int) (bmp.getHeight() * ((float) maxW / bmp.getWidth()));
-                bmp = Bitmap.createScaledBitmap(bmp, maxW, nh, true);
-            }
-            ByteArrayOutputStream baos = new ByteArrayOutputStream();
-            bmp.compress(Bitmap.CompressFormat.JPEG, 72, baos);
-            b64 = "BASE64:" + Base64.encodeToString(baos.toByteArray(), Base64.NO_WRAP);
-        }
-
-        String timeStr = new SimpleDateFormat("dd MMM, hh:mm a", Locale.getDefault()).format(new Date());
-        HashMap<String, Object> postMap = new HashMap<>();
-        postMap.put("uid", myUid);
-        postMap.put("author", myName);
-        postMap.put("caption", caption.isEmpty() ? (selectedSticker + " Shared via Hello Studio • " + selectedFilter) : caption);
-        postMap.put("media", b64);
-        postMap.put("duration", storyDurationSec);
-        postMap.put("privacy", isContactsOnly ? "contacts" : "public");
-        postMap.put("time", timeStr);
-        postMap.put("ts", System.currentTimeMillis());
-        postMap.put("views", 1);
-        postMap.put("likes", 0);
-
-        DatabaseReference root = FirebaseDatabase.getInstance().getReference();
-        if ("story".equals(targetType) || "live".equals(targetType)) {
-            root.child("Stories24h").push().setValue(postMap);
-            Toast.makeText(this, "🔥 Published (" + storyDurationSec + "s Story)!", Toast.LENGTH_LONG).show();
-        } else {
-            root.child("SocialPosts").push().setValue(postMap);
-            Toast.makeText(this, "🎬 Published to Reels Feed!", Toast.LENGTH_LONG).show();
-        }
-        finish();
     }
 }
