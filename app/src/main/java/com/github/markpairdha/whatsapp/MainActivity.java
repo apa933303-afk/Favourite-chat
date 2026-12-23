@@ -79,6 +79,9 @@ public class MainActivity extends AppCompatActivity {
         myTabLayout.setupWithViewPager(myViewPager);
 
         bindAllClicksSafely();
+        EditText searchInput = findViewById(R.id.tg_search_bar);
+        ViewPager pagerRoot = findViewById(R.id.main_tabs_pager);
+        LiveSearchHelper.attach(searchInput, pagerRoot);
         View savedVaultCard = findViewById(R.id.pinned_saved_vault_card);
         if (savedVaultCard != null) {
             savedVaultCard.setOnClickListener(new View.OnClickListener() {
