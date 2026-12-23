@@ -531,8 +531,9 @@ public class ChatActivity extends AppCompatActivity {
         if (requestCode == 444 && resultCode == RESULT_OK && data != null && data.getExtras() != null) {
             android.graphics.Bitmap photo = (android.graphics.Bitmap) data.getExtras().get("data");
             if (photo != null) {
+                android.graphics.Bitmap cleanBmp = photo.copy(android.graphics.Bitmap.Config.ARGB_8888, false);
                 java.io.ByteArrayOutputStream baos = new java.io.ByteArrayOutputStream();
-                photo.compress(android.graphics.Bitmap.CompressFormat.JPEG, 78, baos);
+                cleanBmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 78, baos);
                 String b64 = "BASE64:" + android.util.Base64.encodeToString(baos.toByteArray(), android.util.Base64.NO_WRAP);
                 String messageSenderRef = "Messages/" + messageSenderID + "/" + messageReceiverID;
                 String messageReceiverRef = "Messages/" + messageReceiverID + "/" + messageSenderID;
