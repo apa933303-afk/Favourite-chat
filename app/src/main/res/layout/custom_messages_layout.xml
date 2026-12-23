@@ -3,47 +3,44 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingStart="10dp"
-    android:paddingTop="4dp"
-    android:paddingEnd="10dp"
-    android:paddingBottom="4dp">
+    android:paddingStart="12dp"
+    android:paddingTop="3dp"
+    android:paddingEnd="12dp"
+    android:paddingBottom="3dp">
 
     <de.hdodenhof.circleimageview.CircleImageView
         android:id="@+id/message_profile_image"
-        android:layout_width="38dp"
-        android:layout_height="38dp"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
         android:layout_alignParentStart="true"
-        android:layout_marginTop="4dp"
-        android:src="@drawable/profile_image"
-        app:civ_border_color="#FFB300"
-        app:civ_border_width="1.5dp" />
+        android:layout_marginTop="2dp"
+        android:src="@drawable/profile_image" />
 
     <TextView
         android:id="@+id/receiver_message_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
-        android:layout_marginEnd="48dp"
+        android:layout_marginEnd="64dp"
         android:layout_toEndOf="@id/message_profile_image"
         android:background="@drawable/receiver_messages_layout"
-        android:elevation="2dp"
-        android:lineSpacingExtra="3dp"
-        android:paddingStart="16dp"
-        android:paddingTop="12dp"
-        android:paddingEnd="16dp"
-        android:paddingBottom="12dp"
-        android:text="Receiver message"
-        android:textColor="#FFFFFF"
-        android:textSize="15sp" />
+        android:elevation="1dp"
+        android:paddingStart="14dp"
+        android:paddingTop="9dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="9dp"
+        android:text="hi"
+        android:textColor="#000000"
+        android:textSize="16sp" />
 
     <ImageView
         android:id="@+id/message_receiver_image_view"
-        android:layout_width="220dp"
-        android:layout_height="220dp"
+        android:layout_width="210dp"
+        android:layout_height="210dp"
         android:layout_marginStart="8dp"
         android:layout_toEndOf="@id/message_profile_image"
-        android:background="@drawable/royal_setting_card"
-        android:padding="6dp"
+        android:background="@drawable/receiver_messages_layout"
+        android:padding="4dp"
         android:scaleType="centerCrop"
         android:visibility="gone" />
 
@@ -52,25 +49,24 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_alignParentEnd="true"
-        android:layout_marginStart="48dp"
+        android:layout_marginStart="64dp"
         android:background="@drawable/sender_messages_layout"
-        android:elevation="2dp"
-        android:lineSpacingExtra="3dp"
-        android:paddingStart="16dp"
-        android:paddingTop="12dp"
-        android:paddingEnd="16dp"
-        android:paddingBottom="12dp"
-        android:text="Sender message"
+        android:elevation="1dp"
+        android:paddingStart="14dp"
+        android:paddingTop="9dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="9dp"
+        android:text="hi"
         android:textColor="#FFFFFF"
-        android:textSize="15sp" />
+        android:textSize="16sp" />
 
     <ImageView
         android:id="@+id/message_sender_image_view"
-        android:layout_width="220dp"
-        android:layout_height="220dp"
+        android:layout_width="210dp"
+        android:layout_height="210dp"
         android:layout_alignParentEnd="true"
-        android:background="@drawable/royal_setting_card"
-        android:padding="6dp"
+        android:background="@drawable/sender_messages_layout"
+        android:padding="4dp"
         android:scaleType="centerCrop"
         android:visibility="gone" />
 

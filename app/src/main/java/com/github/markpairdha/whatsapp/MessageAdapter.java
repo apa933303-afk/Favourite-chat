@@ -135,11 +135,16 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
             final boolean isMine = fromUserID.equals(messageSenderId);
             final TextView activeBubble = isMine ? holder.senderMessageText : holder.receiverMessageText;
 
+            String shortTime = messages.getTime() != null ? messages.getTime() : "";
+            android.text.SpannableString ss = new android.text.SpannableString(plain + "   " + shortTime);
+            ss.setSpan(new android.text.style.RelativeSizeSpan(0.68f), plain.length() + 3, ss.length(), 0);
+            ss.setSpan(new android.text.style.ForegroundColorSpan(isMine ? 0xE6FFFFFF : 0xFF8E8E93), plain.length() + 3, ss.length(), 0);
+
             if (!isMine) holder.receiverProfileImage.setVisibility(View.VISIBLE);
             activeBubble.setVisibility(View.VISIBLE);
-            activeBubble.setBackground(ThemeManagerHelper.makeBubbleDrawable(isMine ? sCol : rCol, isMine));
-            activeBubble.setTextColor(isMine ? Color.BLACK : tCol);
-            activeBubble.setText(plain + "\n\n" + timeStr);
+            activeBubble.setBackgroundResource(isMine ? R.drawable.sender_messages_layout : R.drawable.receiver_messages_layout);
+            activeBubble.setTextColor(isMine ? Color.WHITE : Color.BLACK);
+            activeBubble.setText(ss);
 
             activeBubble.setOnLongClickListener(new View.OnLongClickListener() {
                 @Override
