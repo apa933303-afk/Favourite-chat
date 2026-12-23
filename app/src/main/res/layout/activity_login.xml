@@ -11,7 +11,7 @@
         android:layout_width="76dp"
         android:layout_height="76dp"
         android:layout_marginTop="20dp"
-        android:src="@drawable/ic_gold_shield" />
+        android:src="@drawable/app_brand_logo" />
 
     <!-- STEP 1: Welcome -->
     <LinearLayout

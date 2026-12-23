@@ -15,7 +15,7 @@
         <ImageView
             android:layout_width="120dp"
             android:layout_height="120dp"
-            android:src="@drawable/ic_gold_shield" />
+            android:src="@drawable/app_brand_logo" />
 
         <TextView
             android:layout_width="wrap_content"
