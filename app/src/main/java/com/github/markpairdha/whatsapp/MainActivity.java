@@ -91,6 +91,10 @@ public class MainActivity extends AppCompatActivity {
         myTabLayout.setupWithViewPager(myViewPager);
 
         bindAllClicksSafely();
+        View tabStories = findViewById(R.id.tab_pill_stories);
+        if (tabStories != null) tabStories.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { openScreen(StoriesFeedActivity.class, false); }
+        });
         View shBtn = findViewById(R.id.drawer_stories_hub);
         if (shBtn != null) shBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
