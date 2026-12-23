@@ -699,7 +699,20 @@ public class ChatActivity extends AppCompatActivity {
                         String date = dataSnapshot.child("userState").child("date").getValue().toString();
                         String time = dataSnapshot.child("userState").child("time").getValue().toString();
                         if (state.equals("online")) {
-                            userLastSeen.setText("E2EE • Key: " + CryptoHelper.computeSafetyFingerprint(messageSenderID, messageReceiverID));
+                                    String currentFingerprint = CryptoHelper.computeSafetyFingerprint(messageSenderID, messageReceiverID);
+        userLastSeen.setText("E2EE • Key: " + currentFingerprint);
+        android.content.SharedPreferences keyPrefs = getSharedPreferences("HelloKeyPins", MODE_PRIVATE);
+        String savedPin = keyPrefs.getString("pin_" + messageReceiverID, "");
+        if (savedPin.isEmpty()) {
+            keyPrefs.edit().putString("pin_" + messageReceiverID, currentFingerprint).apply();
+        } else if (!savedPin.equals(currentFingerprint)) {
+            keyPrefs.edit().putString("pin_" + messageReceiverID, currentFingerprint).apply();
+            new AlertDialog.Builder(this)
+                .setTitle("⚠️ Security Key Changed (MITM Check)")
+                .setMessage("Your contact's cryptographic session key has changed (New Key: " + currentFingerprint + "). Verify via One-Time QR before sharing sensitive information.")
+                .setPositiveButton("Verified & Continue", null)
+                .show();
+        }
                         } else {
                             userLastSeen.setText("Last Seen: " + date + " " + time);
                         }
