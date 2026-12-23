@@ -1,4 +1,4 @@
-name: Build Favourite Chat APK
+name: Build Hello Messenger APK & Play Store AAB
 on: [push]
 permissions:
   contents: write
@@ -18,20 +18,22 @@ jobs:
           echo "APP_VER=$VER" >> $GITHUB_ENV
       - name: Accept Android SDK Licenses
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || yes | $ANDROID_HOME/tools/bin/sdkmanager --licenses || true
-      - name: Build Debug APK
+      - name: Build Signed APK & Play Store AAB
         run: |
-          bash ./gradlew assembleDebug > build.log 2>&1 || {
+          bash ./gradlew assembleDebug bundleRelease > build.log 2>&1 || {
             ERR=$(grep -E "FAILURE:|What went wrong:|> .*|error:" build.log | tail -n 20 | tr '\n' ' ')
             echo "::error::${ERR}"
             exit 1
           }
-      - name: Publish Direct APK Release
+      - name: Publish Direct APK & Play Store AAB Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: Favourite Chat Latest APK
+          name: Hello Messenger Latest Release
           overwrite: true
-          files: app/build/outputs/apk/debug/app-debug.apk
+          files: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/bundle/release/app-release.aab
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Notify In-App Updater via Firebase
