@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFDF5">
+    android:background="#F2F2F7">
 
     <ScrollView
         android:layout_width="match_parent"
@@ -46,7 +46,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="serif"
                         android:text="Hello Messenger"
-                        android:textColor="#1A1200"
+                        android:textColor="#000000"
                         android:textSize="27sp"
                         android:textStyle="bold|italic" />
 
@@ -55,7 +55,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:text="Chat Secure. Stay Private. 🛡️"
-                        android:textColor="#3E2723"
+                        android:textColor="#8E8E93"
                         android:textSize="13sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -80,7 +80,7 @@
                     android:layout_width="62dp"
                     android:layout_height="62dp"
                     android:src="@drawable/profile_image"
-                    app:civ_border_color="#FFB300"
+                    app:civ_border_color="#F59E0B"
                     app:civ_border_width="2.5dp" />
 
                 <LinearLayout
@@ -124,7 +124,7 @@
                     android:paddingEnd="14dp"
                     android:text="Save"
                     android:textAllCaps="false"
-                    android:textColor="#1A1200"
+                    android:textColor="#000000"
                     android:textSize="13sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -175,7 +175,7 @@
                             android:textColor="#757575"
                             android:textSize="12sp" />
                     </LinearLayout>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#1A1200" android:textSize="24sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#000000" android:textSize="24sp" android:textStyle="bold" />
                 </LinearLayout>
 
                 <!-- 2. 12-Word Recovery Key -->
@@ -216,7 +216,7 @@
                             android:textColor="#757575"
                             android:textSize="12sp" />
                     </LinearLayout>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#1A1200" android:textSize="24sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#000000" android:textSize="24sp" android:textStyle="bold" />
                 </LinearLayout>
 
                 <!-- 3. Appearance / Saved Vault -->
@@ -257,7 +257,7 @@
                             android:textColor="#757575"
                             android:textSize="12sp" />
                     </LinearLayout>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#1A1200" android:textSize="24sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#000000" android:textSize="24sp" android:textStyle="bold" />
                 </LinearLayout>
 
                 <!-- 4. Chat Settings -->
@@ -298,7 +298,7 @@
                             android:textColor="#757575"
                             android:textSize="12sp" />
                     </LinearLayout>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#1A1200" android:textSize="24sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#000000" android:textSize="24sp" android:textStyle="bold" />
                 </LinearLayout>
 
                 <!-- 5. Secret Pass & QR -->
@@ -339,7 +339,7 @@
                             android:textColor="#757575"
                             android:textSize="12sp" />
                     </LinearLayout>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#1A1200" android:textSize="24sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#000000" android:textSize="24sp" android:textStyle="bold" />
                 </LinearLayout>
 
                 <!-- 6. Help & Logout Side-by-Side (Exact match to bottom cards!) -->
@@ -438,7 +438,7 @@
             android:gravity="center"
             android:text="🏠
 Home"
-            android:textColor="#1A1200"
+            android:textColor="#000000"
             android:textSize="11sp"
             android:textStyle="bold" />
 
@@ -450,7 +450,7 @@ Home"
             android:gravity="center"
             android:text="💬
 Chats"
-            android:textColor="#1A1200"
+            android:textColor="#000000"
             android:textSize="11sp"
             android:textStyle="bold" />
 
@@ -475,7 +475,7 @@ Chats"
             android:gravity="center"
             android:text="👥
 Contacts"
-            android:textColor="#1A1200"
+            android:textColor="#000000"
             android:textSize="11sp"
             android:textStyle="bold" />
 
@@ -486,7 +486,7 @@ Contacts"
             android:gravity="center"
             android:text="⚙️
 More"
-            android:textColor="#1A1200"
+            android:textColor="#000000"
             android:textSize="11sp"
             android:textStyle="bold" />
     </LinearLayout>

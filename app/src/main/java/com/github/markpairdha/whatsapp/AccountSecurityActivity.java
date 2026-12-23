@@ -2,10 +2,10 @@ package com.github.markpairdha.whatsapp;
 
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
-import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -26,52 +26,45 @@ public class AccountSecurityActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         ScrollView scroll = new ScrollView(this);
-        scroll.setBackgroundColor(0xFFFFFDF5);
+        scroll.setBackgroundColor(0xFFF2F2F7);
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
 
-        // Uniform Royal Golden Header
+        // Clean Apple White Header
         LinearLayout header = new LinearLayout(this);
         header.setOrientation(LinearLayout.VERTICAL);
-        header.setBackgroundResource(R.drawable.golden_profile_header);
-        header.setPadding(44, 44, 44, 40);
+        header.setBackgroundColor(Color.WHITE);
+        header.setElevation(2f);
+        header.setPadding(44, 48, 44, 36);
 
         TextView title = new TextView(this);
-        title.setText("🛡️ Privacy, Font & Account Control");
-        title.setTextColor(0xFF1A1200);
-        title.setTextSize(21f);
+        title.setText("Privacy & Account");
+        title.setTextColor(Color.BLACK);
+        title.setTextSize(26f);
         title.setTypeface(null, android.graphics.Typeface.BOLD);
         header.addView(title);
 
         TextView sub = new TextView(this);
-        sub.setText("100% End-to-End Encrypted • Zero-Server-Trace");
-        sub.setTextColor(0xFF3E2723);
-        sub.setTextSize(12f);
+        sub.setText("End-to-End Encrypted • Zero Server Trace");
+        sub.setTextColor(0xFF8E8E93);
+        sub.setTextSize(13f);
+        sub.setPadding(0, 6, 0, 0);
         header.addView(sub);
         root.addView(header);
 
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
-        body.setPadding(32, 28, 32, 36);
+        body.setPadding(32, 32, 32, 36);
 
-        // 2. Deactivate Session (Instant Temporary Logout & Local Cache Wipe)
-        Button deactivateBtn = new Button(this);
-        deactivateBtn.setText("⏸️ Deactivate Session (Wipe Local Cache & Sign Out)");
-        deactivateBtn.setAllCaps(false);
-        deactivateBtn.setBackgroundResource(R.drawable.drawer_privacy_pill);
-        deactivateBtn.setTextColor(0xFF1A1200);
-        deactivateBtn.setTextSize(14f);
-        deactivateBtn.setTypeface(null, android.graphics.Typeface.BOLD);
-        LinearLayout.LayoutParams dLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 130);
-        dLp.setMargins(0, 0, 0, 18);
-        deactivateBtn.setLayoutParams(dLp);
-        deactivateBtn.setOnClickListener(new View.OnClickListener() {
+        // iOS Grouped Card 1: Deactivate Session
+        LinearLayout deactCard = makeIosRowCard("Deactivate Session", "Wipe local cache and sign out safely", 0xFF000000);
+        deactCard.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 new AlertDialog.Builder(AccountSecurityActivity.this)
-                    .setTitle("⏸️ Deactivate Session?")
-                    .setMessage("This will wipe all local cache files and deactivate your current session until you sign in again.")
-                    .setPositiveButton("Deactivate Now", new DialogInterface.OnClickListener() {
+                    .setTitle("Deactivate Session?")
+                    .setMessage("Wipe all local cache files and deactivate your current session?")
+                    .setPositiveButton("Deactivate", new DialogInterface.OnClickListener() {
                         @Override public void onClick(DialogInterface d, int w) {
                             wipeLocalCache();
                             FirebaseAuth.getInstance().signOut();
@@ -83,24 +76,16 @@ public class AccountSecurityActivity extends AppCompatActivity {
                     }).setNegativeButton("Cancel", null).show();
             }
         });
-        body.addView(deactivateBtn);
+        body.addView(deactCard);
 
-        // 3. Permanent Account Delete (Wipe User Profile, Messages, Vault & Auth Account Forever)
-        Button deleteAccBtn = new Button(this);
-        deleteAccBtn.setText("🔥 Delete Account Permanently (Zero Trace)");
-        deleteAccBtn.setAllCaps(false);
-        deleteAccBtn.setBackgroundColor(0xFFC62828);
-        deleteAccBtn.setTextColor(0xFFFFFFFF);
-        deleteAccBtn.setTextSize(15f);
-        deleteAccBtn.setTypeface(null, android.graphics.Typeface.BOLD);
-        LinearLayout.LayoutParams delLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 135);
-        deleteAccBtn.setLayoutParams(delLp);
-        deleteAccBtn.setOnClickListener(new View.OnClickListener() {
+        // iOS Grouped Card 2: Delete Account Permanently (Apple Destructive Red)
+        LinearLayout delCard = makeIosRowCard("Delete Account Permanently", "Erase profile, encrypted messages and vault forever", 0xFFFF3B30);
+        delCard.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 new AlertDialog.Builder(AccountSecurityActivity.this)
-                    .setTitle("⚠️ Delete Account Forever?")
-                    .setMessage("All your encrypted messages, private vault notes, contacts, and profile will be permanently erased with zero trace.")
-                    .setPositiveButton("Yes, Delete Forever", new DialogInterface.OnClickListener() {
+                    .setTitle("Delete Account Forever?")
+                    .setMessage("All your encrypted messages, vault notes and profile will be permanently deleted.")
+                    .setPositiveButton("Delete Forever", new DialogInterface.OnClickListener() {
                         @Override public void onClick(DialogInterface d, int w) {
                             String uid = SafeSessionHelper.getUid();
                             DatabaseReference db = FirebaseDatabase.getInstance().getReference();
@@ -115,7 +100,7 @@ public class AccountSecurityActivity extends AppCompatActivity {
                             FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
                             if (user != null) user.delete();
                             FirebaseAuth.getInstance().signOut();
-                            Toast.makeText(AccountSecurityActivity.this, "🔥 Account & All Data Permanently Deleted", Toast.LENGTH_LONG).show();
+                            Toast.makeText(AccountSecurityActivity.this, "Account Deleted Permanently", Toast.LENGTH_LONG).show();
                             Intent i = new Intent(AccountSecurityActivity.this, LoginActivity.class);
                             i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                             startActivity(i);
@@ -124,12 +109,50 @@ public class AccountSecurityActivity extends AppCompatActivity {
                     }).setNegativeButton("Cancel", null).show();
             }
         });
-        body.addView(deleteAccBtn);
+        body.addView(delCard);
 
         root.addView(body);
         scroll.addView(root);
         setContentView(scroll);
-        FontStyleHelper.applyUniformStyle(this, root);
+    }
+
+    private LinearLayout makeIosRowCard(String title, String subtitle, int titleColor) {
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.HORIZONTAL);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setBackgroundResource(R.drawable.royal_setting_card);
+        card.setElevation(2f);
+        card.setPadding(36, 30, 32, 30);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lp.setMargins(0, 0, 0, 20);
+        card.setLayoutParams(lp);
+
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+
+        TextView t1 = new TextView(this);
+        t1.setText(title);
+        t1.setTextColor(titleColor);
+        t1.setTextSize(16f);
+        t1.setTypeface(null, android.graphics.Typeface.BOLD);
+        col.addView(t1);
+
+        TextView t2 = new TextView(this);
+        t2.setText(subtitle);
+        t2.setTextColor(0xFF8E8E93);
+        t2.setTextSize(12f);
+        t2.setPadding(0, 6, 0, 0);
+        col.addView(t2);
+
+        card.addView(col, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+
+        TextView chevron = new TextView(this);
+        chevron.setText("›");
+        chevron.setTextColor(0xFFC7C7CC);
+        chevron.setTextSize(24f);
+        card.addView(chevron);
+
+        return card;
     }
 
     private void wipeLocalCache() {
