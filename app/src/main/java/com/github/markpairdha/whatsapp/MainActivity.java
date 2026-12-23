@@ -113,13 +113,6 @@ public class MainActivity extends AppCompatActivity {
                 openScreen(PasswordVaultActivity.class, false);
             }
         });
-        View gsBtn = findViewById(R.id.drawer_ghost_switch);
-        if (gsBtn != null) gsBtn.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                drawerLayout.closeDrawer(GravityCompat.START);
-                GhostAccountSwitcher.showSwitcherDialog(MainActivity.this);
-            }
-        });
         View dCalc = findViewById(R.id.drawer_decoy_calc);
         if (dCalc != null) {
             dCalc.setOnClickListener(new View.OnClickListener() {
