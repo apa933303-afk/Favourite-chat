@@ -125,6 +125,20 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/chip_channels"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/tg_chip_inactive"
+                    android:gravity="center"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="18dp"
+                    android:text="📢 Channels"
+                    android:textColor="#5D4037"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
                     android:id="@+id/chip_qr"
                     android:layout_width="wrap_content"
                     android:layout_height="36dp"

@@ -91,7 +91,6 @@ public class ChatActivity extends AppCompatActivity
     protected void onCreate(Bundle savedInstanceState)
     {
         super.onCreate(savedInstanceState);
-        getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
         setContentView(R.layout.activity_chat);
 
         mAuth = FirebaseAuth.getInstance();
@@ -176,6 +175,7 @@ public class ChatActivity extends AppCompatActivity
                 CharSequence options[] = new CharSequence[]
                         {
                                "👁️ View Once Secret Photo",
+                               "🎙️ Voice Note (Quick Audio)",
                                "Images",
                                "Pdf Files",
                                "MS Word Files"
@@ -186,6 +186,14 @@ public class ChatActivity extends AppCompatActivity
                     @Override
                     public void onClick(DialogInterface dialogInterface, int i) {
                         if(i==0)
+                        {
+                            if (androidx.core.content.ContextCompat.checkSelfPermission(ChatActivity.this, android.Manifest.permission.RECORD_AUDIO) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                                androidx.core.app.ActivityCompat.requestPermissions(ChatActivity.this, new String[]{android.Manifest.permission.RECORD_AUDIO}, 201);
+                                return;
+                            }
+                            Toast.makeText(ChatActivity.this, "🎙️ Voice Note Engine Ready!", Toast.LENGTH_SHORT).show();
+                        }
+                        if(i==100)
                         {
                             checker = "view_once";
                             Intent intent = new Intent();

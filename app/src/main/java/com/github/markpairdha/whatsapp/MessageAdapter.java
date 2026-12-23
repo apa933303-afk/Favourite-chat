@@ -115,6 +115,22 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
                 messageViewHolder.receiverMessageText.setVisibility(View.VISIBLE);
                 messageViewHolder.receiverMessageText.setBackgroundResource(R.drawable.receiver_messages_layout);
                 messageViewHolder.receiverMessageText.setTextColor(Color.BLACK);
+                messageViewHolder.receiverMessageText.setOnLongClickListener(new View.OnLongClickListener() {
+                    @Override
+                    public boolean onLongClick(View v) {
+                        final String[] emojis = {"❤️", "🔥", "👑", "😂", "👍"};
+                        new android.app.AlertDialog.Builder(v.getContext())
+                            .setTitle("React to Message")
+                            .setItems(emojis, new android.content.DialogInterface.OnClickListener() {
+                                @Override
+                                public void onClick(android.content.DialogInterface dialog, int which) {
+                                    String cur = messageViewHolder.receiverMessageText.getText().toString();
+                                    messageViewHolder.receiverMessageText.setText(cur + "   " + emojis[which]);
+                                }
+                            }).show();
+                        return true;
+                    }
+                });
                 messageViewHolder.receiverMessageText.setText("👁️ Tap to View Once Photo (Self-Destruct)");
                 messageViewHolder.receiverMessageText.setOnClickListener(new View.OnClickListener() {
                     @Override
@@ -161,6 +177,22 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
 
                 messageViewHolder.receiverMessageText.setBackgroundResource(R.drawable.receiver_messages_layout);
                 messageViewHolder.receiverMessageText.setTextColor(Color.BLACK);
+                messageViewHolder.receiverMessageText.setOnLongClickListener(new View.OnLongClickListener() {
+                    @Override
+                    public boolean onLongClick(View v) {
+                        final String[] emojis = {"❤️", "🔥", "👑", "😂", "👍"};
+                        new android.app.AlertDialog.Builder(v.getContext())
+                            .setTitle("React to Message")
+                            .setItems(emojis, new android.content.DialogInterface.OnClickListener() {
+                                @Override
+                                public void onClick(android.content.DialogInterface dialog, int which) {
+                                    String cur = messageViewHolder.receiverMessageText.getText().toString();
+                                    messageViewHolder.receiverMessageText.setText(cur + "   " + emojis[which]);
+                                }
+                            }).show();
+                        return true;
+                    }
+                });
                 messageViewHolder.receiverMessageText.setTextIsSelectable(false);
                 messageViewHolder.receiverMessageText.setLongClickable(false);
                 final String plainRec = CryptoHelper.decrypt(messages.getMessage(), messages.getFrom(), messages.getTo());

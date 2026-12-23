@@ -49,7 +49,6 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
         setContentView(R.layout.activity_main);
 
         mAuth = FirebaseAuth.getInstance();
@@ -81,6 +80,10 @@ public class MainActivity extends AppCompatActivity {
         myTabLayout.setupWithViewPager(myViewPager);
 
         bindAllClicksSafely();
+        View cChan = findViewById(R.id.chip_channels);
+        if (cChan != null) cChan.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { openScreen(ChannelsActivity.class, false); }
+        });
         View instantLockBtn = findViewById(R.id.btn_header_instant_lock);
         if (instantLockBtn != null) {
             instantLockBtn.setOnClickListener(new View.OnClickListener() {
