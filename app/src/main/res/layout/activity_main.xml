@@ -217,6 +217,56 @@
                     <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="›" ns0:textColor="#1A1200" ns0:textSize="22sp" ns0:textStyle="bold" />
                 </LinearLayout>
 
+                                <LinearLayout
+                    android:id="@+id/drawer_account_security"
+                    android:layout_width="match_parent"
+                    android:layout_height="58dp"
+                    android:layout_marginBottom="7dp"
+                    android:background="@drawable/drawer_item_card"
+                    android:elevation="2dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="12dp">
+
+                    <ImageView
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/drawer_gold_circle"
+                        android:padding="9dp"
+                        android:src="@drawable/ic_vec_shield"
+                        android:tint="#1A1200" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Account, Font &amp; Session Control"
+                            android:textColor="#111111"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Font size, Deactivate session &amp; Delete account"
+                            android:textColor="#757575"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="›"
+                        android:textColor="#1A1200"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
                 <LinearLayout ns0:id="@+id/drawer_theme_studio" ns0:layout_width="match_parent" ns0:layout_height="58dp" ns0:layout_marginBottom="7dp" ns0:background="@drawable/drawer_item_card" ns0:elevation="2dp" ns0:gravity="center_vertical" ns0:orientation="horizontal" ns0:paddingStart="10dp" ns0:paddingEnd="12dp">
 
                     <ImageView ns0:layout_width="38dp" ns0:layout_height="38dp" ns0:background="@drawable/drawer_gold_circle" ns0:padding="9dp" ns0:src="@drawable/ic_vec_theme" ns0:tint="#1A1200" />
