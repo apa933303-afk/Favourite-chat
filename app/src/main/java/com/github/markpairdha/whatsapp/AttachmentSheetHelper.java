@@ -100,7 +100,6 @@ public class AttachmentSheetHelper {
 
         hsv.addView(row);
         root.addView(hsv);
-        FontStyleHelper.applyUniformStyle(act, root);
         sheet.setContentView(root);
         sheet.show();
     }

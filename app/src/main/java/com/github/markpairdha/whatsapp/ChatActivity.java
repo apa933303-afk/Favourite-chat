@@ -366,7 +366,7 @@ public class ChatActivity extends AppCompatActivity {
         });
         SendMessageButton = findViewById(R.id.send_message_btn);
         View chatRoot = findViewById(R.id.chat_root_layout);
-        if (chatRoot != null) chatRoot.setBackgroundColor(ThemeManagerHelper.getChatBgColor(this));
+        if (chatRoot != null) chatRoot.setBackgroundColor(0xFFF2F2F7);
 
         final TextView trBar = findViewById(R.id.chat_translate_bar);
         if (trBar != null) {
@@ -761,7 +761,7 @@ public class ChatActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         View chatRoot = findViewById(R.id.chat_root_layout);
-        if (chatRoot != null) chatRoot.setBackgroundColor(ThemeManagerHelper.getChatBgColor(this));
+        if (chatRoot != null) chatRoot.setBackgroundColor(0xFFF2F2F7);
         if (messageAdapter != null) messageAdapter.notifyDataSetChanged();
 
         final TextView trBar = findViewById(R.id.chat_translate_bar);
