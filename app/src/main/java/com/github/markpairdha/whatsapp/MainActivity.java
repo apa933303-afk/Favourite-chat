@@ -1,5 +1,4 @@
 package com.github.markpairdha.whatsapp;
-import android.view.WindowManager;
 
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -68,7 +67,7 @@ public class MainActivity extends AppCompatActivity {
         drawerLayout = findViewById(R.id.drawer_layout);
         ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(
                 this, drawerLayout, mToolbar, R.string.app_name, R.string.app_name);
-        toggle.getDrawerArrowDrawable().setColor(0xFFFFC107);
+        toggle.getDrawerArrowDrawable().setColor(0xFF00A884);
         drawerLayout.addDrawerListener(toggle);
         toggle.syncState();
 
@@ -79,117 +78,156 @@ public class MainActivity extends AppCompatActivity {
         myTabLayout = findViewById(R.id.main_tabs);
         myTabLayout.setupWithViewPager(myViewPager);
 
-        setupDrawerClicks();
-        findViewById(R.id.chip_all).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { myViewPager.setCurrentItem(0); }
-        });
-        findViewById(R.id.chip_groups).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { myViewPager.setCurrentItem(1); }
-        });
-        findViewById(R.id.chip_qr).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { startActivity(new Intent(MainActivity.this, SecretQRActivity.class)); }
-        });
-        findViewById(R.id.dock_chats).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { myViewPager.setCurrentItem(0); }
-        });
-        findViewById(R.id.dock_qr).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { startActivity(new Intent(MainActivity.this, SecretQRActivity.class)); }
-        });
-        findViewById(R.id.dock_vault).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                Intent i = new Intent(MainActivity.this, AppLockActivity.class);
-                i.putExtra("setup_mode", true);
-                startActivity(i);
-            }
-        });
-        findViewById(R.id.dock_profile).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { startActivity(new Intent(MainActivity.this, SettingsActivity.class)); }
-        });
-        View fab = findViewById(R.id.fab_new_conversation);
-        if (fab != null) {
-            fab.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) {
-                    startActivity(new Intent(MainActivity.this, SecretQRActivity.class));
-                }
-            });
-        }
+        bindAllClicksSafely();
         InAppUpdater.check(this);
     }
 
-    private void setupDrawerClicks() {
-        findViewById(R.id.drawer_qr).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                drawerLayout.closeDrawer(GravityCompat.START);
-                startActivity(new Intent(MainActivity.this, SecretQRActivity.class));
+    private void openScreen(Class<?> cls, boolean setupMode) {
+        try {
+            Intent i = new Intent(MainActivity.this, cls);
+            if (setupMode) i.putExtra("setup_mode", true);
+            startActivity(i);
+        } catch (Exception e) {
+            Toast.makeText(this, "Error: " + e.getMessage(), Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void bindAllClicksSafely() {
+        int[] qrIds = {R.id.drawer_qr, R.id.chip_qr, R.id.dock_qr, R.id.fab_new_conversation};
+        for (int id : qrIds) {
+            View v = findViewById(id);
+            if (v != null) {
+                v.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View view) {
+                        if (drawerLayout != null) drawerLayout.closeDrawer(GravityCompat.START);
+                        openScreen(SecretQRActivity.class, false);
+                    }
+                });
             }
-        });
-        findViewById(R.id.drawer_friends).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                drawerLayout.closeDrawer(GravityCompat.START);
-                startActivity(new Intent(MainActivity.this, FindFriendsActivity.class));
+        }
+
+        int[] friendIds = {R.id.drawer_friends, R.id.chip_friends};
+        for (int id : friendIds) {
+            View v = findViewById(id);
+            if (v != null) {
+                v.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View view) {
+                        if (drawerLayout != null) drawerLayout.closeDrawer(GravityCompat.START);
+                        openScreen(FindFriendsActivity.class, false);
+                    }
+                });
             }
-        });
-        findViewById(R.id.drawer_group).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                drawerLayout.closeDrawer(GravityCompat.START);
-                RequestNewGroup();
+        }
+
+        int[] vaultIds = {R.id.drawer_applock, R.id.dock_vault};
+        for (int id : vaultIds) {
+            View v = findViewById(id);
+            if (v != null) {
+                v.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View view) {
+                        if (drawerLayout != null) drawerLayout.closeDrawer(GravityCompat.START);
+                        openScreen(AppLockActivity.class, true);
+                    }
+                });
             }
-        });
-        findViewById(R.id.drawer_recovery).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                drawerLayout.closeDrawer(GravityCompat.START);
-                startActivity(new Intent(MainActivity.this, RecoveryActivity.class));
+        }
+
+        int[] profileIds = {R.id.drawer_settings, R.id.dock_profile};
+        for (int id : profileIds) {
+            View v = findViewById(id);
+            if (v != null) {
+                v.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View view) {
+                        if (drawerLayout != null) drawerLayout.closeDrawer(GravityCompat.START);
+                        openScreen(SettingsActivity.class, false);
+                    }
+                });
             }
+        }
+
+        View rec = findViewById(R.id.drawer_recovery);
+        if (rec != null) {
+            rec.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    drawerLayout.closeDrawer(GravityCompat.START);
+                    openScreen(RecoveryActivity.class, false);
+                }
+            });
+        }
+
+        View stor = findViewById(R.id.drawer_storage);
+        if (stor != null) {
+            stor.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    drawerLayout.closeDrawer(GravityCompat.START);
+                    openScreen(StorageLimitActivity.class, false);
+                }
+            });
+        }
+
+        View grp = findViewById(R.id.drawer_group);
+        if (grp != null) {
+            grp.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    drawerLayout.closeDrawer(GravityCompat.START);
+                    RequestNewGroup();
+                }
+            });
+        }
+
+        View cAll = findViewById(R.id.chip_all);
+        if (cAll != null) cAll.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { myViewPager.setCurrentItem(0); }
         });
-        findViewById(R.id.drawer_applock).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                drawerLayout.closeDrawer(GravityCompat.START);
-                Intent i = new Intent(MainActivity.this, AppLockActivity.class);
-                i.putExtra("setup_mode", true);
-                startActivity(i);
-            }
+        View dChats = findViewById(R.id.dock_chats);
+        if (dChats != null) dChats.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { myViewPager.setCurrentItem(0); }
         });
-        findViewById(R.id.drawer_storage).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                drawerLayout.closeDrawer(GravityCompat.START);
-                startActivity(new Intent(MainActivity.this, StorageLimitActivity.class));
-            }
+        View cGrp = findViewById(R.id.chip_groups);
+        if (cGrp != null) cGrp.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { myViewPager.setCurrentItem(1); }
         });
-        findViewById(R.id.drawer_settings).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                drawerLayout.closeDrawer(GravityCompat.START);
-                startActivity(new Intent(MainActivity.this, SettingsActivity.class));
-            }
-        });
-        findViewById(R.id.drawer_theme).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                drawerLayout.closeDrawer(GravityCompat.START);
-                SharedPreferences sp = getSharedPreferences("FavChatPrefs", MODE_PRIVATE);
-                boolean nextDark = !sp.getBoolean("dark_mode", false);
-                sp.edit().putBoolean("dark_mode", nextDark).apply();
-                View rl = findViewById(R.id.main_root_layout);
-                if (rl != null) rl.setBackgroundColor(nextDark ? 0xFF121212 : 0xFFF7F8FA);
-                Toast.makeText(MainActivity.this, nextDark ? "Dark Mode ON" : "Light Mode ON", Toast.LENGTH_SHORT).show();
-            }
-        });
-        findViewById(R.id.drawer_help).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                drawerLayout.closeDrawer(GravityCompat.START);
-                new AlertDialog.Builder(MainActivity.this)
-                    .setTitle("Hello Messenger • Help & Security")
-                    .setMessage("• No Phone Number or Email required.\n• Messages are End-to-End Encrypted.\n• Changing Username wipes old chats.\n• Use Secret QR for one-time private connection.")
-                    .setPositiveButton("Got It", null)
-                    .show();
-            }
-        });
-        findViewById(R.id.drawer_logout).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                drawerLayout.closeDrawer(GravityCompat.START);
-                updateUserStatus("offline");
-                mAuth.signOut();
-                SendUserToLoginActivity();
-            }
-        });
+
+        View thm = findViewById(R.id.drawer_theme);
+        if (thm != null) {
+            thm.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    drawerLayout.closeDrawer(GravityCompat.START);
+                    SharedPreferences sp = getSharedPreferences("FavChatPrefs", MODE_PRIVATE);
+                    boolean nextLight = !sp.getBoolean("light_mode", false);
+                    sp.edit().putBoolean("light_mode", nextLight).apply();
+                    View rl = findViewById(R.id.main_root_layout);
+                    if (rl != null) rl.setBackgroundColor(nextLight ? 0xFFF7F8FA : 0xFF0B141A);
+                    Toast.makeText(MainActivity.this, nextLight ? "Light Mode" : "Deep Dark Mode", Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
+
+        View hlp = findViewById(R.id.drawer_help);
+        if (hlp != null) {
+            hlp.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    drawerLayout.closeDrawer(GravityCompat.START);
+                    new AlertDialog.Builder(MainActivity.this)
+                        .setTitle("Hello Messenger • Security")
+                        .setMessage("• Zero-Knowledge Per-Message Dynamic Encryption\n• One-Time QR & Expiring Invite Links\n• 12-Word Secret Recovery Phrase\n• Panic Wipe PIN & Invisible Ink")
+                        .setPositiveButton("OK", null)
+                        .show();
+                }
+            });
+        }
+
+        View lout = findViewById(R.id.drawer_logout);
+        if (lout != null) {
+            lout.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    drawerLayout.closeDrawer(GravityCompat.START);
+                    updateUserStatus("offline");
+                    mAuth.signOut();
+                    SendUserToLoginActivity();
+                }
+            });
+        }
     }
 
     @Override
@@ -209,7 +247,7 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                 if (!(dataSnapshot.child("name").exists())) {
-                    startActivity(new Intent(MainActivity.this, SettingsActivity.class));
+                    openScreen(SettingsActivity.class, false);
                 }
             }
             @Override
