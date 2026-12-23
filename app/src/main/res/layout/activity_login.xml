@@ -77,11 +77,22 @@ your zero-knowledge privacy."
             android:layout_height="50dp"
             android:layout_marginTop="12dp"
             android:background="@drawable/modern_card_bg"
-            android:text="I have a 12-Word Recovery Key"
+            android:text="🔑 I have a 12-Word Recovery Key"
             android:textAllCaps="false"
             android:textColor="#FFC107"
             android:textSize="15sp"
             android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btn_step1_phone_email"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/modern_card_bg"
+            android:text="📱 Use Phone Number (OTP) or Email"
+            android:textAllCaps="false"
+            android:textColor="#BDBDBD"
+            android:textSize="14sp" />
 
         <TextView
             android:layout_width="wrap_content"

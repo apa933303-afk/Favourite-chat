@@ -33,7 +33,6 @@ public class LoginActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
         setContentView(R.layout.activity_login);
 
         mAuth = FirebaseAuth.getInstance();
@@ -57,6 +56,23 @@ public class LoginActivity extends AppCompatActivity {
                 Intent i = new Intent(LoginActivity.this, RecoveryActivity.class);
                 i.putExtra("restore_mode", true);
                 startActivity(i);
+            }
+        });
+
+        findViewById(R.id.btn_step1_phone_email).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                CharSequence[] choices = {"📱 Login with Phone Number (OTP)", "✉️ Login / Register with Email"};
+                new androidx.appcompat.app.AlertDialog.Builder(LoginActivity.this)
+                    .setTitle("Optional Account Sign-In")
+                    .setItems(choices, new android.content.DialogInterface.OnClickListener() {
+                        @Override public void onClick(android.content.DialogInterface d, int w) {
+                            if (w == 0) {
+                                startActivity(new Intent(LoginActivity.this, PhoneLoginActivity.class));
+                            } else {
+                                showEmailLoginDialog();
+                            }
+                        }
+                    }).show();
             }
         });
 
@@ -103,5 +119,57 @@ public class LoginActivity extends AppCompatActivity {
                 });
             }
         });
+    }
+
+    private void showEmailLoginDialog() {
+        android.widget.LinearLayout box = new android.widget.LinearLayout(this);
+        box.setOrientation(android.widget.LinearLayout.VERTICAL);
+        box.setPadding(50, 30, 50, 10);
+        final EditText emailEt = new EditText(this);
+        emailEt.setHint("Email Address...");
+        final EditText passEt = new EditText(this);
+        passEt.setHint("Password (min 6 chars)...");
+        passEt.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        box.addView(emailEt);
+        box.addView(passEt);
+
+        new androidx.appcompat.app.AlertDialog.Builder(this)
+            .setTitle("Email Sign-In / Sign-Up")
+            .setView(box)
+            .setPositiveButton("Login", new android.content.DialogInterface.OnClickListener() {
+                @Override public void onClick(android.content.DialogInterface d, int w) {
+                    String em = emailEt.getText().toString().trim();
+                    String pw = passEt.getText().toString().trim();
+                    if (TextUtils.isEmpty(em) || TextUtils.isEmpty(pw)) return;
+                    mAuth.signInWithEmailAndPassword(em, pw).addOnCompleteListener(new OnCompleteListener<AuthResult>() {
+                        @Override public void onComplete(@NonNull Task<AuthResult> task) {
+                            if (task.isSuccessful()) {
+                                startActivity(new Intent(LoginActivity.this, MainActivity.class));
+                                finish();
+                            } else {
+                                Toast.makeText(LoginActivity.this, "Login failed or account not found", Toast.LENGTH_SHORT).show();
+                            }
+                        }
+                    });
+                }
+            })
+            .setNeutralButton("Create Account", new android.content.DialogInterface.OnClickListener() {
+                @Override public void onClick(android.content.DialogInterface d, int w) {
+                    String em = emailEt.getText().toString().trim();
+                    String pw = passEt.getText().toString().trim();
+                    if (TextUtils.isEmpty(em) || pw.length() < 6) return;
+                    mAuth.createUserWithEmailAndPassword(em, pw).addOnCompleteListener(new OnCompleteListener<AuthResult>() {
+                        @Override public void onComplete(@NonNull Task<AuthResult> task) {
+                            if (task.isSuccessful() && mAuth.getCurrentUser() != null) {
+                                String uid = mAuth.getCurrentUser().getUid();
+                                RootRef.child("Users").child(uid).child("uid").setValue(uid);
+                                startActivity(new Intent(LoginActivity.this, MainActivity.class));
+                                finish();
+                            }
+                        }
+                    });
+                }
+            })
+            .show();
     }
 }
