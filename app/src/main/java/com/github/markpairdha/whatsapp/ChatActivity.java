@@ -234,7 +234,6 @@ public class ChatActivity extends AppCompatActivity {
             titleArea.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    Intent smIntent = new Intent(ChatActivity.this, SharedMediaActivity.class);
                     smIntent.putExtra("peer_uid", messageReceiverID);
                     smIntent.putExtra("peer_name", messageReceiverName);
                     startActivity(smIntent);
@@ -279,7 +278,6 @@ public class ChatActivity extends AppCompatActivity {
                     @Override public boolean onMenuItemClick(android.view.MenuItem item) {
                         int id = item.getItemId();
                         if (id == 1) showChatSuperPowersDialog();
-                        else if (id == 2) startActivity(new Intent(ChatActivity.this, ThemeStudioActivity.class));
                         else if (id == 3) {
                             final EditText sEt = new EditText(ChatActivity.this);
                             sEt.setHint("Type word to search in chat...");
@@ -368,7 +366,6 @@ public class ChatActivity extends AppCompatActivity {
         });
         SendMessageButton = findViewById(R.id.send_message_btn);
         View chatRoot = findViewById(R.id.chat_root_layout);
-        FontStyleHelper.applyUniformStyle(this, chatRoot);
         if (chatRoot != null) chatRoot.setBackgroundColor(ThemeManagerHelper.getChatBgColor(this));
 
         final TextView trBar = findViewById(R.id.chat_translate_bar);
@@ -764,7 +761,6 @@ public class ChatActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         View chatRoot = findViewById(R.id.chat_root_layout);
-        FontStyleHelper.applyUniformStyle(this, chatRoot);
         if (chatRoot != null) chatRoot.setBackgroundColor(ThemeManagerHelper.getChatBgColor(this));
         if (messageAdapter != null) messageAdapter.notifyDataSetChanged();
 

@@ -98,12 +98,10 @@ public class MainActivity extends AppCompatActivity {
                 openScreen(AccountSecurityActivity.class, false);
             }
         });
-        FontStyleHelper.applyUniformStyle(this, getWindow().getDecorView());
         View tsBtn = findViewById(R.id.drawer_theme_studio);
         if (tsBtn != null) tsBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 drawerLayout.closeDrawer(GravityCompat.START);
-                openScreen(ThemeStudioActivity.class, false);
             }
         });
         View pvBtn = findViewById(R.id.drawer_pass_vault);

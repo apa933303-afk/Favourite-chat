@@ -293,7 +293,6 @@ public class GroupChatActivity extends AppCompatActivity {
 
         root.addView(inputBar);
         setContentView(root);
-        FontStyleHelper.applyUniformStyle(this, root);
 
         UsersRef.child(currentUserID).addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
