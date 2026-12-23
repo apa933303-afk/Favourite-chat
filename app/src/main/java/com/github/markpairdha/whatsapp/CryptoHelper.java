@@ -17,6 +17,10 @@ public class CryptoHelper {
     private static final int GCM_IV_LEN = 12;
     private static final int GCM_TAG_BITS = 128;
 
+    public static void ensureKeys(android.content.Context ctx, String uid) {
+        KeystoreVaultHelper.getOrCreateHardwareKey();
+    }
+
     private static SecretKeySpec deriveEphemeralKey(String uid1, String uid2, byte[] msgSalt) throws Exception {
         String a = uid1 == null ? "" : uid1;
         String b = uid2 == null ? "" : uid2;
