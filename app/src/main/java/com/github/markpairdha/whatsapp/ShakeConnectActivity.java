@@ -6,7 +6,6 @@ import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 import android.os.Bundle;
-import android.os.Vibrator;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
@@ -18,7 +17,6 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -79,16 +77,11 @@ public class ShakeConnectActivity extends AppCompatActivity implements SensorEve
         root.addView(manualBtn);
 
         setContentView(root);
-
-        if (FirebaseAuth.getInstance().getCurrentUser() != null) {
-            myUid = (FirebaseAuth.getInstance().getCurrentUser() != null ? FirebaseAuth.getInstance().getCurrentUser().getUid() : "");
-        }
+        myUid = SafeSessionHelper.getUid();
         rootRef = FirebaseDatabase.getInstance().getReference();
 
         sensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
-        if (sensorManager != null) {
-            accelerometer = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
-        }
+        if (sensorManager != null) accelerometer = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
     }
 
     @Override
@@ -103,7 +96,7 @@ public class ShakeConnectActivity extends AppCompatActivity implements SensorEve
     protected void onPause() {
         super.onPause();
         if (sensorManager != null) sensorManager.unregisterListener(this);
-        if (myUid != null) rootRef.child("ShakeRoom").child(myUid).removeValue();
+        if (!myUid.isEmpty()) rootRef.child("ShakeRoom").child(myUid).removeValue();
     }
 
     @Override
@@ -121,18 +114,14 @@ public class ShakeConnectActivity extends AppCompatActivity implements SensorEve
         }
     }
 
-    @Override
-    public void onAccuracyChanged(Sensor sensor, int accuracy) {}
+    @Override public void onAccuracyChanged(Sensor sensor, int accuracy) {}
 
     private void triggerShakeMatch() {
-        if (myUid == null || isSearching) return;
+        if (myUid.isEmpty() || isSearching) return;
         isSearching = true;
-        try {
-            Vibrator vib = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
-            if (vib != null) vib.vibrate(200);
-        } catch (Exception ignored) {}
-
+        HapticHelper.success(this);
         statusText.setText("🔍 पास में Shake कर रहे दोस्त को खोजा जा रहा है...");
+
         final long now = System.currentTimeMillis();
         HashMap<String, Object> myEntry = new HashMap<>();
         myEntry.put("uid", myUid);
@@ -163,8 +152,7 @@ public class ShakeConnectActivity extends AppCompatActivity implements SensorEve
                 }
                 isSearching = false;
             }
-            @Override
-            public void onCancelled(@NonNull DatabaseError error) { isSearching = false; }
+            @Override public void onCancelled(@NonNull DatabaseError error) { isSearching = false; }
         });
     }
 }

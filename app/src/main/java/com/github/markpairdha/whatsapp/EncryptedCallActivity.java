@@ -51,6 +51,8 @@ public class EncryptedCallActivity extends AppCompatActivity {
         callType = getIntent().getStringExtra("call_type");
         boolean isIncoming = getIntent().getBooleanExtra("is_incoming", false);
 
+        if (myUid == null || peerUid == null) { finish(); return; }
+
         roomId = myUid.compareTo(peerUid) < 0 ? (myUid + "_" + peerUid) : (peerUid + "_" + myUid);
         roomRef = FirebaseDatabase.getInstance().getReference().child("CallRooms").child(roomId);
 
@@ -82,7 +84,7 @@ public class EncryptedCallActivity extends AppCompatActivity {
         root.addView(nameTv);
 
         statusTv = new TextView(this);
-        statusTv.setText(isIncoming ? "📲 Incoming Encrypted Call..." : "📡 Calling Securely...");
+        statusTv.setText(isIncoming ? "📲 Connected • Encrypted" : "📡 Calling Securely...");
         statusTv.setTextColor(0xFFBDBDBD);
         statusTv.setTextSize(15f);
         statusTv.setPadding(0, 12, 0, 8);
@@ -120,8 +122,7 @@ public class EncryptedCallActivity extends AppCompatActivity {
         maskBtn.setText("🎭 Voice Mask");
         maskBtn.setBackgroundColor(0xFF1F1F1F);
         maskBtn.setTextColor(0xFFFFC107);
-        LinearLayout.LayoutParams mLp = new LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        LinearLayout.LayoutParams mLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         mLp.setMargins(24, 0, 24, 0);
         maskBtn.setLayoutParams(mLp);
         maskBtn.setOnClickListener(new View.OnClickListener() {
@@ -132,15 +133,13 @@ public class EncryptedCallActivity extends AppCompatActivity {
             }
         });
         controls.addView(maskBtn);
-
         root.addView(controls);
 
         Button endBtn = new Button(this);
         endBtn.setText("🔴 End & Wipe Call");
         endBtn.setBackgroundColor(0xFFD32F2F);
         endBtn.setTextColor(0xFFFFFFFF);
-        LinearLayout.LayoutParams eLp = new LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT, 135);
+        LinearLayout.LayoutParams eLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 135);
         eLp.setMargins(0, 36, 0, 0);
         endBtn.setLayoutParams(eLp);
         endBtn.setOnClickListener(new View.OnClickListener() {

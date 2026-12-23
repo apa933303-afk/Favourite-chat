@@ -9,8 +9,6 @@ import android.widget.Button;
 import android.widget.GridLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
-
 import androidx.appcompat.app.AppCompatActivity;
 
 public class CalculatorDecoyActivity extends AppCompatActivity {
@@ -41,9 +39,7 @@ public class CalculatorDecoyActivity extends AppCompatActivity {
         displayTv.setTextSize(48f);
         displayTv.setGravity(Gravity.END | Gravity.BOTTOM);
         displayTv.setPadding(20, 60, 20, 40);
-        LinearLayout.LayoutParams dLp = new LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f);
-        displayTv.setLayoutParams(dLp);
+        displayTv.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
         root.addView(displayTv);
 
         GridLayout grid = new GridLayout(this);
@@ -74,7 +70,10 @@ public class CalculatorDecoyActivity extends AppCompatActivity {
             btn.setLayoutParams(glp);
 
             btn.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) { handleKey(k); }
+                @Override public void onClick(View v) {
+                    HapticHelper.tick(CalculatorDecoyActivity.this);
+                    handleKey(k);
+                }
             });
             grid.addView(btn);
         }
@@ -88,10 +87,7 @@ public class CalculatorDecoyActivity extends AppCompatActivity {
         String secretCode = prefs.getString("decoy_calc_pin", "1234");
 
         if (k.equals("C")) {
-            currentInput = "";
-            firstNum = 0;
-            operator = "";
-            displayTv.setText("0");
+            currentInput = ""; firstNum = 0; operator = ""; displayTv.setText("0");
         } else if (k.equals("⌫")) {
             if (!currentInput.isEmpty()) {
                 currentInput = currentInput.substring(0, currentInput.length() - 1);
@@ -105,6 +101,7 @@ public class CalculatorDecoyActivity extends AppCompatActivity {
             }
         } else if (k.equals("=")) {
             if (currentInput.equals(secretCode)) {
+                HapticHelper.success(this);
                 Intent i = new Intent(CalculatorDecoyActivity.this, MainActivity.class);
                 i.putExtra("decoy_unlocked", true);
                 startActivity(i);
