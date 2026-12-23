@@ -1,220 +1,220 @@
 <?xml version='1.0' encoding='utf-8'?>
-<androidx.drawerlayout.widget.DrawerLayout xmlns:ns0="http://schemas.android.com/apk/res/android" xmlns:ns1="http://schemas.android.com/apk/res-auto" ns0:id="@+id/drawer_layout" ns0:layout_width="match_parent" ns0:layout_height="match_parent" ns0:background="#FFFDF5">
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/drawer_layout" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#FFFDF5">
 
-    <RelativeLayout ns0:id="@+id/main_root_layout" ns0:layout_width="match_parent" ns0:layout_height="match_parent" ns0:background="#FFFDF5">
+    <RelativeLayout android:id="@+id/main_root_layout" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#FFFDF5">
 
-        <androidx.appcompat.widget.Toolbar ns0:id="@+id/main_page_toolbar" ns0:layout_width="match_parent" ns0:layout_height="?attr/actionBarSize" ns0:background="@drawable/golden_profile_header" ns1:title="">
+        <androidx.appcompat.widget.Toolbar android:id="@+id/main_page_toolbar" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" android:background="@drawable/golden_profile_header" app:title="">
 
-            <RelativeLayout ns0:layout_width="match_parent" ns0:layout_height="match_parent" ns0:gravity="center_vertical" ns0:paddingEnd="14dp">
+            <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_vertical" android:paddingEnd="14dp">
 
-                <LinearLayout ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:layout_centerVertical="true" ns0:gravity="center_vertical" ns0:orientation="horizontal">
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:gravity="center_vertical" android:orientation="horizontal">
 
-                    <ImageView ns0:layout_width="36dp" ns0:layout_height="36dp" ns0:src="@drawable/app_brand_logo" />
+                    <ImageView android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/app_brand_logo" />
 
-                    <LinearLayout ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:layout_marginStart="10dp" ns0:orientation="vertical">
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:fontFamily="serif" ns0:text="Hello Messenger 👑" ns0:textColor="#1A1200" ns0:textSize="20sp" ns0:textStyle="bold|italic" />
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Chat Secure. Stay Private." ns0:textColor="#3E2723" ns0:textSize="11sp" ns0:textStyle="bold" />
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="serif" android:text="Hello Messenger 👑" android:textColor="#1A1200" android:textSize="20sp" android:textStyle="bold|italic" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Chat Secure. Stay Private." android:textColor="#3E2723" android:textSize="11sp" android:textStyle="bold" />
                     </LinearLayout>
                 </LinearLayout>
 
-                <ImageView ns0:id="@+id/btn_header_instant_lock" ns0:layout_width="38dp" ns0:layout_height="38dp" ns0:layout_alignParentEnd="true" ns0:layout_centerVertical="true" ns0:background="@drawable/drawer_gold_circle" ns0:padding="8dp" ns0:src="@drawable/ic_nav_vault_lock" ns0:tint="#1A1200" />
+                <ImageView android:id="@+id/btn_header_instant_lock" android:layout_width="38dp" android:layout_height="38dp" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:background="@drawable/drawer_gold_circle" android:padding="8dp" android:src="@drawable/ic_nav_vault_lock" android:tint="#1A1200" />
             </RelativeLayout>
         </androidx.appcompat.widget.Toolbar>
 
         
-        <LinearLayout ns0:id="@+id/search_bar_container" ns0:layout_width="match_parent" ns0:layout_height="48dp" ns0:layout_below="@id/main_page_toolbar" ns0:layout_marginStart="14dp" ns0:layout_marginTop="10dp" ns0:layout_marginEnd="14dp" ns0:background="@drawable/tg_search_pill" ns0:elevation="3dp" ns0:gravity="center_vertical" ns0:orientation="horizontal" ns0:paddingStart="14dp" ns0:paddingEnd="6dp">
+        <LinearLayout android:id="@+id/search_bar_container" android:layout_width="match_parent" android:layout_height="48dp" android:layout_below="@id/main_page_toolbar" android:layout_marginStart="14dp" android:layout_marginTop="10dp" android:layout_marginEnd="14dp" android:background="@drawable/tg_search_pill" android:elevation="3dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="14dp" android:paddingEnd="6dp">
 
-            <EditText ns0:id="@+id/tg_search_bar" ns0:layout_width="0dp" ns0:layout_height="match_parent" ns0:layout_weight="1" ns0:background="@android:color/transparent" ns0:drawableStart="@drawable/ic_vec_search" ns0:drawablePadding="10dp" ns0:drawableTint="#8D6E63" ns0:hint="Search chats, vault, people..." ns0:singleLine="true" ns0:textColor="#111111" ns0:textColorHint="#8D6E63" ns0:textSize="14sp" />
+            <EditText android:id="@+id/tg_search_bar" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@android:color/transparent" android:drawableStart="@drawable/ic_vec_search" android:drawablePadding="10dp" android:drawableTint="#8D6E63" android:hint="Search chats, vault, people..." android:singleLine="true" android:textColor="#111111" android:textColorHint="#8D6E63" android:textSize="14sp" />
 
-            <ImageView ns0:id="@+id/btn_search_mic" ns0:layout_width="36dp" ns0:layout_height="36dp" ns0:background="@drawable/drawer_gold_circle" ns0:padding="8dp" ns0:src="@drawable/ic_vec_mic" />
+            <ImageView android:id="@+id/btn_search_mic" android:layout_width="36dp" android:layout_height="36dp" android:background="@drawable/drawer_gold_circle" android:padding="8dp" android:src="@drawable/ic_vec_mic" />
         </LinearLayout>
 
-        <HorizontalScrollView ns0:id="@+id/tg_filter_scroll" ns0:layout_width="match_parent" ns0:layout_height="wrap_content" ns0:layout_below="@id/search_bar_container" ns0:layout_marginTop="10dp" ns0:scrollbars="none">
+        <HorizontalScrollView android:id="@+id/tg_filter_scroll" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/search_bar_container" android:layout_marginTop="10dp" android:scrollbars="none">
 
-            <LinearLayout ns0:id="@+id/tg_filter_chips" ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:orientation="horizontal" ns0:paddingStart="14dp" ns0:paddingEnd="14dp">
+            <LinearLayout android:id="@+id/tg_filter_chips" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingStart="14dp" android:paddingEnd="14dp">
 
-                <TextView ns0:id="@+id/chip_all" ns0:layout_width="wrap_content" ns0:layout_height="35dp" ns0:background="@drawable/tg_chip_active" ns0:gravity="center" ns0:paddingStart="16dp" ns0:paddingEnd="16dp" ns0:text="💬 All Chats" ns0:textColor="#1A1200" ns0:textSize="13sp" ns0:textStyle="bold" />
+                <TextView android:id="@+id/chip_all" android:layout_width="wrap_content" android:layout_height="35dp" android:background="@drawable/tg_chip_active" android:gravity="center" android:paddingStart="16dp" android:paddingEnd="16dp" android:text="💬 All Chats" android:textColor="#1A1200" android:textSize="13sp" android:textStyle="bold" />
 
-                <TextView ns0:id="@+id/tab_pill_stories" ns0:layout_width="wrap_content" ns0:layout_height="35dp" ns0:layout_marginStart="8dp" ns0:background="@drawable/tg_chip_inactive" ns0:gravity="center" ns0:paddingStart="16dp" ns0:paddingEnd="16dp" ns0:text="🎬 Stories" ns0:textColor="#3E2723" ns0:textSize="13sp" ns0:textStyle="bold" />
+                <TextView android:id="@+id/tab_pill_stories" android:layout_width="wrap_content" android:layout_height="35dp" android:layout_marginStart="8dp" android:background="@drawable/tg_chip_inactive" android:gravity="center" android:paddingStart="16dp" android:paddingEnd="16dp" android:text="🎬 Stories" android:textColor="#3E2723" android:textSize="13sp" android:textStyle="bold" />
 
-                <TextView ns0:id="@+id/chip_groups" ns0:layout_width="wrap_content" ns0:layout_height="35dp" ns0:layout_marginStart="8dp" ns0:background="@drawable/tg_chip_inactive" ns0:gravity="center" ns0:paddingStart="16dp" ns0:paddingEnd="16dp" ns0:text="👥 Groups" ns0:textColor="#5D4037" ns0:textSize="13sp" ns0:textStyle="bold" />
+                <TextView android:id="@+id/chip_groups" android:layout_width="wrap_content" android:layout_height="35dp" android:layout_marginStart="8dp" android:background="@drawable/tg_chip_inactive" android:gravity="center" android:paddingStart="16dp" android:paddingEnd="16dp" android:text="👥 Groups" android:textColor="#5D4037" android:textSize="13sp" android:textStyle="bold" />
 
-                <TextView ns0:id="@+id/chip_channels" ns0:layout_width="wrap_content" ns0:layout_height="35dp" ns0:layout_marginStart="8dp" ns0:background="@drawable/tg_chip_inactive" ns0:gravity="center" ns0:paddingStart="16dp" ns0:paddingEnd="16dp" ns0:text="📢 Channels" ns0:textColor="#5D4037" ns0:textSize="13sp" ns0:textStyle="bold" />
+                <TextView android:id="@+id/chip_channels" android:layout_width="wrap_content" android:layout_height="35dp" android:layout_marginStart="8dp" android:background="@drawable/tg_chip_inactive" android:gravity="center" android:paddingStart="16dp" android:paddingEnd="16dp" android:text="📢 Channels" android:textColor="#5D4037" android:textSize="13sp" android:textStyle="bold" />
 
-                <TextView ns0:id="@+id/chip_qr" ns0:layout_width="wrap_content" ns0:layout_height="35dp" ns0:layout_marginStart="8dp" ns0:background="@drawable/tg_chip_inactive" ns0:gravity="center" ns0:paddingStart="16dp" ns0:paddingEnd="16dp" ns0:text="🔐 Secret QR" ns0:textColor="#5D4037" ns0:textSize="13sp" ns0:textStyle="bold" />
+                <TextView android:id="@+id/chip_qr" android:layout_width="wrap_content" android:layout_height="35dp" android:layout_marginStart="8dp" android:background="@drawable/tg_chip_inactive" android:gravity="center" android:paddingStart="16dp" android:paddingEnd="16dp" android:text="🔐 Secret QR" android:textColor="#5D4037" android:textSize="13sp" android:textStyle="bold" />
 
-                <TextView ns0:id="@+id/chip_friends" ns0:layout_width="wrap_content" ns0:layout_height="35dp" ns0:layout_marginStart="8dp" ns0:background="@drawable/tg_chip_inactive" ns0:gravity="center" ns0:paddingStart="16dp" ns0:paddingEnd="16dp" ns0:text="🔍 Find People" ns0:textColor="#5D4037" ns0:textSize="13sp" ns0:textStyle="bold" />
+                <TextView android:id="@+id/chip_friends" android:layout_width="wrap_content" android:layout_height="35dp" android:layout_marginStart="8dp" android:background="@drawable/tg_chip_inactive" android:gravity="center" android:paddingStart="16dp" android:paddingEnd="16dp" android:text="🔍 Find People" android:textColor="#5D4037" android:textSize="13sp" android:textStyle="bold" />
             </LinearLayout>
         </HorizontalScrollView>
 
         
-        <LinearLayout ns0:id="@+id/pinned_saved_vault_card" ns0:layout_width="match_parent" ns0:layout_height="wrap_content" ns0:layout_below="@id/tg_filter_scroll" ns0:layout_marginStart="14dp" ns0:layout_marginTop="10dp" ns0:layout_marginEnd="14dp" ns0:background="@drawable/vault_hero_gold_bg" ns0:elevation="5dp" ns0:gravity="center_vertical" ns0:orientation="horizontal" ns0:padding="12dp">
+        <LinearLayout android:id="@+id/pinned_saved_vault_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/tg_filter_scroll" android:layout_marginStart="14dp" android:layout_marginTop="10dp" android:layout_marginEnd="14dp" android:background="@drawable/vault_hero_gold_bg" android:elevation="5dp" android:gravity="center_vertical" android:orientation="horizontal" android:padding="12dp">
 
-            <ImageView ns0:layout_width="48dp" ns0:layout_height="48dp" ns0:src="@drawable/app_brand_logo" />
+            <ImageView android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/app_brand_logo" />
 
-            <LinearLayout ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_marginStart="12dp" ns0:layout_weight="1" ns0:orientation="vertical">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
 
-                <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="👑 Saved Vault (Personal Cloud)" ns0:textColor="#1A1200" ns0:textSize="15sp" ns0:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="👑 Saved Vault (Personal Cloud)" android:textColor="#1A1200" android:textSize="15sp" android:textStyle="bold" />
 
-                <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Encrypted notes &amp; private locker" ns0:textColor="#3E2723" ns0:textSize="11sp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Encrypted notes &amp; private locker" android:textColor="#3E2723" android:textSize="11sp" />
 
-                <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:layout_marginTop="5dp" ns0:background="@drawable/drawer_privacy_pill" ns0:paddingStart="12dp" ns0:paddingTop="2dp" ns0:paddingEnd="12dp" ns0:paddingBottom="2dp" ns0:text="Tap to open  ›" ns0:textColor="#1A1200" ns0:textSize="11sp" ns0:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:background="@drawable/drawer_privacy_pill" android:paddingStart="12dp" android:paddingTop="2dp" android:paddingEnd="12dp" android:paddingBottom="2dp" android:text="Tap to open  ›" android:textColor="#1A1200" android:textSize="11sp" android:textStyle="bold" />
             </LinearLayout>
 
-            <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="📌" ns0:textSize="18sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="📌" android:textSize="18sp" />
         </LinearLayout>
 
         
-        <TextView ns0:id="@+id/recent_chats_header" ns0:layout_width="match_parent" ns0:layout_height="wrap_content" ns0:layout_below="@id/pinned_saved_vault_card" ns0:layout_marginStart="16dp" ns0:layout_marginTop="10dp" ns0:layout_marginEnd="16dp" ns0:text="🔥 Recent Chats" ns0:textColor="#1A1200" ns0:textSize="15sp" ns0:textStyle="bold" />
+        <TextView android:id="@+id/recent_chats_header" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/pinned_saved_vault_card" android:layout_marginStart="16dp" android:layout_marginTop="10dp" android:layout_marginEnd="16dp" android:text="🔥 Recent Chats" android:textColor="#1A1200" android:textSize="15sp" android:textStyle="bold" />
 
-        <com.google.android.material.tabs.TabLayout ns0:id="@+id/main_tabs" ns0:layout_width="match_parent" ns0:layout_height="0dp" ns0:visibility="gone" />
+        <com.google.android.material.tabs.TabLayout android:id="@+id/main_tabs" android:layout_width="match_parent" android:layout_height="0dp" android:visibility="gone" />
 
-        <androidx.viewpager.widget.ViewPager ns0:id="@+id/main_tabs_pager" ns0:layout_width="match_parent" ns0:layout_height="match_parent" ns0:layout_above="@+id/tg_bottom_dock" ns0:layout_below="@id/recent_chats_header" ns0:layout_marginTop="4dp" />
+        <androidx.viewpager.widget.ViewPager android:id="@+id/main_tabs_pager" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_above="@+id/tg_bottom_dock" android:layout_below="@id/recent_chats_header" android:layout_marginTop="4dp" />
 
         
-        <LinearLayout ns0:id="@+id/fab_right_new_chat" ns0:layout_width="56dp" ns0:layout_height="56dp" ns0:layout_above="@+id/tg_bottom_dock" ns0:layout_alignParentEnd="true" ns0:layout_marginEnd="16dp" ns0:layout_marginBottom="10dp" ns0:background="@drawable/gold_icon_circle" ns0:elevation="10dp" ns0:gravity="center">
-            <ImageView ns0:layout_width="26dp" ns0:layout_height="26dp" ns0:src="@drawable/ic_vec_chat_plus" />
+        <LinearLayout android:id="@+id/fab_right_new_chat" android:layout_width="56dp" android:layout_height="56dp" android:layout_above="@+id/tg_bottom_dock" android:layout_alignParentEnd="true" android:layout_marginEnd="16dp" android:layout_marginBottom="10dp" android:background="@drawable/gold_icon_circle" android:elevation="10dp" android:gravity="center">
+            <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/ic_vec_chat_plus" />
         </LinearLayout>
 
         
-        <LinearLayout ns0:id="@+id/tg_bottom_dock" ns0:layout_width="match_parent" ns0:layout_height="72dp" ns0:layout_alignParentBottom="true" ns0:background="@drawable/golden_wave_dock" ns0:elevation="14dp" ns0:gravity="center" ns0:orientation="horizontal" ns0:paddingStart="6dp" ns0:paddingEnd="6dp">
+        <LinearLayout android:id="@+id/tg_bottom_dock" android:layout_width="match_parent" android:layout_height="72dp" android:layout_alignParentBottom="true" android:background="@drawable/golden_wave_dock" android:elevation="14dp" android:gravity="center" android:orientation="horizontal" android:paddingStart="6dp" android:paddingEnd="6dp">
 
-            <LinearLayout ns0:id="@+id/dock_chats" ns0:layout_width="0dp" ns0:layout_height="match_parent" ns0:layout_weight="1" ns0:gravity="center" ns0:orientation="vertical">
-                <ImageView ns0:layout_width="24dp" ns0:layout_height="24dp" ns0:src="@drawable/ic_nav_chats_3d" ns0:tint="#1A1200" />
-                <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:layout_marginTop="2dp" ns0:text="Chats" ns0:textColor="#1A1200" ns0:textSize="11sp" ns0:textStyle="bold" />
+            <LinearLayout android:id="@+id/dock_chats" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_nav_chats_3d" android:tint="#1A1200" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Chats" android:textColor="#1A1200" android:textSize="11sp" android:textStyle="bold" />
             </LinearLayout>
 
-            <LinearLayout ns0:id="@+id/dock_vault" ns0:layout_width="0dp" ns0:layout_height="match_parent" ns0:layout_weight="1" ns0:gravity="center" ns0:orientation="vertical">
-                <ImageView ns0:layout_width="24dp" ns0:layout_height="24dp" ns0:src="@drawable/ic_nav_vault_lock" ns0:tint="#3E2723" />
-                <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:layout_marginTop="2dp" ns0:text="Vault" ns0:textColor="#3E2723" ns0:textSize="11sp" ns0:textStyle="bold" />
+            <LinearLayout android:id="@+id/dock_vault" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_nav_vault_lock" android:tint="#3E2723" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Vault" android:textColor="#3E2723" android:textSize="11sp" android:textStyle="bold" />
             </LinearLayout>
 
             
-            <LinearLayout ns0:id="@+id/fab_new_conversation" ns0:layout_width="66dp" ns0:layout_height="66dp" ns0:background="@drawable/gold_icon_circle" ns0:elevation="10dp" ns0:gravity="center" ns0:orientation="vertical">
-                <ImageView ns0:layout_width="24dp" ns0:layout_height="24dp" ns0:src="@drawable/ic_vec_qr" ns0:tint="#1A1200" />
-                <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Scan" ns0:textColor="#1A1200" ns0:textSize="9sp" ns0:textStyle="bold" />
+            <LinearLayout android:id="@+id/fab_new_conversation" android:layout_width="66dp" android:layout_height="66dp" android:background="@drawable/gold_icon_circle" android:elevation="10dp" android:gravity="center" android:orientation="vertical">
+                <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_vec_qr" android:tint="#1A1200" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Scan" android:textColor="#1A1200" android:textSize="9sp" android:textStyle="bold" />
             </LinearLayout>
 
-            <LinearLayout ns0:id="@+id/dock_qr" ns0:layout_width="0dp" ns0:layout_height="match_parent" ns0:layout_weight="1" ns0:gravity="center" ns0:orientation="vertical">
-                <ImageView ns0:layout_width="24dp" ns0:layout_height="24dp" ns0:src="@drawable/ic_nav_contacts_3" ns0:tint="#3E2723" />
-                <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:layout_marginTop="2dp" ns0:text="Contacts" ns0:textColor="#3E2723" ns0:textSize="11sp" ns0:textStyle="bold" />
+            <LinearLayout android:id="@+id/dock_qr" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_nav_contacts_3" android:tint="#3E2723" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Contacts" android:textColor="#3E2723" android:textSize="11sp" android:textStyle="bold" />
             </LinearLayout>
 
-            <LinearLayout ns0:id="@+id/dock_profile" ns0:layout_width="0dp" ns0:layout_height="match_parent" ns0:layout_weight="1" ns0:gravity="center" ns0:orientation="vertical">
-                <ImageView ns0:layout_width="24dp" ns0:layout_height="24dp" ns0:src="@drawable/ic_nav_more_grid" ns0:tint="#3E2723" />
-                <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:layout_marginTop="2dp" ns0:text="More" ns0:textColor="#3E2723" ns0:textSize="11sp" ns0:textStyle="bold" />
+            <LinearLayout android:id="@+id/dock_profile" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_nav_more_grid" android:tint="#3E2723" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="More" android:textColor="#3E2723" android:textSize="11sp" android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
 
     </RelativeLayout>
 
     
-    <LinearLayout ns0:id="@+id/left_drawer_menu" ns0:layout_width="305dp" ns0:layout_height="match_parent" ns0:layout_gravity="start" ns0:background="#FFFDF5" ns0:orientation="vertical">
+    <LinearLayout android:id="@+id/left_drawer_menu" android:layout_width="305dp" android:layout_height="match_parent" android:layout_gravity="start" android:background="#FFFDF5" android:orientation="vertical">
 
-        <LinearLayout ns0:layout_width="match_parent" ns0:layout_height="wrap_content" ns0:background="@drawable/golden_profile_header" ns0:gravity="center_horizontal" ns0:orientation="vertical" ns0:paddingStart="16dp" ns0:paddingTop="22dp" ns0:paddingEnd="16dp" ns0:paddingBottom="16dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/golden_profile_header" android:gravity="center_horizontal" android:orientation="vertical" android:paddingStart="16dp" android:paddingTop="22dp" android:paddingEnd="16dp" android:paddingBottom="16dp">
 
-            <ImageView ns0:layout_width="76dp" ns0:layout_height="76dp" ns0:src="@drawable/app_brand_logo" />
+            <ImageView android:layout_width="76dp" android:layout_height="76dp" android:src="@drawable/app_brand_logo" />
 
-            <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:layout_marginTop="8dp" ns0:fontFamily="serif" ns0:text="Hello Messenger" ns0:textColor="#1A1200" ns0:textSize="22sp" ns0:textStyle="bold|italic" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:fontFamily="serif" android:text="Hello Messenger" android:textColor="#1A1200" android:textSize="22sp" android:textStyle="bold|italic" />
 
-            <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Zero-Knowledge • Made in India" ns0:textColor="#3E2723" ns0:textSize="12sp" ns0:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Zero-Knowledge • Made in India" android:textColor="#3E2723" android:textSize="12sp" android:textStyle="bold" />
 
-            <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:layout_marginTop="8dp" ns0:background="@drawable/drawer_privacy_pill" ns0:paddingStart="12dp" ns0:paddingTop="4dp" ns0:paddingEnd="12dp" ns0:paddingBottom="4dp" ns0:text="🛡️ Your Privacy, Our Priority" ns0:textColor="#1A1200" ns0:textSize="11sp" ns0:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/drawer_privacy_pill" android:paddingStart="12dp" android:paddingTop="4dp" android:paddingEnd="12dp" android:paddingBottom="4dp" android:text="🛡️ Your Privacy, Our Priority" android:textColor="#1A1200" android:textSize="11sp" android:textStyle="bold" />
         </LinearLayout>
 
-        <ScrollView ns0:layout_width="match_parent" ns0:layout_height="match_parent">
+        <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
 
-            <LinearLayout ns0:layout_width="match_parent" ns0:layout_height="wrap_content" ns0:orientation="vertical" ns0:padding="10dp">
-                <LinearLayout ns0:id="@+id/drawer_shake" ns0:layout_width="match_parent" ns0:layout_height="58dp" ns0:layout_marginBottom="7dp" ns0:background="@drawable/drawer_item_card" ns0:elevation="2dp" ns0:gravity="center_vertical" ns0:orientation="horizontal" ns0:paddingStart="10dp" ns0:paddingEnd="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="10dp">
+                <LinearLayout android:id="@+id/drawer_shake" android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginBottom="7dp" android:background="@drawable/drawer_item_card" android:elevation="2dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="10dp" android:paddingEnd="12dp">
 
-                    <ImageView ns0:layout_width="38dp" ns0:layout_height="38dp" ns0:background="@drawable/drawer_gold_circle" ns0:padding="9dp" ns0:src="@drawable/ic_vec_qr" ns0:tint="#1A1200" />
+                    <ImageView android:layout_width="38dp" android:layout_height="38dp" android:background="@drawable/drawer_gold_circle" android:padding="9dp" android:src="@drawable/ic_vec_qr" android:tint="#1A1200" />
 
-                    <LinearLayout ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_marginStart="12dp" ns0:layout_weight="1" ns0:orientation="vertical">
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Shake to Connect" ns0:textColor="#111111" ns0:textSize="14sp" ns0:textStyle="bold" />
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Shake both phones together to link" ns0:textColor="#757575" ns0:textSize="11sp" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Shake to Connect" android:textColor="#111111" android:textSize="14sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Shake both phones together to link" android:textColor="#757575" android:textSize="11sp" />
                     </LinearLayout>
 
-                    <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="›" ns0:textColor="#1A1200" ns0:textSize="22sp" ns0:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#1A1200" android:textSize="22sp" android:textStyle="bold" />
                 </LinearLayout>
 
-                <LinearLayout ns0:id="@+id/drawer_qr" ns0:layout_width="match_parent" ns0:layout_height="58dp" ns0:layout_marginBottom="7dp" ns0:background="@drawable/drawer_item_card" ns0:elevation="2dp" ns0:gravity="center_vertical" ns0:orientation="horizontal" ns0:paddingStart="10dp" ns0:paddingEnd="12dp">
+                <LinearLayout android:id="@+id/drawer_qr" android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginBottom="7dp" android:background="@drawable/drawer_item_card" android:elevation="2dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="10dp" android:paddingEnd="12dp">
 
-                    <ImageView ns0:layout_width="38dp" ns0:layout_height="38dp" ns0:background="@drawable/drawer_gold_circle" ns0:padding="9dp" ns0:src="@drawable/ic_vec_qr" ns0:tint="#1A1200" />
+                    <ImageView android:layout_width="38dp" android:layout_height="38dp" android:background="@drawable/drawer_gold_circle" android:padding="9dp" android:src="@drawable/ic_vec_qr" android:tint="#1A1200" />
 
-                    <LinearLayout ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_marginStart="12dp" ns0:layout_weight="1" ns0:orientation="vertical">
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Secret QR &amp; One-Time Link" ns0:textColor="#111111" ns0:textSize="14sp" ns0:textStyle="bold" />
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Single-use invite &amp; live scanner" ns0:textColor="#757575" ns0:textSize="11sp" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Secret QR &amp; One-Time Link" android:textColor="#111111" android:textSize="14sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Single-use invite &amp; live scanner" android:textColor="#757575" android:textSize="11sp" />
                     </LinearLayout>
 
-                    <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="›" ns0:textColor="#1A1200" ns0:textSize="22sp" ns0:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#1A1200" android:textSize="22sp" android:textStyle="bold" />
                 </LinearLayout>
-                <LinearLayout ns0:id="@+id/drawer_friends" ns0:layout_width="match_parent" ns0:layout_height="58dp" ns0:layout_marginBottom="7dp" ns0:background="@drawable/drawer_item_card" ns0:elevation="2dp" ns0:gravity="center_vertical" ns0:orientation="horizontal" ns0:paddingStart="10dp" ns0:paddingEnd="12dp">
+                <LinearLayout android:id="@+id/drawer_friends" android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginBottom="7dp" android:background="@drawable/drawer_item_card" android:elevation="2dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="10dp" android:paddingEnd="12dp">
 
-                    <ImageView ns0:layout_width="38dp" ns0:layout_height="38dp" ns0:background="@drawable/drawer_gold_circle" ns0:padding="9dp" ns0:src="@drawable/ic_vec_search" ns0:tint="#1A1200" />
+                    <ImageView android:layout_width="38dp" android:layout_height="38dp" android:background="@drawable/drawer_gold_circle" android:padding="9dp" android:src="@drawable/ic_vec_search" android:tint="#1A1200" />
 
-                    <LinearLayout ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_marginStart="12dp" ns0:layout_weight="1" ns0:orientation="vertical">
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Find People" ns0:textColor="#111111" ns0:textSize="14sp" ns0:textStyle="bold" />
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Search &amp; connect privately" ns0:textColor="#757575" ns0:textSize="11sp" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Find People" android:textColor="#111111" android:textSize="14sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Search &amp; connect privately" android:textColor="#757575" android:textSize="11sp" />
                     </LinearLayout>
 
-                    <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="›" ns0:textColor="#1A1200" ns0:textSize="22sp" ns0:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#1A1200" android:textSize="22sp" android:textStyle="bold" />
                 </LinearLayout>
-                <LinearLayout ns0:id="@+id/drawer_group" ns0:layout_width="match_parent" ns0:layout_height="58dp" ns0:layout_marginBottom="7dp" ns0:background="@drawable/drawer_item_card" ns0:elevation="2dp" ns0:gravity="center_vertical" ns0:orientation="horizontal" ns0:paddingStart="10dp" ns0:paddingEnd="12dp">
+                <LinearLayout android:id="@+id/drawer_group" android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginBottom="7dp" android:background="@drawable/drawer_item_card" android:elevation="2dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="10dp" android:paddingEnd="12dp">
 
-                    <ImageView ns0:layout_width="38dp" ns0:layout_height="38dp" ns0:background="@drawable/drawer_gold_circle" ns0:padding="9dp" ns0:src="@drawable/ic_nav_contacts_3" ns0:tint="#1A1200" />
+                    <ImageView android:layout_width="38dp" android:layout_height="38dp" android:background="@drawable/drawer_gold_circle" android:padding="9dp" android:src="@drawable/ic_nav_contacts_3" android:tint="#1A1200" />
 
-                    <LinearLayout ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_marginStart="12dp" ns0:layout_weight="1" ns0:orientation="vertical">
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="New Encrypted Group" ns0:textColor="#111111" ns0:textSize="14sp" ns0:textStyle="bold" />
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Create end-to-end group chat" ns0:textColor="#757575" ns0:textSize="11sp" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="New Encrypted Group" android:textColor="#111111" android:textSize="14sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Create end-to-end group chat" android:textColor="#757575" android:textSize="11sp" />
                     </LinearLayout>
 
-                    <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="›" ns0:textColor="#1A1200" ns0:textSize="22sp" ns0:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#1A1200" android:textSize="22sp" android:textStyle="bold" />
                 </LinearLayout>
-                <LinearLayout ns0:id="@+id/drawer_recovery" ns0:layout_width="match_parent" ns0:layout_height="58dp" ns0:layout_marginBottom="7dp" ns0:background="@drawable/drawer_item_card" ns0:elevation="2dp" ns0:gravity="center_vertical" ns0:orientation="horizontal" ns0:paddingStart="10dp" ns0:paddingEnd="12dp">
+                <LinearLayout android:id="@+id/drawer_recovery" android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginBottom="7dp" android:background="@drawable/drawer_item_card" android:elevation="2dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="10dp" android:paddingEnd="12dp">
 
-                    <ImageView ns0:layout_width="38dp" ns0:layout_height="38dp" ns0:background="@drawable/drawer_gold_circle" ns0:padding="9dp" ns0:src="@drawable/ext_key" ns0:tint="#1A1200" />
+                    <ImageView android:layout_width="38dp" android:layout_height="38dp" android:background="@drawable/drawer_gold_circle" android:padding="9dp" android:src="@drawable/ext_key" android:tint="#1A1200" />
 
-                    <LinearLayout ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_marginStart="12dp" ns0:layout_weight="1" ns0:orientation="vertical">
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="12-Word Recovery Key" ns0:textColor="#E65100" ns0:textSize="14sp" ns0:textStyle="bold" />
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Backup account without phone/email" ns0:textColor="#757575" ns0:textSize="11sp" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="12-Word Recovery Key" android:textColor="#E65100" android:textSize="14sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Backup account without phone/email" android:textColor="#757575" android:textSize="11sp" />
                     </LinearLayout>
 
-                    <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="›" ns0:textColor="#1A1200" ns0:textSize="22sp" ns0:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#1A1200" android:textSize="22sp" android:textStyle="bold" />
                 </LinearLayout>
-                <LinearLayout ns0:id="@+id/drawer_creator_grid" ns0:layout_width="match_parent" ns0:layout_height="58dp" ns0:layout_marginBottom="7dp" ns0:background="@drawable/drawer_item_card" ns0:elevation="2dp" ns0:gravity="center_vertical" ns0:orientation="horizontal" ns0:paddingStart="10dp" ns0:paddingEnd="12dp">
+                <LinearLayout android:id="@+id/drawer_creator_grid" android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginBottom="7dp" android:background="@drawable/drawer_item_card" android:elevation="2dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="10dp" android:paddingEnd="12dp">
 
-                    <ImageView ns0:layout_width="38dp" ns0:layout_height="38dp" ns0:background="@drawable/drawer_gold_circle" ns0:padding="9dp" ns0:src="@drawable/ic_vec_profile" ns0:tint="#1A1200" />
+                    <ImageView android:layout_width="38dp" android:layout_height="38dp" android:background="@drawable/drawer_gold_circle" android:padding="9dp" android:src="@drawable/ic_vec_profile" android:tint="#1A1200" />
 
-                    <LinearLayout ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_marginStart="12dp" ns0:layout_weight="1" ns0:orientation="vertical">
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Creator Profile &amp; Posts Grid" ns0:textColor="#111111" ns0:textSize="14sp" ns0:textStyle="bold" />
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="3-column reels grid, bio &amp; verified badge" ns0:textColor="#757575" ns0:textSize="11sp" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Creator Profile &amp; Posts Grid" android:textColor="#111111" android:textSize="14sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="3-column reels grid, bio &amp; verified badge" android:textColor="#757575" android:textSize="11sp" />
                     </LinearLayout>
 
-                    <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="›" ns0:textColor="#1A1200" ns0:textSize="22sp" ns0:textStyle="bold" />
-                </LinearLayout>
-
-                <LinearLayout ns0:id="@+id/drawer_stories_hub" ns0:layout_width="match_parent" ns0:layout_height="58dp" ns0:layout_marginBottom="7dp" ns0:background="@drawable/drawer_item_card" ns0:elevation="2dp" ns0:gravity="center_vertical" ns0:orientation="horizontal" ns0:paddingStart="10dp" ns0:paddingEnd="12dp">
-
-                    <ImageView ns0:layout_width="38dp" ns0:layout_height="38dp" ns0:background="@drawable/drawer_gold_circle" ns0:padding="9dp" ns0:src="@drawable/ic_hdr_video" ns0:tint="#1A1200" />
-
-                    <LinearLayout ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_marginStart="12dp" ns0:layout_weight="1" ns0:orientation="vertical">
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="24h Stories &amp; Reels Hub" ns0:textColor="#111111" ns0:textSize="14sp" ns0:textStyle="bold" />
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Watch &amp; post disappearing stories &amp; reels" ns0:textColor="#757575" ns0:textSize="11sp" />
-                    </LinearLayout>
-
-                    <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="›" ns0:textColor="#1A1200" ns0:textSize="22sp" ns0:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#1A1200" android:textSize="22sp" android:textStyle="bold" />
                 </LinearLayout>
 
-                <LinearLayout ns0:id="@+id/drawer_pro_camera" ns0:layout_width="match_parent" ns0:layout_height="58dp" ns0:layout_marginBottom="7dp" ns0:background="@drawable/drawer_item_card" ns0:elevation="2dp" ns0:gravity="center_vertical" ns0:orientation="horizontal" ns0:paddingStart="10dp" ns0:paddingEnd="12dp">
+                <LinearLayout android:id="@+id/drawer_stories_hub" android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginBottom="7dp" android:background="@drawable/drawer_item_card" android:elevation="2dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="10dp" android:paddingEnd="12dp">
 
-                    <ImageView ns0:layout_width="38dp" ns0:layout_height="38dp" ns0:background="@drawable/drawer_gold_circle" ns0:padding="9dp" ns0:src="@drawable/ic_hdr_video" ns0:tint="#1A1200" />
+                    <ImageView android:layout_width="38dp" android:layout_height="38dp" android:background="@drawable/drawer_gold_circle" android:padding="9dp" android:src="@drawable/ic_hdr_video" android:tint="#1A1200" />
 
-                    <LinearLayout ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_marginStart="12dp" ns0:layout_weight="1" ns0:orientation="vertical">
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Pro Story &amp; Reel Camera" ns0:textColor="#111111" ns0:textSize="14sp" ns0:textStyle="bold" />
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Live | Photo | Video with Grid &amp; Flash" ns0:textColor="#757575" ns0:textSize="11sp" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="24h Stories &amp; Reels Hub" android:textColor="#111111" android:textSize="14sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Watch &amp; post disappearing stories &amp; reels" android:textColor="#757575" android:textSize="11sp" />
                     </LinearLayout>
 
-                    <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="›" ns0:textColor="#1A1200" ns0:textSize="22sp" ns0:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#1A1200" android:textSize="22sp" android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/drawer_pro_camera" android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginBottom="7dp" android:background="@drawable/drawer_item_card" android:elevation="2dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="10dp" android:paddingEnd="12dp">
+
+                    <ImageView android:layout_width="38dp" android:layout_height="38dp" android:background="@drawable/drawer_gold_circle" android:padding="9dp" android:src="@drawable/ic_hdr_video" android:tint="#1A1200" />
+
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pro Story &amp; Reel Camera" android:textColor="#111111" android:textSize="14sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Live | Photo | Video with Grid &amp; Flash" android:textColor="#757575" android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#1A1200" android:textSize="22sp" android:textStyle="bold" />
                 </LinearLayout>
 
                                 <LinearLayout
@@ -267,131 +267,131 @@
                         android:textStyle="bold" />
                 </LinearLayout>
 
-                <LinearLayout ns0:id="@+id/drawer_theme_studio" ns0:layout_width="match_parent" ns0:layout_height="58dp" ns0:layout_marginBottom="7dp" ns0:background="@drawable/drawer_item_card" ns0:elevation="2dp" ns0:gravity="center_vertical" ns0:orientation="horizontal" ns0:paddingStart="10dp" ns0:paddingEnd="12dp">
+                <LinearLayout android:id="@+id/drawer_theme_studio" android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginBottom="7dp" android:background="@drawable/drawer_item_card" android:elevation="2dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="10dp" android:paddingEnd="12dp">
 
-                    <ImageView ns0:layout_width="38dp" ns0:layout_height="38dp" ns0:background="@drawable/drawer_gold_circle" ns0:padding="9dp" ns0:src="@drawable/ic_vec_theme" ns0:tint="#1A1200" />
+                    <ImageView android:layout_width="38dp" android:layout_height="38dp" android:background="@drawable/drawer_gold_circle" android:padding="9dp" android:src="@drawable/ic_vec_theme" android:tint="#1A1200" />
 
-                    <LinearLayout ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_marginStart="12dp" ns0:layout_weight="1" ns0:orientation="vertical">
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Custom Theme Studio" ns0:textColor="#111111" ns0:textSize="14sp" ns0:textStyle="bold" />
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Create, edit colors &amp; share theme" ns0:textColor="#757575" ns0:textSize="11sp" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Custom Theme Studio" android:textColor="#111111" android:textSize="14sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Create, edit colors &amp; share theme" android:textColor="#757575" android:textSize="11sp" />
                     </LinearLayout>
 
-                    <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="›" ns0:textColor="#1A1200" ns0:textSize="22sp" ns0:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#1A1200" android:textSize="22sp" android:textStyle="bold" />
                 </LinearLayout>
 
-                <LinearLayout ns0:id="@+id/drawer_devices_sessions" ns0:layout_width="match_parent" ns0:layout_height="58dp" ns0:layout_marginBottom="7dp" ns0:background="@drawable/drawer_item_card" ns0:elevation="2dp" ns0:gravity="center_vertical" ns0:orientation="horizontal" ns0:paddingStart="10dp" ns0:paddingEnd="12dp">
+                <LinearLayout android:id="@+id/drawer_devices_sessions" android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginBottom="7dp" android:background="@drawable/drawer_item_card" android:elevation="2dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="10dp" android:paddingEnd="12dp">
 
-                    <ImageView ns0:layout_width="38dp" ns0:layout_height="38dp" ns0:background="@drawable/drawer_gold_circle" ns0:padding="9dp" ns0:src="@drawable/ic_vec_shield" ns0:tint="#1A1200" />
+                    <ImageView android:layout_width="38dp" android:layout_height="38dp" android:background="@drawable/drawer_gold_circle" android:padding="9dp" android:src="@drawable/ic_vec_shield" android:tint="#1A1200" />
 
-                    <LinearLayout ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_marginStart="12dp" ns0:layout_weight="1" ns0:orientation="vertical">
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Devices &amp; Active Sessions" ns0:textColor="#111111" ns0:textSize="14sp" ns0:textStyle="bold" />
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Manage logged-in phones &amp; web" ns0:textColor="#757575" ns0:textSize="11sp" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Devices &amp; Active Sessions" android:textColor="#111111" android:textSize="14sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Manage logged-in phones &amp; web" android:textColor="#757575" android:textSize="11sp" />
                     </LinearLayout>
 
-                    <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="›" ns0:textColor="#1A1200" ns0:textSize="22sp" ns0:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#1A1200" android:textSize="22sp" android:textStyle="bold" />
                 </LinearLayout>
 
-                <LinearLayout ns0:id="@+id/drawer_pass_vault" ns0:layout_width="match_parent" ns0:layout_height="58dp" ns0:layout_marginBottom="7dp" ns0:background="@drawable/drawer_item_card" ns0:elevation="2dp" ns0:gravity="center_vertical" ns0:orientation="horizontal" ns0:paddingStart="10dp" ns0:paddingEnd="12dp">
+                <LinearLayout android:id="@+id/drawer_pass_vault" android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginBottom="7dp" android:background="@drawable/drawer_item_card" android:elevation="2dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="10dp" android:paddingEnd="12dp">
 
-                    <ImageView ns0:layout_width="38dp" ns0:layout_height="38dp" ns0:background="@drawable/drawer_gold_circle" ns0:padding="9dp" ns0:src="@drawable/ext_key" ns0:tint="#1A1200" />
+                    <ImageView android:layout_width="38dp" android:layout_height="38dp" android:background="@drawable/drawer_gold_circle" android:padding="9dp" android:src="@drawable/ext_key" android:tint="#1A1200" />
 
-                    <LinearLayout ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_marginStart="12dp" ns0:layout_weight="1" ns0:orientation="vertical">
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Password &amp; ID Locker" ns0:textColor="#111111" ns0:textSize="14sp" ns0:textStyle="bold" />
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="AES-256 encrypted secrets &amp; PINs" ns0:textColor="#757575" ns0:textSize="11sp" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Password &amp; ID Locker" android:textColor="#111111" android:textSize="14sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="AES-256 encrypted secrets &amp; PINs" android:textColor="#757575" android:textSize="11sp" />
                     </LinearLayout>
 
-                    <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="›" ns0:textColor="#1A1200" ns0:textSize="22sp" ns0:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#1A1200" android:textSize="22sp" android:textStyle="bold" />
                 </LinearLayout>
 
-                <LinearLayout ns0:id="@+id/drawer_ghost_switch" ns0:layout_width="match_parent" ns0:layout_height="58dp" ns0:layout_marginBottom="7dp" ns0:background="@drawable/drawer_item_card" ns0:elevation="2dp" ns0:gravity="center_vertical" ns0:orientation="horizontal" ns0:paddingStart="10dp" ns0:paddingEnd="12dp">
+                <LinearLayout android:id="@+id/drawer_ghost_switch" android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginBottom="7dp" android:background="@drawable/drawer_item_card" android:elevation="2dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="10dp" android:paddingEnd="12dp">
 
-                    <ImageView ns0:layout_width="38dp" ns0:layout_height="38dp" ns0:background="@drawable/drawer_gold_circle" ns0:padding="9dp" ns0:src="@drawable/ic_vec_profile" ns0:tint="#1A1200" />
+                    <ImageView android:layout_width="38dp" android:layout_height="38dp" android:background="@drawable/drawer_gold_circle" android:padding="9dp" android:src="@drawable/ic_vec_profile" android:tint="#1A1200" />
 
-                    <LinearLayout ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_marginStart="12dp" ns0:layout_weight="1" ns0:orientation="vertical">
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Ghost Account Switcher" ns0:textColor="#111111" ns0:textSize="14sp" ns0:textStyle="bold" />
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Switch dual identity in 1 tap" ns0:textColor="#757575" ns0:textSize="11sp" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ghost Account Switcher" android:textColor="#111111" android:textSize="14sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Switch dual identity in 1 tap" android:textColor="#757575" android:textSize="11sp" />
                     </LinearLayout>
 
-                    <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="›" ns0:textColor="#1A1200" ns0:textSize="22sp" ns0:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#1A1200" android:textSize="22sp" android:textStyle="bold" />
                 </LinearLayout>
 
-                <LinearLayout ns0:id="@+id/drawer_decoy_calc" ns0:layout_width="match_parent" ns0:layout_height="58dp" ns0:layout_marginBottom="7dp" ns0:background="@drawable/drawer_item_card" ns0:elevation="2dp" ns0:gravity="center_vertical" ns0:orientation="horizontal" ns0:paddingStart="10dp" ns0:paddingEnd="12dp">
+                <LinearLayout android:id="@+id/drawer_decoy_calc" android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginBottom="7dp" android:background="@drawable/drawer_item_card" android:elevation="2dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="10dp" android:paddingEnd="12dp">
 
-                    <ImageView ns0:layout_width="38dp" ns0:layout_height="38dp" ns0:background="@drawable/drawer_gold_circle" ns0:padding="9dp" ns0:src="@drawable/ic_vec_shield" ns0:tint="#1A1200" />
+                    <ImageView android:layout_width="38dp" android:layout_height="38dp" android:background="@drawable/drawer_gold_circle" android:padding="9dp" android:src="@drawable/ic_vec_shield" android:tint="#1A1200" />
 
-                    <LinearLayout ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_marginStart="12dp" ns0:layout_weight="1" ns0:orientation="vertical">
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Decoy Calculator Mode" ns0:textColor="#111111" ns0:textSize="14sp" ns0:textStyle="bold" />
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Hide app behind a working calculator" ns0:textColor="#757575" ns0:textSize="11sp" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Decoy Calculator Mode" android:textColor="#111111" android:textSize="14sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Hide app behind a working calculator" android:textColor="#757575" android:textSize="11sp" />
                     </LinearLayout>
 
-                    <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="›" ns0:textColor="#1A1200" ns0:textSize="22sp" ns0:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#1A1200" android:textSize="22sp" android:textStyle="bold" />
                 </LinearLayout>
 
-                <LinearLayout ns0:id="@+id/drawer_applock" ns0:layout_width="match_parent" ns0:layout_height="58dp" ns0:layout_marginBottom="7dp" ns0:background="@drawable/drawer_item_card" ns0:elevation="2dp" ns0:gravity="center_vertical" ns0:orientation="horizontal" ns0:paddingStart="10dp" ns0:paddingEnd="12dp">
+                <LinearLayout android:id="@+id/drawer_applock" android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginBottom="7dp" android:background="@drawable/drawer_item_card" android:elevation="2dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="10dp" android:paddingEnd="12dp">
 
-                    <ImageView ns0:layout_width="38dp" ns0:layout_height="38dp" ns0:background="@drawable/drawer_gold_circle" ns0:padding="9dp" ns0:src="@drawable/ic_nav_vault_lock" ns0:tint="#1A1200" />
+                    <ImageView android:layout_width="38dp" android:layout_height="38dp" android:background="@drawable/drawer_gold_circle" android:padding="9dp" android:src="@drawable/ic_nav_vault_lock" android:tint="#1A1200" />
 
-                    <LinearLayout ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_marginStart="12dp" ns0:layout_weight="1" ns0:orientation="vertical">
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Vault &amp; Panic PIN" ns0:textColor="#111111" ns0:textSize="14sp" ns0:textStyle="bold" />
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Fingerprint lock &amp; instant wipe" ns0:textColor="#757575" ns0:textSize="11sp" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Vault &amp; Panic PIN" android:textColor="#111111" android:textSize="14sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Fingerprint lock &amp; instant wipe" android:textColor="#757575" android:textSize="11sp" />
                     </LinearLayout>
 
-                    <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="›" ns0:textColor="#1A1200" ns0:textSize="22sp" ns0:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#1A1200" android:textSize="22sp" android:textStyle="bold" />
                 </LinearLayout>
-                <LinearLayout ns0:id="@+id/drawer_storage" ns0:layout_width="match_parent" ns0:layout_height="58dp" ns0:layout_marginBottom="7dp" ns0:background="@drawable/drawer_item_card" ns0:elevation="2dp" ns0:gravity="center_vertical" ns0:orientation="horizontal" ns0:paddingStart="10dp" ns0:paddingEnd="12dp">
+                <LinearLayout android:id="@+id/drawer_storage" android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginBottom="7dp" android:background="@drawable/drawer_item_card" android:elevation="2dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="10dp" android:paddingEnd="12dp">
 
-                    <ImageView ns0:layout_width="38dp" ns0:layout_height="38dp" ns0:background="@drawable/drawer_gold_circle" ns0:padding="9dp" ns0:src="@drawable/ic_vec_timer" ns0:tint="#1A1200" />
+                    <ImageView android:layout_width="38dp" android:layout_height="38dp" android:background="@drawable/drawer_gold_circle" android:padding="9dp" android:src="@drawable/ic_vec_timer" android:tint="#1A1200" />
 
-                    <LinearLayout ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_marginStart="12dp" ns0:layout_weight="1" ns0:orientation="vertical">
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Storage &amp; Chat Limit" ns0:textColor="#111111" ns0:textSize="14sp" ns0:textStyle="bold" />
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Auto-clean message count" ns0:textColor="#757575" ns0:textSize="11sp" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Storage &amp; Chat Limit" android:textColor="#111111" android:textSize="14sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Auto-clean message count" android:textColor="#757575" android:textSize="11sp" />
                     </LinearLayout>
 
-                    <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="›" ns0:textColor="#1A1200" ns0:textSize="22sp" ns0:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#1A1200" android:textSize="22sp" android:textStyle="bold" />
                 </LinearLayout>
-                <LinearLayout ns0:id="@+id/drawer_settings" ns0:layout_width="match_parent" ns0:layout_height="58dp" ns0:layout_marginBottom="7dp" ns0:background="@drawable/drawer_item_card" ns0:elevation="2dp" ns0:gravity="center_vertical" ns0:orientation="horizontal" ns0:paddingStart="10dp" ns0:paddingEnd="12dp">
+                <LinearLayout android:id="@+id/drawer_settings" android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginBottom="7dp" android:background="@drawable/drawer_item_card" android:elevation="2dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="10dp" android:paddingEnd="12dp">
 
-                    <ImageView ns0:layout_width="38dp" ns0:layout_height="38dp" ns0:background="@drawable/drawer_gold_circle" ns0:padding="9dp" ns0:src="@drawable/ic_nav_more_grid" ns0:tint="#1A1200" />
+                    <ImageView android:layout_width="38dp" android:layout_height="38dp" android:background="@drawable/drawer_gold_circle" android:padding="9dp" android:src="@drawable/ic_nav_more_grid" android:tint="#1A1200" />
 
-                    <LinearLayout ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_marginStart="12dp" ns0:layout_weight="1" ns0:orientation="vertical">
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Settings &amp; Profile" ns0:textColor="#111111" ns0:textSize="14sp" ns0:textStyle="bold" />
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Avatar, display name &amp; identity wipe" ns0:textColor="#757575" ns0:textSize="11sp" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Settings &amp; Profile" android:textColor="#111111" android:textSize="14sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Avatar, display name &amp; identity wipe" android:textColor="#757575" android:textSize="11sp" />
                     </LinearLayout>
 
-                    <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="›" ns0:textColor="#1A1200" ns0:textSize="22sp" ns0:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#1A1200" android:textSize="22sp" android:textStyle="bold" />
                 </LinearLayout>
-                <LinearLayout ns0:id="@+id/drawer_theme" ns0:layout_width="match_parent" ns0:layout_height="58dp" ns0:layout_marginBottom="7dp" ns0:background="@drawable/drawer_item_card" ns0:elevation="2dp" ns0:gravity="center_vertical" ns0:orientation="horizontal" ns0:paddingStart="10dp" ns0:paddingEnd="12dp">
+                <LinearLayout android:id="@+id/drawer_theme" android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginBottom="7dp" android:background="@drawable/drawer_item_card" android:elevation="2dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="10dp" android:paddingEnd="12dp">
 
-                    <ImageView ns0:layout_width="38dp" ns0:layout_height="38dp" ns0:background="@drawable/drawer_gold_circle" ns0:padding="9dp" ns0:src="@drawable/ic_vec_theme" ns0:tint="#1A1200" />
+                    <ImageView android:layout_width="38dp" android:layout_height="38dp" android:background="@drawable/drawer_gold_circle" android:padding="9dp" android:src="@drawable/ic_vec_theme" android:tint="#1A1200" />
 
-                    <LinearLayout ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_marginStart="12dp" ns0:layout_weight="1" ns0:orientation="vertical">
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Dark / Light Mode" ns0:textColor="#111111" ns0:textSize="14sp" ns0:textStyle="bold" />
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Switch app appearance" ns0:textColor="#757575" ns0:textSize="11sp" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Dark / Light Mode" android:textColor="#111111" android:textSize="14sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Switch app appearance" android:textColor="#757575" android:textSize="11sp" />
                     </LinearLayout>
 
-                    <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="›" ns0:textColor="#1A1200" ns0:textSize="22sp" ns0:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#1A1200" android:textSize="22sp" android:textStyle="bold" />
                 </LinearLayout>
-                <LinearLayout ns0:id="@+id/drawer_help" ns0:layout_width="match_parent" ns0:layout_height="58dp" ns0:layout_marginBottom="7dp" ns0:background="@drawable/drawer_item_card" ns0:elevation="2dp" ns0:gravity="center_vertical" ns0:orientation="horizontal" ns0:paddingStart="10dp" ns0:paddingEnd="12dp">
+                <LinearLayout android:id="@+id/drawer_help" android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginBottom="7dp" android:background="@drawable/drawer_item_card" android:elevation="2dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="10dp" android:paddingEnd="12dp">
 
-                    <ImageView ns0:layout_width="38dp" ns0:layout_height="38dp" ns0:background="@drawable/drawer_gold_circle" ns0:padding="9dp" ns0:src="@drawable/ext_help" ns0:tint="#1A1200" />
+                    <ImageView android:layout_width="38dp" android:layout_height="38dp" android:background="@drawable/drawer_gold_circle" android:padding="9dp" android:src="@drawable/ext_help" android:tint="#1A1200" />
 
-                    <LinearLayout ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_marginStart="12dp" ns0:layout_weight="1" ns0:orientation="vertical">
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Help &amp; Security Info" ns0:textColor="#111111" ns0:textSize="14sp" ns0:textStyle="bold" />
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Zero-knowledge encryption guide" ns0:textColor="#757575" ns0:textSize="11sp" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Help &amp; Security Info" android:textColor="#111111" android:textSize="14sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Zero-knowledge encryption guide" android:textColor="#757575" android:textSize="11sp" />
                     </LinearLayout>
 
-                    <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="›" ns0:textColor="#1A1200" ns0:textSize="22sp" ns0:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#1A1200" android:textSize="22sp" android:textStyle="bold" />
                 </LinearLayout>
-                <LinearLayout ns0:id="@+id/drawer_logout" ns0:layout_width="match_parent" ns0:layout_height="58dp" ns0:layout_marginBottom="7dp" ns0:background="@drawable/drawer_item_card" ns0:elevation="2dp" ns0:gravity="center_vertical" ns0:orientation="horizontal" ns0:paddingStart="10dp" ns0:paddingEnd="12dp">
+                <LinearLayout android:id="@+id/drawer_logout" android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginBottom="7dp" android:background="@drawable/drawer_item_card" android:elevation="2dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="10dp" android:paddingEnd="12dp">
 
-                    <ImageView ns0:layout_width="38dp" ns0:layout_height="38dp" ns0:background="@drawable/drawer_red_circle" ns0:padding="9dp" ns0:src="@drawable/ext_logout" ns0:tint="#B71C1C" />
+                    <ImageView android:layout_width="38dp" android:layout_height="38dp" android:background="@drawable/drawer_red_circle" android:padding="9dp" android:src="@drawable/ext_logout" android:tint="#B71C1C" />
 
-                    <LinearLayout ns0:layout_width="0dp" ns0:layout_height="wrap_content" ns0:layout_marginStart="12dp" ns0:layout_weight="1" ns0:orientation="vertical">
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Logout" ns0:textColor="#C62828" ns0:textSize="14sp" ns0:textStyle="bold" />
-                        <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="Sign out safely from device" ns0:textColor="#757575" ns0:textSize="11sp" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Logout" android:textColor="#C62828" android:textSize="14sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Sign out safely from device" android:textColor="#757575" android:textSize="11sp" />
                     </LinearLayout>
 
-                    <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="›" ns0:textColor="#1A1200" ns0:textSize="22sp" ns0:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#1A1200" android:textSize="22sp" android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
         </ScrollView>
