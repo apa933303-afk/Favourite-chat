@@ -20,7 +20,7 @@
         <activity android:name=".ProfileActivity" />
         <activity android:name=".GroupChatActivity" />
         <activity android:name=".PhoneLoginActivity" />
-        <activity android:name=".SettingsActivity" />
+        
         <activity android:name=".RegisterActivity" />
         <activity android:name=".LoginActivity" />
         <activity android:name=".SplashActivity" android:exported="true">
@@ -31,11 +31,11 @@
             </intent-filter>
         </activity>
         <activity android:name=".MainActivity" />
-        <activity android:name=".SavedVaultActivity" android:exported="false" />
-        <activity android:name=".RecoveryActivity" android:exported="false" />
-        <activity android:name=".AppLockActivity" android:exported="false" />
-        <activity android:name=".StorageLimitActivity" android:exported="false" />
-        <activity android:name=".SecretQRActivity" android:exported="false" />
+        
+        
+        
+        
+        
         <activity
             android:name="com.theartofdev.edmodo.cropper.CropImageActivity"
             android:theme="@style/Base.Theme.AppCompat" />
@@ -51,6 +51,13 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+        <activity android:name="com.github.markpairdha.whatsapp.SecretQRActivity" android:exported="false" />
+        <activity android:name="com.github.markpairdha.whatsapp.StorageLimitActivity" android:exported="false" />
+        <activity android:name="com.github.markpairdha.whatsapp.AppLockActivity" android:exported="false" />
+        <activity android:name="com.github.markpairdha.whatsapp.RecoveryActivity" android:exported="false" />
+        <activity android:name="com.github.markpairdha.whatsapp.SavedVaultActivity" android:exported="false" />
+        <activity android:name="com.github.markpairdha.whatsapp.SettingsActivity" android:exported="false" />
+        <activity android:name="com.github.markpairdha.whatsapp.FindFriendsActivity" android:exported="false" />
     </application>
 
 </manifest>

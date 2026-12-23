@@ -4,13 +4,13 @@
     android:id="@+id/drawer_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0B141A">
+    android:background="#FFFDF5">
 
     <RelativeLayout
         android:id="@+id/main_root_layout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#0B141A">
+        android:background="#FFFDF5">
 
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/main_page_toolbar"
@@ -26,14 +26,14 @@
                 android:orientation="horizontal">
 
                 <ImageView
-                    android:layout_width="34dp"
-                    android:layout_height="34dp"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
                     android:src="@drawable/app_brand_logo" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
+                    android:layout_marginStart="10dp"
                     android:fontFamily="serif"
                     android:text="Hello Messenger"
                     android:textColor="#1A1200"
@@ -45,21 +45,21 @@
         <EditText
             android:id="@+id/tg_search_bar"
             android:layout_width="match_parent"
-            android:layout_height="44dp"
+            android:layout_height="46dp"
             android:layout_below="@id/main_page_toolbar"
-            android:layout_marginTop="12dp"
             android:layout_marginStart="14dp"
+            android:layout_marginTop="12dp"
             android:layout_marginEnd="14dp"
             android:background="@drawable/tg_search_pill"
             android:drawableStart="@drawable/ic_vec_search"
             android:drawablePadding="10dp"
-            android:drawableTint="#8696A0"
-            android:hint="Search chats, people, messages"
+            android:drawableTint="#8D6E63"
+            android:hint="Search chats, vault, people..."
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
             android:singleLine="true"
-            android:textColor="#E9EDEF"
-            android:textColorHint="#8696A0"
+            android:textColor="#111111"
+            android:textColorHint="#8D6E63"
             android:textSize="14sp" />
 
         <HorizontalScrollView
@@ -81,65 +81,59 @@
                 <TextView
                     android:id="@+id/chip_all"
                     android:layout_width="wrap_content"
-                    android:layout_height="34dp"
+                    android:layout_height="36dp"
                     android:background="@drawable/tg_chip_active"
                     android:gravity="center"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:text="All"
-                    android:textColor="#0B141A"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="18dp"
+                    android:text="All Chats"
+                    android:textColor="#1A1200"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/chip_groups"
                     android:layout_width="wrap_content"
-                    android:layout_height="34dp"
+                    android:layout_height="36dp"
                     android:layout_marginStart="8dp"
                     android:background="@drawable/tg_chip_inactive"
                     android:gravity="center"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="18dp"
                     android:text="Groups"
-                    android:textColor="#8696A0"
+                    android:textColor="#5D4037"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/chip_qr"
                     android:layout_width="wrap_content"
-                    android:layout_height="34dp"
+                    android:layout_height="36dp"
                     android:layout_marginStart="8dp"
                     android:background="@drawable/tg_chip_inactive"
                     android:gravity="center"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="18dp"
                     android:text="Secret QR &amp; Link"
-                    android:textColor="#8696A0"
+                    android:textColor="#5D4037"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/chip_friends"
                     android:layout_width="wrap_content"
-                    android:layout_height="34dp"
+                    android:layout_height="36dp"
                     android:layout_marginStart="8dp"
                     android:background="@drawable/tg_chip_inactive"
                     android:gravity="center"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="18dp"
                     android:text="Find People"
-                    android:textColor="#8696A0"
+                    android:textColor="#5D4037"
                     android:textSize="13sp"
                     android:textStyle="bold" />
             </LinearLayout>
         </HorizontalScrollView>
-
-        <com.google.android.material.tabs.TabLayout
-            android:id="@+id/main_tabs"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:visibility="gone" />
 
         <LinearLayout
             android:id="@+id/pinned_saved_vault_card"
@@ -150,13 +144,14 @@
             android:layout_marginTop="10dp"
             android:layout_marginEnd="14dp"
             android:background="@drawable/modern_card_bg"
+            android:elevation="3dp"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:padding="12dp">
 
             <ImageView
-                android:layout_width="38dp"
-                android:layout_height="38dp"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
                 android:src="@drawable/app_brand_logo" />
 
             <LinearLayout
@@ -170,7 +165,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="🔐 Saved Vault (Personal Cloud)"
-                    android:textColor="#FFC107"
+                    android:textColor="#1A1200"
                     android:textSize="15sp"
                     android:textStyle="bold" />
 
@@ -178,7 +173,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Encrypted notes &amp; private locker • Tap to open"
-                    android:textColor="#8696A0"
+                    android:textColor="#6D4C41"
                     android:textSize="12sp" />
             </LinearLayout>
 
@@ -189,6 +184,12 @@
                 android:textSize="16sp" />
         </LinearLayout>
 
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/main_tabs"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
         <androidx.viewpager.widget.ViewPager
             android:id="@+id/main_tabs_pager"
             android:layout_width="match_parent"
@@ -197,26 +198,14 @@
             android:layout_below="@id/pinned_saved_vault_card"
             android:layout_marginTop="6dp" />
 
-        <ImageButton
-            android:id="@+id/fab_new_conversation"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
-            android:layout_above="@+id/tg_bottom_dock"
-            android:layout_alignParentEnd="true"
-            android:layout_margin="16dp"
-            android:background="@drawable/tg_chip_active"
-            android:elevation="8dp"
-            android:padding="15dp"
-            android:scaleType="centerInside"
-            android:src="@drawable/ic_vec_qr"
-            android:tint="#0B141A" />
-
+        <!-- Bottom Bar with Center Golden Action Orb (Just like your 3rd image!) -->
         <LinearLayout
             android:id="@+id/tg_bottom_dock"
             android:layout_width="match_parent"
-            android:layout_height="62dp"
+            android:layout_height="68dp"
             android:layout_alignParentBottom="true"
-            android:background="@drawable/tg_glass_dock"
+            android:background="#FFFFFF"
+            android:elevation="12dp"
             android:gravity="center"
             android:orientation="horizontal">
 
@@ -231,35 +220,13 @@
                     android:layout_width="22dp"
                     android:layout_height="22dp"
                     android:src="@drawable/ic_vec_chat"
-                    android:tint="#FFC107" />
+                    android:tint="#FFB300" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="Chats"
-                    android:textColor="#FFC107"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/dock_qr"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:orientation="vertical">
-                <ImageView
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
-                    android:src="@drawable/ic_vec_qr"
-                    android:tint="#8696A0" />
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Secret QR"
-                    android:textColor="#8696A0"
+                    android:textColor="#1A1200"
                     android:textSize="11sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -275,13 +242,50 @@
                     android:layout_width="22dp"
                     android:layout_height="22dp"
                     android:src="@drawable/ic_vec_shield"
-                    android:tint="#8696A0" />
+                    android:tint="#5D4037" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="Vault PIN"
-                    android:textColor="#8696A0"
+                    android:textColor="#5D4037"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Center Golden Action Orb -->
+            <LinearLayout
+                android:id="@+id/fab_new_conversation"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:background="@drawable/gold_fab_bg"
+                android:elevation="6dp"
+                android:gravity="center">
+                <ImageView
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:src="@drawable/ic_vec_qr"
+                    android:tint="#1A1200" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/dock_qr"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:src="@drawable/ic_vec_search"
+                    android:tint="#5D4037" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Invite"
+                    android:textColor="#5D4037"
                     android:textSize="11sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -297,13 +301,13 @@
                     android:layout_width="22dp"
                     android:layout_height="22dp"
                     android:src="@drawable/ic_vec_profile"
-                    android:tint="#8696A0" />
+                    android:tint="#5D4037" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="You"
-                    android:textColor="#8696A0"
+                    android:text="More"
+                    android:textColor="#5D4037"
                     android:textSize="11sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -311,43 +315,45 @@
 
     </RelativeLayout>
 
-    <!-- Dark Side Drawer -->
+    <!-- Royal Golden & White Side Drawer -->
     <LinearLayout
         android:id="@+id/left_drawer_menu"
         android:layout_width="290dp"
         android:layout_height="match_parent"
         android:layout_gravity="start"
-        android:background="#111B21"
+        android:background="#FFFDF5"
         android:orientation="vertical">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="155dp"
-            android:background="#182229"
+            android:background="@drawable/golden_profile_header"
             android:gravity="bottom"
             android:orientation="vertical"
             android:padding="20dp">
 
             <ImageView
-                android:layout_width="54dp"
-                android:layout_height="54dp"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
                 android:src="@drawable/app_brand_logo" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="8dp"
+                android:fontFamily="serif"
                 android:text="Hello Messenger"
-                android:textColor="#FFC107"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+                android:textColor="#1A1200"
+                android:textSize="20sp"
+                android:textStyle="bold|italic" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Zero-Knowledge • Made in India"
-                android:textColor="#8696A0"
-                android:textSize="12sp" />
+                android:textColor="#3E2723"
+                android:textSize="12sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
         <ScrollView
@@ -360,17 +366,17 @@
                 android:orientation="vertical"
                 android:padding="12dp">
 
-                <TextView android:id="@+id/drawer_qr" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:paddingStart="14dp" android:text="🔐   Secret QR &amp; One-Time Link" android:textColor="#E9EDEF" android:textSize="15sp" android:textStyle="bold" />
-                <TextView android:id="@+id/drawer_friends" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:paddingStart="14dp" android:text="🔍   Find People" android:textColor="#E9EDEF" android:textSize="15sp" android:textStyle="bold" />
-                <TextView android:id="@+id/drawer_group" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:paddingStart="14dp" android:text="👥   New Encrypted Group" android:textColor="#E9EDEF" android:textSize="15sp" android:textStyle="bold" />
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="6dp" android:layout_marginBottom="6dp" android:background="#222E35" />
-                <TextView android:id="@+id/drawer_recovery" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:paddingStart="14dp" android:text="🔑   12-Word Recovery Key" android:textColor="#FFC107" android:textSize="15sp" android:textStyle="bold" />
-                <TextView android:id="@+id/drawer_applock" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:paddingStart="14dp" android:text="🛡️   Vault &amp; Panic PIN" android:textColor="#E9EDEF" android:textSize="15sp" />
-                <TextView android:id="@+id/drawer_storage" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:paddingStart="14dp" android:text="⏱   Storage &amp; Chat Limit" android:textColor="#E9EDEF" android:textSize="15sp" />
-                <TextView android:id="@+id/drawer_settings" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:paddingStart="14dp" android:text="⚙️   Settings &amp; Profile" android:textColor="#E9EDEF" android:textSize="15sp" />
-                <TextView android:id="@+id/drawer_theme" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:paddingStart="14dp" android:text="🌙   Dark / Light Mode" android:textColor="#E9EDEF" android:textSize="15sp" />
-                <TextView android:id="@+id/drawer_help" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:paddingStart="14dp" android:text="❓   Help &amp; Security Info" android:textColor="#E9EDEF" android:textSize="15sp" />
-                <TextView android:id="@+id/drawer_logout" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp" android:gravity="center_vertical" android:paddingStart="14dp" android:text="🚪   Logout" android:textColor="#FF5252" android:textSize="15sp" android:textStyle="bold" />
+                <TextView android:id="@+id/drawer_qr" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:paddingStart="14dp" android:text="🔐   Secret QR &amp; One-Time Link" android:textColor="#111111" android:textSize="15sp" android:textStyle="bold" />
+                <TextView android:id="@+id/drawer_friends" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:paddingStart="14dp" android:text="🔍   Find People" android:textColor="#111111" android:textSize="15sp" android:textStyle="bold" />
+                <TextView android:id="@+id/drawer_group" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:paddingStart="14dp" android:text="👥   New Encrypted Group" android:textColor="#111111" android:textSize="15sp" android:textStyle="bold" />
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="6dp" android:layout_marginBottom="6dp" android:background="#FFE082" />
+                <TextView android:id="@+id/drawer_recovery" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:paddingStart="14dp" android:text="🔑   12-Word Recovery Key" android:textColor="#E65100" android:textSize="15sp" android:textStyle="bold" />
+                <TextView android:id="@+id/drawer_applock" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:paddingStart="14dp" android:text="🛡️   Vault &amp; Panic PIN" android:textColor="#111111" android:textSize="15sp" />
+                <TextView android:id="@+id/drawer_storage" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:paddingStart="14dp" android:text="⏱   Storage &amp; Chat Limit" android:textColor="#111111" android:textSize="15sp" />
+                <TextView android:id="@+id/drawer_settings" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:paddingStart="14dp" android:text="⚙️   Settings &amp; Profile" android:textColor="#111111" android:textSize="15sp" />
+                <TextView android:id="@+id/drawer_theme" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:paddingStart="14dp" android:text="🌙   Dark / Light Mode" android:textColor="#111111" android:textSize="15sp" />
+                <TextView android:id="@+id/drawer_help" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:paddingStart="14dp" android:text="❓   Help &amp; Security Info" android:textColor="#111111" android:textSize="15sp" />
+                <TextView android:id="@+id/drawer_logout" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp" android:gravity="center_vertical" android:paddingStart="14dp" android:text="🚪   Logout" android:textColor="#D32F2F" android:textSize="15sp" android:textStyle="bold" />
             </LinearLayout>
         </ScrollView>
     </LinearLayout>
