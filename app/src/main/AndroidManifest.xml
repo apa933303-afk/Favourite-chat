@@ -71,5 +71,6 @@
             <activity android:name="com.github.markpairdha.whatsapp.PasswordVaultActivity" android:exported="false" />
             <activity android:name="com.github.markpairdha.whatsapp.ThemeStudioActivity" android:exported="false" />
             <activity android:name="com.github.markpairdha.whatsapp.DevicesActivity" android:exported="false" />
+            <activity android:name="com.github.markpairdha.whatsapp.SharedMediaActivity" android:exported="false" />
     </application>
 </manifest>

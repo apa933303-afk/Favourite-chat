@@ -185,7 +185,23 @@ public class GroupChatActivity extends AppCompatActivity {
                 row.setGravity(mine ? Gravity.END : Gravity.START);
 
                 TextView bubble = new TextView(GroupChatActivity.this);
-                bubble.setText(groupMsgs.get(position));
+                String itemTxt = groupMsgs.get(position);
+                if (itemTxt.contains("BASE64:")) {
+                    String b64Part = itemTxt.substring(itemTxt.indexOf("BASE64:") + 7).split("\n")[0];
+                    try {
+                        byte[] bytes = android.util.Base64.decode(b64Part, android.util.Base64.DEFAULT);
+                        android.graphics.Bitmap b = android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.length);
+                        if (b != null) {
+                            android.widget.ImageView iv = new android.widget.ImageView(GroupChatActivity.this);
+                            iv.setImageBitmap(b);
+                            iv.setAdjustViewBounds(true);
+                            iv.setMaxWidth(620);
+                            row.addView(iv);
+                            return row;
+                        }
+                    } catch (Exception ignored) {}
+                }
+                bubble.setText(itemTxt);
                 bubble.setTextColor(mine ? 0xFF111111 : tCol);
                 bubble.setTextSize(14f);
                 bubble.setTextIsSelectable(!restrictSaving);
@@ -400,6 +416,28 @@ public class GroupChatActivity extends AppCompatActivity {
         });
     }
 
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable android.content.Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == 888 && resultCode == RESULT_OK && data != null && data.getData() != null) {
+            try {
+                java.io.InputStream is = getContentResolver().openInputStream(data.getData());
+                android.graphics.Bitmap bmp = android.graphics.BitmapFactory.decodeStream(is);
+                if (bmp != null) {
+                    int maxW = 540;
+                    if (bmp.getWidth() > maxW) {
+                        int nh = (int) (bmp.getHeight() * ((float) maxW / bmp.getWidth()));
+                        bmp = android.graphics.Bitmap.createScaledBitmap(bmp, maxW, nh, true);
+                    }
+                    java.io.ByteArrayOutputStream baos = new java.io.ByteArrayOutputStream();
+                    bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 68, baos);
+                    String b64 = "BASE64:" + android.util.Base64.encodeToString(baos.toByteArray(), android.util.Base64.NO_WRAP);
+                    postBot("🖼️ [PHOTO SHARED BY " + currentUserName.toUpperCase() + "]\n" + b64);
+                }
+            } catch (Exception ignored) {}
+        }
+    }
+
     private void showApplePopupMenu(View anchor) {
         PopupMenu popup = new PopupMenu(this, anchor);
         popup.getMenu().add(0, 10, 0, "👑 Owner & Admin Controls");
@@ -415,7 +453,11 @@ public class GroupChatActivity extends AppCompatActivity {
             @Override
             public boolean onMenuItemClick(MenuItem item) {
                 int id = item.getItemId();
-                if (id == 11) {
+                if (id == 12) {
+                    android.content.Intent pick = new android.content.Intent(android.content.Intent.ACTION_GET_CONTENT);
+                    pick.setType("image/*");
+                    startActivityForResult(android.content.Intent.createChooser(pick, "Select Group Photo"), 888);
+                } else if (id == 11) {
                     showAddMemberDialog();
                 } else if (id == 10) {
                     showOwnerControlsDialog();
