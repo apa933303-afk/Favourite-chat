@@ -91,6 +91,20 @@ public class MainActivity extends AppCompatActivity {
         myTabLayout.setupWithViewPager(myViewPager);
 
         bindAllClicksSafely();
+        View tsBtn = findViewById(R.id.drawer_theme_studio);
+        if (tsBtn != null) tsBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                drawerLayout.closeDrawer(GravityCompat.START);
+                openScreen(ThemeStudioActivity.class, false);
+            }
+        });
+        View devBtn = findViewById(R.id.drawer_devices_sessions);
+        if (devBtn != null) devBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                drawerLayout.closeDrawer(GravityCompat.START);
+                openScreen(DevicesActivity.class, false);
+            }
+        });
         View pvBtn = findViewById(R.id.drawer_pass_vault);
         if (pvBtn != null) pvBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
