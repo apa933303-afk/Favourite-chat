@@ -114,52 +114,45 @@ public class ChatActivity extends AppCompatActivity {
         SendFilesButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                CharSequence[] options = new CharSequence[]{
-                    "🎙️ Ghost Walkie-Talkie (Live Voice)",
-                    "Images",
-                    "👁️ View Once Secret Photo",
-                    "PDF Files",
-                    "Ms Word Files"
-                };
-                AlertDialog.Builder builder = new AlertDialog.Builder(ChatActivity.this);
-                builder.setTitle("Select Media or Walkie-Talkie");
-                builder.setItems(options, new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialogInterface, int i) {
-                        if (i == 0) {
-                            if (ContextCompat.checkSelfPermission(ChatActivity.this, android.Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-                                ActivityCompat.requestPermissions(ChatActivity.this, new String[]{android.Manifest.permission.RECORD_AUDIO}, 301);
-                            } else {
-                                GhostWalkieHelper.toggleWalkieTalkie(ChatActivity.this, messageSenderID, messageReceiverID);
-                            }
-                        } else if (i == 1) {
-                            checker = "image";
-                            Intent intent = new Intent();
-                            intent.setAction(Intent.ACTION_GET_CONTENT);
-                            intent.setType("image/*");
-                            startActivityForResult(Intent.createChooser(intent, "Select Image"), 443);
-                        } else if (i == 2) {
-                            checker = "view_once";
-                            Intent intent = new Intent();
-                            intent.setAction(Intent.ACTION_GET_CONTENT);
-                            intent.setType("image/*");
-                            startActivityForResult(Intent.createChooser(intent, "Select View Once Image"), 443);
-                        } else if (i == 3) {
-                            checker = "pdf";
-                            Intent intent = new Intent();
-                            intent.setAction(Intent.ACTION_GET_CONTENT);
-                            intent.setType("application/pdf");
-                            startActivityForResult(Intent.createChooser(intent, "Select PDF File"), 443);
-                        } else if (i == 4) {
-                            checker = "docx";
-                            Intent intent = new Intent();
-                            intent.setAction(Intent.ACTION_GET_CONTENT);
-                            intent.setType("application/msword");
-                            startActivityForResult(Intent.createChooser(intent, "Select Ms Word File"), 443);
-                        }
+                AttachmentSheetHelper.showTelegramSheet(ChatActivity.this, new AttachmentSheetHelper.AttachmentCallback() {
+                    @Override public void onPickImage() {
+                        checker = "image";
+                        Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+                        intent.setType("image/*");
+                        startActivityForResult(Intent.createChooser(intent, "Select Image"), 443);
+                    }
+                    @Override public void onPickViewOnce() {
+                        checker = "view_once";
+                        Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+                        intent.setType("image/*");
+                        startActivityForResult(Intent.createChooser(intent, "Select View Once Image"), 443);
+                    }
+                    @Override public void onPickPdf() {
+                        checker = "pdf";
+                        Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+                        intent.setType("application/pdf");
+                        startActivityForResult(Intent.createChooser(intent, "Select PDF File"), 443);
+                    }
+                    @Override public void onPickAudio() {
+                        checker = "audio";
+                        Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+                        intent.setType("audio/*");
+                        startActivityForResult(Intent.createChooser(intent, "Select Music / Audio"), 443);
+                    }
+                    @Override public void onSendLocation() {
+                        MessageInputText.setText("📍 LIVE LOCATION PIN:\n🛡️ Encrypted Coordinates • Shared via Hello Messenger");
+                        SendMessage();
+                    }
+                    @Override public void onSendContact() {
+                        String myName = getSharedPreferences("FavChatPrefs", MODE_PRIVATE).getString("saved_main_name", "Hello User");
+                        MessageInputText.setText("👤 VERIFIED CONTACT CARD:\n👑 " + myName + "\n🔑 ID: " + messageSenderID.substring(0, Math.min(8, messageSenderID.length())));
+                        SendMessage();
+                    }
+                    @Override public void onOpenChecklist() {
+                        MessageInputText.setText("☑️ SHARED CHECKLIST:\n☐ ");
+                        MessageInputText.setSelection(MessageInputText.getText().length());
                     }
                 });
-                builder.show();
             }
         });
 

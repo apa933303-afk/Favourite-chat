@@ -89,7 +89,7 @@ public class SecretQRActivity extends AppCompatActivity {
             @Override public void onClick(View v) {
                 if (activeToken == null) return;
                 HapticHelper.tick(SecretQRActivity.this);
-                String cleanLink = "https://hellomessenger.app" + activeToken;
+                String cleanLink = "hellomessenger://join/HELLO-" + activeToken;
                 Intent share = new Intent(Intent.ACTION_SEND);
                 share.setType("text/plain");
                 share.putExtra(Intent.EXTRA_TEXT, cleanLink);
@@ -177,7 +177,7 @@ public class SecretQRActivity extends AppCompatActivity {
         tokenMap.put("expiresAt", expiresAt);
         rootRef.child("OneTimeQR").child(activeToken).setValue(tokenMap);
 
-        codeDisplay.setText("https://hellomessenger.app" + activeToken);
+        codeDisplay.setText("hellomessenger://join/HELLO-" + activeToken);
 
         try {
             BarcodeEncoder encoder = new BarcodeEncoder();
