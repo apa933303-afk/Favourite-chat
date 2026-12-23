@@ -68,12 +68,20 @@ public class SecretQRActivity extends AppCompatActivity {
         rootRef = FirebaseDatabase.getInstance().getReference();
 
         generateOneTimeInvite();
+        android.net.Uri incomingUri = getIntent().getData();
+        if (incomingUri != null) {
+            extractAndConnect(incomingUri.toString());
+        }
 
         findViewById(R.id.btn_refresh_qr).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 HapticHelper.tick(SecretQRActivity.this);
                 destroyCurrentToken();
                 generateOneTimeInvite();
+        android.net.Uri incomingUri = getIntent().getData();
+        if (incomingUri != null) {
+            extractAndConnect(incomingUri.toString());
+        }
             }
         });
 

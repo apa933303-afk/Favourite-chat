@@ -1,69 +1,69 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".GroupChatActivity">
+    android:background="#FFFDF5">
 
-    <include
+    <androidx.appcompat.widget.Toolbar
         android:id="@+id/group_chat_bar_layout"
-        layout="@layout/app_bar_layout"
-        >
-    </include>
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:background="@drawable/golden_profile_header"
+        app:subtitleTextColor="#3E2723"
+        app:titleTextColor="#1A1200" />
 
     <ScrollView
         android:id="@+id/my_scroll_view"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/group_chat_bar_layout"
-        android:layout_above="@+id/myLinearLayout">
+        android:layout_height="match_parent"
+        android:layout_above="@+id/group_input_bar"
+        android:layout_below="@id/group_chat_bar_layout"
+        android:padding="12dp">
 
-        <LinearLayout
+        <TextView
+            android:id="@+id/group_chat_text_display"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/group_chat_text_display"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="10dp"
-                android:textAllCaps="false"
-                android:textSize="20sp"
-                android:textColor="@android:color/background_dark"
-                android:layout_marginStart="2dp"
-                android:layout_marginEnd="2dp"
-                android:layout_marginBottom="60dp"
-                />
-
-        </LinearLayout>
+            android:layout_height="wrap_content"
+            android:lineSpacingExtra="4dp"
+            android:textColor="#111111"
+            android:textSize="15sp" />
     </ScrollView>
 
     <LinearLayout
-        android:id="@+id/myLinearLayout"
+        android:id="@+id/group_input_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
         android:layout_alignParentBottom="true"
-        android:layout_alignParentStart="true">
+        android:background="#FFFFFF"
+        android:elevation="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="8dp">
 
         <EditText
             android:id="@+id/input_group_message"
-            android:layout_width="370dp"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:hint="write your message here..."
-            android:padding="17dp"
-            />
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:background="@drawable/tg_search_pill"
+            android:hint="Message group or type /truth ..."
+            android:paddingStart="16dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="10dp"
+            android:textColor="#111111"
+            android:textColorHint="#8D6E63"
+            android:textSize="15sp" />
 
         <ImageButton
             android:id="@+id/send_message_button"
-            android:layout_width="50dp"
-            android:layout_height="wrap_content"
-            android:src="@drawable/send_message"
-            />
-
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:background="@drawable/gold_icon_circle"
+            android:src="@drawable/ic_vec_send_plane" />
     </LinearLayout>
 
 </RelativeLayout>

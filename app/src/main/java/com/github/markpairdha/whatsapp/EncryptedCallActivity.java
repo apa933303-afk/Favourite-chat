@@ -77,7 +77,7 @@ public class EncryptedCallActivity extends AppCompatActivity {
                     @Override
                     public void surfaceCreated(@NonNull SurfaceHolder holder) {
                         try {
-                            camera = Camera.open(Camera.CameraInfo.CAMERA_FACING_FRONT);
+                            try { camera = Camera.open(Camera.CameraInfo.CAMERA_FACING_FRONT); } catch (Exception ex1) { camera = Camera.open(0); }
                             camera.setDisplayOrientation(90);
                             camera.setPreviewDisplay(holder);
                             camera.startPreview();

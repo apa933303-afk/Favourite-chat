@@ -39,7 +39,15 @@
         <activity android:name="com.github.markpairdha.whatsapp.ChatActivity" android:exported="false" />
         <activity android:name="com.github.markpairdha.whatsapp.GroupChatActivity" android:exported="false" />
         <activity android:name="com.github.markpairdha.whatsapp.ImageViewerActivity" android:exported="false" />
-        <activity android:name="com.github.markpairdha.whatsapp.SecretQRActivity" android:exported="false" />
+                <activity android:name="com.github.markpairdha.whatsapp.SecretQRActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="hellomessenger" android:host="join" />
+                <data android:scheme="https" android:host="hellomessenger.app" android:pathPrefix="/join" />
+            </intent-filter>
+        </activity>
         <activity android:name="com.github.markpairdha.whatsapp.StorageLimitActivity" android:exported="false" />
         <activity android:name="com.github.markpairdha.whatsapp.AppLockActivity" android:exported="false" />
         <activity android:name="com.github.markpairdha.whatsapp.RecoveryActivity" android:exported="false" />
