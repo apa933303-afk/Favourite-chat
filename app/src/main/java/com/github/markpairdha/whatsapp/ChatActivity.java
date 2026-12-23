@@ -221,7 +221,10 @@ public class ChatActivity extends AppCompatActivity {
             titleArea.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    showChatSuperPowersDialog();
+                    Intent smIntent = new Intent(ChatActivity.this, SharedMediaActivity.class);
+                    smIntent.putExtra("peer_uid", messageReceiverID);
+                    smIntent.putExtra("peer_name", messageReceiverName);
+                    startActivity(smIntent);
                 }
             });
         }
@@ -399,7 +402,9 @@ public class ChatActivity extends AppCompatActivity {
             isVanishMode ? "👻 Turn OFF Vanish Mode" : "👻 Turn ON Vanish Mode (Messenger Style)",
             "🎭 Hello Incognito Alias",
             "⏰ Schedule Secret Message (15s)",
-            "☑️ Shared Encrypted Checklist (To-Do)"
+            "☑️ Shared Encrypted Checklist (To-Do)",
+            "🛡️ Apple Safety Check-In (15m Travel Alert)",
+            "🔕 Send Silent Message (No Sound)"
         };
         new AlertDialog.Builder(ChatActivity.this)
             .setTitle("Hello Messenger • Chat Controls")
@@ -483,6 +488,22 @@ public class ChatActivity extends AppCompatActivity {
                             })
                             .setNegativeButton("Cancel", null)
                             .show();
+                    } else if (w == 8) {
+                        MessageInputText.setText("🛡️ APPLE SAFETY CHECK-IN STARTED (15 Mins):\n📍 I am travelling safely. Will check-in within 15 mins!");
+                        SendMessage();
+                        new Handler().postDelayed(new Runnable() {
+                            @Override public void run() {
+                                Toast.makeText(ChatActivity.this, "🛡️ Safety Check-In Reminder: Confirm you reached safely!", Toast.LENGTH_LONG).show();
+                            }
+                        }, 15000);
+                    } else if (w == 9) {
+                        String draft = MessageInputText.getText().toString().trim();
+                        if (!TextUtils.isEmpty(draft)) {
+                            MessageInputText.setText("🔕 [Silent] " + draft);
+                            SendMessage();
+                        } else {
+                            Toast.makeText(ChatActivity.this, "पहले नीचे मैसेज लिखें फिर Silent चुनें!", Toast.LENGTH_SHORT).show();
+                        }
                     }
                 }
             }).show();
