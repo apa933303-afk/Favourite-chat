@@ -92,7 +92,7 @@ public class GroupChatActivity extends AppCompatActivity {
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(ThemeManagerHelper.getChatBgColor(this));
+        root.setBackgroundColor(0xFFF2F2F7);
 
         // 1. Royal Gold Header with Apple-Style 3-Dot Menu
         LinearLayout header = new LinearLayout(this);
@@ -162,7 +162,7 @@ public class GroupChatActivity extends AppCompatActivity {
                 Toast.makeText(GroupChatActivity.this, isTranslateOn ? "🌐 Smart Translation Active" : "Translation OFF", Toast.LENGTH_SHORT).show();
             }
         });
-        root.addView(translateBannerTv);
+        // clean SimpleX group without translate bar
 
         // 4. Custom Theme Styled Message Bubbles ListView
         groupListView = new ListView(this);
@@ -202,11 +202,11 @@ public class GroupChatActivity extends AppCompatActivity {
                     } catch (Exception ignored) {}
                 }
                 bubble.setText(itemTxt);
-                bubble.setTextColor(mine ? 0xFF111111 : tCol);
+                bubble.setTextColor(mine ? 0xFFFFFFFF : 0xFF111111);
                 bubble.setTextSize(14f);
                 bubble.setTextIsSelectable(!restrictSaving);
                 bubble.setPadding(34, 22, 34, 22);
-                bubble.setBackground(ThemeManagerHelper.makeBubbleDrawable(mine ? sCol : rCol, mine));
+                bubble.setBackground(getResources().getDrawable(mine ? R.drawable.sender_messages_layout : R.drawable.receiver_messages_layout));
                 bubble.setMaxWidth(780);
                 row.addView(bubble);
                 return row;
@@ -270,7 +270,7 @@ public class GroupChatActivity extends AppCompatActivity {
         inputBar.setPadding(20, 16, 20, 20);
 
         userMessageInput = new EditText(this);
-        userMessageInput.setHint("Message group or type /uno, /truth ...");
+        userMessageInput.setHint("Encrypted group message...");
         userMessageInput.setTextColor(0xFF111111);
         userMessageInput.setHintTextColor(0xFF8D6E63);
         userMessageInput.setBackgroundResource(R.drawable.tg_search_pill);

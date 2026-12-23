@@ -55,7 +55,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="End-to-End Encrypted"
+                            android:text="SimpleX E2EE • 2 Relay Queues Active"
                             android:textColor="#8E8E93"
                             android:textSize="11sp" />
                     </LinearLayout>
