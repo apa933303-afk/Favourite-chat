@@ -39,7 +39,8 @@
             android:background="@drawable/modern_card_bg"
             android:padding="14dp"
             android:text="Welcome to Hello Messenger 👋"
-            android:textColor="#FFFFFF"
+            android:textColor="#111111"
+            android:textStyle="bold"
             android:textSize="15sp" />
 
         <TextView
@@ -138,7 +139,8 @@ your zero-knowledge privacy."
             android:inputType="textPersonName"
             android:paddingStart="18dp"
             android:paddingEnd="18dp"
-            android:textColor="#FFFFFF"
+            android:textColor="#111111"
+            android:textStyle="bold"
             android:textColorHint="#757575"
             android:textSize="16sp" />
 
@@ -200,7 +202,7 @@ your zero-knowledge privacy."
                 android:padding="16dp"
                 android:text="Fast Mode (Recommended)
 Instant encrypted message delivery"
-                android:textColor="#FFFFFF"
+                android:textColor="#111111"
                 android:textSize="15sp" />
 
             <RadioButton
@@ -213,7 +215,7 @@ Instant encrypted message delivery"
                 android:padding="16dp"
                 android:text="Stealth Mode
 Checks messages quietly in background"
-                android:textColor="#FFFFFF"
+                android:textColor="#111111"
                 android:textSize="15sp" />
         </RadioGroup>
 
