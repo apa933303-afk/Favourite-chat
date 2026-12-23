@@ -55,7 +55,7 @@ public class MainActivity extends AppCompatActivity {
             public void uncaughtException(Thread t, final Throwable e) {
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
-                        Toast.makeText(MainActivity.this, "Debug Info: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                        Toast.makeText(MainActivity.this, "Err: " + e.toString(), Toast.LENGTH_LONG).show();
                     }
                 });
             }
