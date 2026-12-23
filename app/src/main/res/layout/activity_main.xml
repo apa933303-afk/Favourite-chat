@@ -38,7 +38,7 @@
         
 
         
-        <TextView android:id="@+id/recent_chats_header" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/pinned_saved_vault_card" android:layout_marginStart="16dp" android:layout_marginTop="10dp" android:layout_marginEnd="16dp" android:text="🔥 Recent Chats" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" />
+        <TextView android:id="@+id/recent_chats_header" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/tg_chips_scroll" android:layout_marginStart="16dp" android:layout_marginTop="10dp" android:layout_marginEnd="16dp" android:text="🔥 Recent Chats" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" />
 
         <com.google.android.material.tabs.TabLayout android:id="@+id/main_tabs" android:layout_width="match_parent" android:layout_height="0dp" android:visibility="gone" />
 
