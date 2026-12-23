@@ -217,8 +217,6 @@ public class ChatActivity extends AppCompatActivity
                             }
                         }
                     }).show();
-            }
-        });
         startAutoCleanEngine();
         Picasso.get().load(messageReceiverImage).placeholder(R.drawable.profile_image).into(userImage);
 
@@ -290,7 +288,6 @@ public class ChatActivity extends AppCompatActivity
                 builder.show();
             }
         });
-    }
 
     private void IntializeControllers() {
         ChatToolBar = (Toolbar) findViewById(R.id.chat_toolbar);
@@ -697,4 +694,3 @@ public class ChatActivity extends AppCompatActivity
             cleanupHandler.removeCallbacks(cleanupRunnable);
         }
     }
-}
