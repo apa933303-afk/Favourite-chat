@@ -1,4 +1,5 @@
 package com.github.markpairdha.whatsapp;
+import android.view.WindowManager;
 
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -48,6 +49,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
         setContentView(R.layout.activity_main);
 
         mAuth = FirebaseAuth.getInstance();
