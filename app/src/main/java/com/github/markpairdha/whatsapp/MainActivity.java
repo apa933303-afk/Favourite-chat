@@ -91,6 +91,7 @@ public class MainActivity extends AppCompatActivity {
         myTabLayout.setupWithViewPager(myViewPager);
 
         bindAllClicksSafely();
+        SecurityShieldHelper.auditEnvironment(this);
         View accSecBtn = findViewById(R.id.drawer_account_security);
         if (accSecBtn != null) accSecBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {

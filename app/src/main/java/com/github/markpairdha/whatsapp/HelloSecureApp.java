@@ -16,6 +16,7 @@ public class HelloSecureApp extends Application {
                     WindowManager.LayoutParams.FLAG_SECURE,
                     WindowManager.LayoutParams.FLAG_SECURE
                 );
+                if (SecurityShieldHelper.isDebuggerAttached()) { activity.finishAffinity(); }
             }
             @Override public void onActivityStarted(Activity a) {}
             @Override public void onActivityResumed(Activity a) {}
