@@ -108,7 +108,7 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
             if (!isMine) holder.receiverProfileImage.setVisibility(View.VISIBLE);
             targetImg.setVisibility(View.VISIBLE);
 
-            final String payload = CryptoHelper.decrypt(messages.getMessage(), messages.getFrom(), messages.getTo());
+            final String payload = ClientMediaEncryptor.unwrapAndDecryptMedia(messages.getMessage(), messages.getFrom(), messages.getTo());
             if (fromMessageType.equals("view_once") && !isMine) {
                 targetImg.setImageResource(R.drawable.app_brand_logo);
                 targetImg.setOnClickListener(new View.OnClickListener() {

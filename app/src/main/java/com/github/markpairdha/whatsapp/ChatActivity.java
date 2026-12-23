@@ -540,7 +540,7 @@ public class ChatActivity extends AppCompatActivity {
                 String messagePushID = RootRef.child("Messages").child(messageSenderID).child(messageReceiverID).push().getKey();
 
                 Map<String, Object> messageTextBody = new HashMap<>();
-                messageTextBody.put("message", CryptoHelper.encrypt(b64, messageSenderID, messageReceiverID));
+                messageTextBody.put("message", ClientMediaEncryptor.wrapAndEncryptMedia(b64, messageSenderID, messageReceiverID));
                 messageTextBody.put("name", "camera.jpg");
                 messageTextBody.put("type", "image");
                 messageTextBody.put("from", messageSenderID);
@@ -586,7 +586,7 @@ public class ChatActivity extends AppCompatActivity {
                         String b64 = "BASE64:" + android.util.Base64.encodeToString(baos.toByteArray(), android.util.Base64.NO_WRAP);
 
                         Map<String, Object> messageTextBody = new HashMap<>();
-                        messageTextBody.put("message", CryptoHelper.encrypt(b64, messageSenderID, messageReceiverID));
+                        messageTextBody.put("message", ClientMediaEncryptor.wrapAndEncryptMedia(b64, messageSenderID, messageReceiverID));
                         messageTextBody.put("name", "photo.jpg");
                         messageTextBody.put("type", checker);
                         messageTextBody.put("from", messageSenderID);
