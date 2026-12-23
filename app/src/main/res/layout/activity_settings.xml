@@ -12,7 +12,7 @@
         android:orientation="vertical"
         android:paddingBottom="28dp">
 
-        <!-- Top Royal Golden Brand Header -->
+        <!-- Royal Golden Wave Header -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -22,8 +22,8 @@
             android:padding="18dp">
 
             <ImageView
-                android:layout_width="64dp"
-                android:layout_height="64dp"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
                 android:src="@drawable/app_brand_logo" />
 
             <LinearLayout
@@ -39,7 +39,7 @@
                     android:fontFamily="serif"
                     android:text="Hello Messenger"
                     android:textColor="#1A1200"
-                    android:textSize="24sp"
+                    android:textSize="26sp"
                     android:textStyle="bold|italic" />
 
                 <TextView
@@ -47,18 +47,18 @@
                     android:layout_height="wrap_content"
                     android:text="Chat Secure. Stay Private. 🛡️"
                     android:textColor="#3E2723"
-                    android:textSize="12sp"
+                    android:textSize="13sp"
                     android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
 
-        <!-- User Identity Card -->
+        <!-- User Identity Card (Just like MR AKHIL card in your image!) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="14dp"
             android:background="@drawable/royal_setting_card"
-            android:elevation="4dp"
+            android:elevation="5dp"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:padding="14dp">
@@ -68,8 +68,8 @@
                 android:layout_width="64dp"
                 android:layout_height="64dp"
                 android:src="@drawable/profile_image"
-                app:civ_border_color="#FFC107"
-                app:civ_border_width="2dp" />
+                app:civ_border_color="#FFB300"
+                app:civ_border_width="2.5dp" />
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -87,7 +87,7 @@
                     android:inputType="textPersonName"
                     android:padding="2dp"
                     android:textColor="#111111"
-                    android:textSize="17sp"
+                    android:textSize="18sp"
                     android:textStyle="bold" />
 
                 <EditText
@@ -95,7 +95,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="@android:color/transparent"
-                    android:hint="Online • Zero-Knowledge User"
+                    android:hint="● Online • Zero-Knowledge User"
                     android:inputType="textCapSentences"
                     android:padding="2dp"
                     android:textColor="#2E7D32"
@@ -108,16 +108,16 @@
                 android:layout_width="wrap_content"
                 android:layout_height="38dp"
                 android:background="@drawable/btn_emerald_pill"
-                android:paddingStart="14dp"
-                android:paddingEnd="14dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
                 android:text="Save"
                 android:textAllCaps="false"
-                android:textColor="#111111"
+                android:textColor="#1A1200"
                 android:textSize="13sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Clean Action Cards (Inspired by your mockup, 100% Functional) -->
+        <!-- Custom Golden-Icon Rows (2-Line Title + Subtitle + Chevron) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -125,92 +125,255 @@
             android:layout_marginEnd="14dp"
             android:orientation="vertical">
 
-            <TextView
+            <!-- Row 1: Privacy & Security -->
+            <LinearLayout
                 android:id="@+id/card_privacy_vault"
                 android:layout_width="match_parent"
-                android:layout_height="58dp"
-                android:layout_marginBottom="8dp"
+                android:layout_height="66dp"
+                android:layout_marginBottom="10dp"
                 android:background="@drawable/royal_setting_card"
-                android:elevation="2dp"
+                android:elevation="3dp"
                 android:gravity="center_vertical"
-                android:paddingStart="16dp"
-                android:paddingEnd="16dp"
-                android:text="🛡️   Privacy &amp; Security (Vault PIN &amp; Panic Wipe)      >"
-                android:textColor="#111111"
-                android:textSize="14sp"
-                android:textStyle="bold" />
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingEnd="16dp">
 
-            <TextView
+                <ImageView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:background="@drawable/gold_icon_circle"
+                    android:padding="9dp"
+                    android:src="@drawable/ic_vec_shield"
+                    android:tint="#1A1200" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Privacy &amp; Security"
+                        android:textColor="#111111"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Vault PIN, Fingerprint &amp; Panic Wipe"
+                        android:textColor="#757575"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="›"
+                    android:textColor="#1A1200"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Row 2: 12-Word Recovery Key -->
+            <LinearLayout
                 android:id="@+id/card_recovery_key"
                 android:layout_width="match_parent"
-                android:layout_height="58dp"
-                android:layout_marginBottom="8dp"
+                android:layout_height="66dp"
+                android:layout_marginBottom="10dp"
                 android:background="@drawable/royal_setting_card"
-                android:elevation="2dp"
+                android:elevation="3dp"
                 android:gravity="center_vertical"
-                android:paddingStart="16dp"
-                android:paddingEnd="16dp"
-                android:text="🔑   12-Word Secret Recovery Key                           >"
-                android:textColor="#111111"
-                android:textSize="14sp"
-                android:textStyle="bold" />
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingEnd="16dp">
 
-            <TextView
+                <ImageView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:background="@drawable/gold_icon_circle"
+                    android:padding="9dp"
+                    android:src="@drawable/ic_vec_qr"
+                    android:tint="#1A1200" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="12-Word Recovery Key"
+                        android:textColor="#111111"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Backup &amp; restore account without phone/email"
+                        android:textColor="#757575"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="›"
+                    android:textColor="#1A1200"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Row 3: Chat Settings -->
+            <LinearLayout
                 android:id="@+id/card_chat_limits"
                 android:layout_width="match_parent"
-                android:layout_height="58dp"
-                android:layout_marginBottom="8dp"
+                android:layout_height="66dp"
+                android:layout_marginBottom="10dp"
                 android:background="@drawable/royal_setting_card"
-                android:elevation="2dp"
+                android:elevation="3dp"
                 android:gravity="center_vertical"
-                android:paddingStart="16dp"
-                android:paddingEnd="16dp"
-                android:text="⏱   Chat Settings (Storage &amp; Auto-Clean Limit)       >"
-                android:textColor="#111111"
-                android:textSize="14sp"
-                android:textStyle="bold" />
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingEnd="16dp">
 
-            <TextView
+                <ImageView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:background="@drawable/gold_icon_circle"
+                    android:padding="9dp"
+                    android:src="@drawable/ic_vec_timer"
+                    android:tint="#1A1200" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Chat Settings &amp; Limits"
+                        android:textColor="#111111"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Auto-clean message count &amp; storage options"
+                        android:textColor="#757575"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="›"
+                    android:textColor="#1A1200"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Row 4: One-Time Secret QR & Link -->
+            <LinearLayout
                 android:id="@+id/card_secret_qr"
                 android:layout_width="match_parent"
-                android:layout_height="58dp"
-                android:layout_marginBottom="8dp"
+                android:layout_height="66dp"
+                android:layout_marginBottom="10dp"
                 android:background="@drawable/royal_setting_card"
-                android:elevation="2dp"
+                android:elevation="3dp"
                 android:gravity="center_vertical"
-                android:paddingStart="16dp"
-                android:paddingEnd="16dp"
-                android:text="🔐   One-Time Secret QR &amp; Invite Link                     >"
-                android:textColor="#111111"
-                android:textSize="14sp"
-                android:textStyle="bold" />
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingEnd="16dp">
 
-            <TextView
-                android:id="@+id/card_help_support"
-                android:layout_width="match_parent"
-                android:layout_height="58dp"
-                android:layout_marginBottom="12dp"
-                android:background="@drawable/royal_setting_card"
-                android:elevation="2dp"
-                android:gravity="center_vertical"
-                android:paddingStart="16dp"
-                android:paddingEnd="16dp"
-                android:text="🎧   Help &amp; Security Policy                                      >"
-                android:textColor="#111111"
-                android:textSize="14sp"
-                android:textStyle="bold" />
+                <ImageView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:background="@drawable/gold_icon_circle"
+                    android:padding="9dp"
+                    android:src="@drawable/ic_vec_send_plane"
+                    android:tint="#1A1200" />
 
-            <TextView
-                android:id="@+id/card_logout_btn"
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Secret Pass &amp; One-Time QR"
+                        android:textColor="#111111"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Generate single-use expiring invite link"
+                        android:textColor="#757575"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="›"
+                    android:textColor="#1A1200"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Row 5: Help & Logout -->
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="54dp"
-                android:background="#FFEBEE"
-                android:elevation="2dp"
-                android:gravity="center"
-                android:text="🚪   Logout from Account"
-                android:textColor="#C62828"
-                android:textSize="15sp"
-                android:textStyle="bold" />
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/card_help_support"
+                    android:layout_width="0dp"
+                    android:layout_height="58dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/royal_setting_card"
+                    android:elevation="2dp"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🎧 Help &amp; Support"
+                        android:textColor="#111111"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/card_logout_btn"
+                    android:layout_width="0dp"
+                    android:layout_height="58dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:background="#FFEBEE"
+                    android:elevation="2dp"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🚪 Logout"
+                        android:textColor="#C62828"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
 
         </LinearLayout>
     </LinearLayout>

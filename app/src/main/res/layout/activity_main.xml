@@ -256,15 +256,15 @@
             <!-- Center Golden Action Orb -->
             <LinearLayout
                 android:id="@+id/fab_new_conversation"
-                android:layout_width="56dp"
-                android:layout_height="56dp"
-                android:background="@drawable/gold_fab_bg"
-                android:elevation="6dp"
+                android:layout_width="58dp"
+                android:layout_height="58dp"
+                android:background="@drawable/gold_icon_circle"
+                android:elevation="8dp"
                 android:gravity="center">
                 <ImageView
                     android:layout_width="26dp"
                     android:layout_height="26dp"
-                    android:src="@drawable/ic_vec_qr"
+                    android:src="@drawable/ic_vec_send_plane"
                     android:tint="#1A1200" />
             </LinearLayout>
 
