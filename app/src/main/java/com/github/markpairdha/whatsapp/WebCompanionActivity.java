@@ -31,36 +31,62 @@ public class WebCompanionActivity extends AppCompatActivity {
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(0xFF0D0D0D);
-        root.setGravity(Gravity.CENTER);
-        root.setPadding(56, 56, 56, 56);
+        root.setBackgroundColor(0xFFFFFDF5);
+        root.setGravity(Gravity.CENTER_HORIZONTAL);
 
-        ImageView logo = new ImageView(this);
-        logo.setImageResource(R.drawable.app_brand_logo);
-        logo.setLayoutParams(new LinearLayout.LayoutParams(220, 220));
-        root.addView(logo);
+        LinearLayout header = new LinearLayout(this);
+        header.setOrientation(LinearLayout.VERTICAL);
+        header.setBackgroundResource(R.drawable.golden_profile_header);
+        header.setGravity(Gravity.CENTER);
+        header.setPadding(40, 48, 40, 44);
 
         TextView title = new TextView(this);
-        title.setText("💻 Hello Messenger Desktop Link");
-        title.setTextColor(0xFFFFC107);
+        title.setText("💻 Desktop Web Companion");
+        title.setTextColor(0xFF1A1200);
         title.setTextSize(23f);
-        title.setGravity(Gravity.CENTER);
         title.setTypeface(null, android.graphics.Typeface.BOLD);
-        title.setPadding(0, 32, 0, 12);
-        root.addView(title);
+        header.addView(title);
+
+        TextView sub = new TextView(this);
+        sub.setText("Encrypted Multi-Device Sync");
+        sub.setTextColor(0xFF3E2723);
+        sub.setTextSize(13f);
+        header.addView(sub);
+        root.addView(header);
+
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setGravity(Gravity.CENTER);
+        card.setBackgroundResource(R.drawable.royal_setting_card);
+        card.setPadding(44, 52, 44, 52);
+        LinearLayout.LayoutParams cLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        cLp.setMargins(36, 48, 36, 36);
+        card.setLayoutParams(cLp);
+
+        LinearLayout ring = new LinearLayout(this);
+        ring.setGravity(Gravity.CENTER);
+        ring.setBackgroundResource(R.drawable.drawer_gold_circle);
+        ring.setPadding(20, 20, 20, 20);
+        ImageView logo = new ImageView(this);
+        logo.setImageResource(R.drawable.app_brand_logo);
+        ring.addView(logo, new LinearLayout.LayoutParams(190, 190));
+        card.addView(ring, new LinearLayout.LayoutParams(230, 230));
 
         sessionStatus = new TextView(this);
         sessionStatus.setText("अपने लैपटॉप या डेस्कटॉप स्क्रीन का QR कोड स्कैन करके बिना फोन नंबर के मल्टी-डिवाइस चैटिंग चालू करें।");
-        sessionStatus.setTextColor(0xFFE0E0E0);
+        sessionStatus.setTextColor(0xFF111111);
         sessionStatus.setTextSize(14f);
         sessionStatus.setGravity(Gravity.CENTER);
-        sessionStatus.setPadding(0, 0, 0, 44);
-        root.addView(sessionStatus);
+        sessionStatus.setPadding(0, 30, 0, 36);
+        card.addView(sessionStatus);
 
         Button scanWebBtn = new Button(this);
         scanWebBtn.setText("📷 Scan Desktop QR Code");
-        scanWebBtn.setBackgroundColor(0xFFFFC107);
-        scanWebBtn.setTextColor(0xFF111111);
+        scanWebBtn.setAllCaps(false);
+        scanWebBtn.setBackgroundResource(R.drawable.btn_emerald_pill);
+        scanWebBtn.setTextColor(0xFF1A1200);
+        scanWebBtn.setTextSize(16f);
+        scanWebBtn.setTypeface(null, android.graphics.Typeface.BOLD);
         scanWebBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 IntentIntegrator integrator = new IntentIntegrator(WebCompanionActivity.this);
@@ -71,8 +97,9 @@ public class WebCompanionActivity extends AppCompatActivity {
                 integrator.initiateScan();
             }
         });
-        root.addView(scanWebBtn);
+        card.addView(scanWebBtn, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 130));
 
+        root.addView(card);
         setContentView(root);
         myUid = SafeSessionHelper.getUid();
     }

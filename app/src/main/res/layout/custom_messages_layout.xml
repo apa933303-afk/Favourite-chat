@@ -1,64 +1,77 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:paddingStart="10dp"
+    android:paddingTop="4dp"
+    android:paddingEnd="10dp"
+    android:paddingBottom="4dp">
 
-   <de.hdodenhof.circleimageview.CircleImageView
-       android:id="@+id/message_profile_image"
-       android:layout_width="40dp"
-       android:layout_height="40dp"
-       android:layout_marginTop="10dp"
-       android:src="@drawable/profile_image"
-       />
+    <de.hdodenhof.circleimageview.CircleImageView
+        android:id="@+id/message_profile_image"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:layout_alignParentStart="true"
+        android:layout_marginTop="4dp"
+        android:src="@drawable/profile_image"
+        app:civ_border_color="#FFB300"
+        app:civ_border_width="1.5dp" />
 
     <TextView
         android:id="@+id/receiver_message_text"
-        android:layout_width = "wrap_content"
-        android:layout_height = "wrap_content"
-        android:layout_alignParentTop = "true"
-        android:layout_marginTop = "10dp"
-        android:layout_marginLeft = "3dp"
-        android:layout_toEndOf = "@+id/message_profile_image"
-        android:background = "@drawable/receiver_messages_layout"
-        android:text = "receiver messages here"
-        android:padding = "10dp"
-        android:textSize = "14sp"
-        android:textStyle = "bold"
-        android:textColor = "@android:color/black"
-        />
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="48dp"
+        android:layout_toEndOf="@id/message_profile_image"
+        android:background="@drawable/receiver_messages_layout"
+        android:elevation="2dp"
+        android:lineSpacingExtra="3dp"
+        android:paddingStart="16dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="12dp"
+        android:text="Receiver message"
+        android:textColor="#111111"
+        android:textSize="15sp" />
 
     <ImageView
-        android:id = "@+id/message_sender_image_view"
-        android:layout_width = "150dp"
-        android:layout_height = "150dp"
-        android:layout_alignParentEnd = "true"
-        android:layout_margin = "5dp"
-        android:scaleType = "centerCrop"
-        />
-
-    <ImageView
-        android:id = "@+id/message_receiver_image_view"
-        android:layout_width = "150dp"
-        android:layout_height = "150dp"
-        android:layout_alignParentStart = "true"
-        android:layout_marginStart = "50dp"
-        android:layout_marginTop = "13dp"
-        android:scaleType = "centerCrop"
-        />
+        android:id="@+id/message_receiver_image_view"
+        android:layout_width="220dp"
+        android:layout_height="220dp"
+        android:layout_marginStart="8dp"
+        android:layout_toEndOf="@id/message_profile_image"
+        android:background="@drawable/royal_setting_card"
+        android:padding="6dp"
+        android:scaleType="centerCrop"
+        android:visibility="gone" />
 
     <TextView
-        android:id = "@+id/sender_message_text"
-        android:layout_width = "wrap_content"
-        android:layout_height = "wrap_content"
-        android:layout_alignParentEnd = "true"
-        android:layout_marginTop = "10dp"
-        android:layout_alignParentTop="@+id/receiver_message_text"
+        android:id="@+id/sender_message_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_marginStart="48dp"
         android:background="@drawable/sender_messages_layout"
-        android:text="sender messages"
-        android:textSize="14sp"
-        android:padding="10dp"
-        android:textStyle="bold"
-        android:textColor="@android:color/black"
-        />
+        android:elevation="2dp"
+        android:lineSpacingExtra="3dp"
+        android:paddingStart="16dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="12dp"
+        android:text="Sender message"
+        android:textColor="#111111"
+        android:textSize="15sp" />
+
+    <ImageView
+        android:id="@+id/message_sender_image_view"
+        android:layout_width="220dp"
+        android:layout_height="220dp"
+        android:layout_alignParentEnd="true"
+        android:background="@drawable/royal_setting_card"
+        android:padding="6dp"
+        android:scaleType="centerCrop"
+        android:visibility="gone" />
+
 </RelativeLayout>

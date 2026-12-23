@@ -41,45 +41,72 @@ public class ShakeConnectActivity extends AppCompatActivity implements SensorEve
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(0xFF0D0D0D);
-        root.setGravity(Gravity.CENTER);
-        root.setPadding(60, 60, 60, 60);
+        root.setBackgroundColor(0xFFFFFDF5);
+        root.setGravity(Gravity.CENTER_HORIZONTAL);
 
-        ImageView logo = new ImageView(this);
-        logo.setImageResource(R.drawable.app_brand_logo);
-        logo.setLayoutParams(new LinearLayout.LayoutParams(240, 240));
-        root.addView(logo);
+        LinearLayout header = new LinearLayout(this);
+        header.setOrientation(LinearLayout.VERTICAL);
+        header.setBackgroundResource(R.drawable.golden_profile_header);
+        header.setGravity(Gravity.CENTER);
+        header.setPadding(40, 48, 40, 44);
 
         TextView title = new TextView(this);
         title.setText("📳 Shake to Connect");
-        title.setTextColor(0xFFFFC107);
-        title.setTextSize(26f);
-        title.setGravity(Gravity.CENTER);
+        title.setTextColor(0xFF1A1200);
+        title.setTextSize(24f);
         title.setTypeface(null, android.graphics.Typeface.BOLD);
-        title.setPadding(0, 36, 0, 12);
-        root.addView(title);
+        header.addView(title);
+
+        TextView sub = new TextView(this);
+        sub.setText("Zero-Number Instant Proximity Pairing");
+        sub.setTextColor(0xFF3E2723);
+        sub.setTextSize(13f);
+        header.addView(sub);
+        root.addView(header);
+
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setGravity(Gravity.CENTER);
+        card.setBackgroundResource(R.drawable.royal_setting_card);
+        card.setPadding(44, 52, 44, 52);
+        LinearLayout.LayoutParams cLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        cLp.setMargins(36, 48, 36, 36);
+        card.setLayoutParams(cLp);
+
+        LinearLayout ring = new LinearLayout(this);
+        ring.setGravity(Gravity.CENTER);
+        ring.setBackgroundResource(R.drawable.drawer_gold_circle);
+        ring.setPadding(20, 20, 20, 20);
+        ImageView logo = new ImageView(this);
+        logo.setImageResource(R.drawable.app_brand_logo);
+        ring.addView(logo, new LinearLayout.LayoutParams(200, 200));
+        card.addView(ring, new LinearLayout.LayoutParams(240, 240));
 
         statusText = new TextView(this);
         statusText.setText("दोनों दोस्त एक साथ अपना फोन Shake (हिलाएं) करें—बिना QR और बिना नंबर के तुरंत जुड़ जाएंगे!");
-        statusText.setTextColor(0xFFE0E0E0);
+        statusText.setTextColor(0xFF111111);
         statusText.setTextSize(15f);
         statusText.setGravity(Gravity.CENTER);
-        statusText.setPadding(0, 0, 0, 48);
-        root.addView(statusText);
+        statusText.setPadding(0, 32, 0, 36);
+        card.addView(statusText);
 
         Button manualBtn = new Button(this);
-        manualBtn.setText("⚡ Simulate Shake Now");
-        manualBtn.setBackgroundColor(0xFFFFC107);
-        manualBtn.setTextColor(0xFF111111);
+        manualBtn.setText("⚡ Shake & Pair Now");
+        manualBtn.setAllCaps(false);
+        manualBtn.setBackgroundResource(R.drawable.btn_emerald_pill);
+        manualBtn.setTextColor(0xFF1A1200);
+        manualBtn.setTextSize(16f);
+        manualBtn.setTypeface(null, android.graphics.Typeface.BOLD);
         manualBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { triggerShakeMatch(); }
         });
-        root.addView(manualBtn);
+        card.addView(manualBtn, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 130));
 
+        root.addView(card);
         setContentView(root);
+
         myUid = SafeSessionHelper.getUid();
         rootRef = FirebaseDatabase.getInstance().getReference();
-
         sensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
         if (sensorManager != null) accelerometer = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
     }
@@ -87,9 +114,7 @@ public class ShakeConnectActivity extends AppCompatActivity implements SensorEve
     @Override
     protected void onResume() {
         super.onResume();
-        if (sensorManager != null && accelerometer != null) {
-            sensorManager.registerListener(this, accelerometer, SensorManager.SENSOR_DELAY_UI);
-        }
+        if (sensorManager != null && accelerometer != null) sensorManager.registerListener(this, accelerometer, SensorManager.SENSOR_DELAY_UI);
     }
 
     @Override
@@ -106,10 +131,7 @@ public class ShakeConnectActivity extends AppCompatActivity implements SensorEve
             double gForce = Math.sqrt(x * x + y * y + z * z) / SensorManager.GRAVITY_EARTH;
             if (gForce > 2.2) {
                 long now = System.currentTimeMillis();
-                if (now - lastShakeTime > 2000) {
-                    lastShakeTime = now;
-                    triggerShakeMatch();
-                }
+                if (now - lastShakeTime > 2000) { lastShakeTime = now; triggerShakeMatch(); }
             }
         }
     }
