@@ -200,6 +200,13 @@ public class ChatActivity extends AppCompatActivity {
                     Messages messages = dataSnapshot.getValue(Messages.class);
                     if (messages != null) {
                         messagesList.add(messages);
+                    int rLimit = getSharedPreferences("FavChatPrefs", MODE_PRIVATE).getInt("rolling_msg_limit", 500);
+                    while (messagesList.size() > rLimit) {
+                        Messages oldest = messagesList.remove(0);
+                        if (oldest != null && oldest.getMessageID() != null) {
+                            RootRef.child("Messages").child(messageSenderID).child(messageReceiverID).child(oldest.getMessageID()).removeValue();
+                        }
+                    }
                         messageAdapter.notifyDataSetChanged();
                         userMessagesList.smoothScrollToPosition(userMessagesList.getAdapter().getItemCount());
                     }
