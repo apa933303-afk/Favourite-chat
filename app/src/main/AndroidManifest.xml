@@ -44,6 +44,8 @@
         <activity android:name="com.github.markpairdha.whatsapp.SavedVaultActivity" android:exported="false" />
         <activity android:name="com.github.markpairdha.whatsapp.ChannelsActivity" android:exported="false" />
         <activity android:name="com.github.markpairdha.whatsapp.ShakeConnectActivity" android:exported="false" />
+        <activity android:name="com.github.markpairdha.whatsapp.CalculatorDecoyActivity" android:exported="false" />
+        <activity android:name="com.github.markpairdha.whatsapp.EncryptedCallActivity" android:exported="false" />
 
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -54,7 +56,5 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
-        <activity android:name="com.github.markpairdha.whatsapp.CalculatorDecoyActivity" android:exported="false" />
-        <activity android:name="com.github.markpairdha.whatsapp.EncryptedCallActivity" android:exported="false" />
     </application>
 </manifest>
