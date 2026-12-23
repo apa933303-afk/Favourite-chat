@@ -79,6 +79,14 @@ public class MainActivity extends AppCompatActivity {
         myTabLayout.setupWithViewPager(myViewPager);
 
         bindAllClicksSafely();
+        View savedVaultCard = findViewById(R.id.pinned_saved_vault_card);
+        if (savedVaultCard != null) {
+            savedVaultCard.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    openScreen(SavedVaultActivity.class, false);
+                }
+            });
+        }
         InAppUpdater.check(this);
     }
 
