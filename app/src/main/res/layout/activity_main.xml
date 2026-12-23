@@ -160,13 +160,13 @@
                     android:layout_width="22dp"
                     android:layout_height="22dp"
                     android:src="@drawable/ic_vec_chat"
-                    android:tint="#00A884" />
+                    android:tint="#FFC107" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="Chats"
-                    android:textColor="#00A884"
+                    android:textColor="#FFC107"
                     android:textSize="11sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -267,7 +267,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:text="Hello Messenger"
-                android:textColor="#00A884"
+                android:textColor="#FFC107"
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
@@ -293,7 +293,7 @@
                 <TextView android:id="@+id/drawer_friends" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:paddingStart="14dp" android:text="🔍   Find People" android:textColor="#E9EDEF" android:textSize="15sp" android:textStyle="bold" />
                 <TextView android:id="@+id/drawer_group" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:paddingStart="14dp" android:text="👥   New Encrypted Group" android:textColor="#E9EDEF" android:textSize="15sp" android:textStyle="bold" />
                 <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="6dp" android:layout_marginBottom="6dp" android:background="#222E35" />
-                <TextView android:id="@+id/drawer_recovery" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:paddingStart="14dp" android:text="🔑   12-Word Recovery Key" android:textColor="#00A884" android:textSize="15sp" android:textStyle="bold" />
+                <TextView android:id="@+id/drawer_recovery" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:paddingStart="14dp" android:text="🔑   12-Word Recovery Key" android:textColor="#FFC107" android:textSize="15sp" android:textStyle="bold" />
                 <TextView android:id="@+id/drawer_applock" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:paddingStart="14dp" android:text="🛡️   Vault &amp; Panic PIN" android:textColor="#E9EDEF" android:textSize="15sp" />
                 <TextView android:id="@+id/drawer_storage" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:paddingStart="14dp" android:text="⏱   Storage &amp; Chat Limit" android:textColor="#E9EDEF" android:textSize="15sp" />
                 <TextView android:id="@+id/drawer_settings" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:paddingStart="14dp" android:text="⚙️   Settings &amp; Profile" android:textColor="#E9EDEF" android:textSize="15sp" />
