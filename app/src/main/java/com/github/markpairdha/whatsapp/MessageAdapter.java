@@ -130,8 +130,7 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
                                         android.widget.EditText inp = act.findViewById(R.id.input_message);
                                         if (inp != null) {
                                             String shortQuote = cur.length() > 28 ? cur.substring(0, 28) + "..." : cur;
-                                            inp.setText("↩️ "" + shortQuote + ""
-➔ ");
+                                            inp.setText("↩️ "" + shortQuote + "\"\n➔ ");
                                             inp.setSelection(inp.getText().length());
                                         }
                                     } else {
@@ -203,8 +202,7 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
                                         android.widget.EditText inp = act.findViewById(R.id.input_message);
                                         if (inp != null) {
                                             String shortQuote = cur.length() > 28 ? cur.substring(0, 28) + "..." : cur;
-                                            inp.setText("↩️ "" + shortQuote + ""
-➔ ");
+                                            inp.setText("↩️ "" + shortQuote + "\"\n➔ ");
                                             inp.setSelection(inp.getText().length());
                                         }
                                     } else {

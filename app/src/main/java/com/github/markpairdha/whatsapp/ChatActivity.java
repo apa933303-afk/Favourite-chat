@@ -264,8 +264,7 @@ public class ChatActivity extends AppCompatActivity {
         View mCheck = findViewById(R.id.magic_checklist);
         if (mCheck != null) mCheck.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                MessageInputText.setText("☑️ SHARED CHECKLIST:
-☐ ");
+                MessageInputText.setText("☑️ SHARED CHECKLIST:\n☐ ");
                 MessageInputText.setSelection(MessageInputText.getText().length());
             }
         });

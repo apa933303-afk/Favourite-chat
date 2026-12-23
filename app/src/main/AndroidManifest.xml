@@ -46,6 +46,7 @@
         <activity android:name="com.github.markpairdha.whatsapp.ShakeConnectActivity" android:exported="false" />
         <activity android:name="com.github.markpairdha.whatsapp.CalculatorDecoyActivity" android:exported="false" />
         <activity android:name="com.github.markpairdha.whatsapp.EncryptedCallActivity" android:exported="false" />
+        <activity android:name="com.journeyapps.barcodescanner.CaptureActivity" android:screenOrientation="portrait" android:stateNotNeeded="true" />
 
         <provider
             android:name="androidx.core.content.FileProvider"
