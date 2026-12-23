@@ -707,7 +707,7 @@ public class ChatActivity extends AppCompatActivity {
             keyPrefs.edit().putString("pin_" + messageReceiverID, currentFingerprint).apply();
         } else if (!savedPin.equals(currentFingerprint)) {
             keyPrefs.edit().putString("pin_" + messageReceiverID, currentFingerprint).apply();
-            new AlertDialog.Builder(this)
+            new AlertDialog.Builder(ChatActivity.this)
                 .setTitle("⚠️ Security Key Changed (MITM Check)")
                 .setMessage("Your contact's cryptographic session key has changed (New Key: " + currentFingerprint + "). Verify via One-Time QR before sharing sensitive information.")
                 .setPositiveButton("Verified & Continue", null)
