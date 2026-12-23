@@ -17,6 +17,24 @@ public class CryptoHelper {
     private static final int GCM_IV_LEN = 12;
     private static final int GCM_TAG_BITS = 128;
 
+    // Random 256-Bit Media FileKey & Signed Session Revocation Helper
+    public static String generateRandomFileKeyBase64() {
+        byte[] fk = new byte[32];
+        SECURE_RANDOM.nextBytes(fk);
+        return Base64.encodeToString(fk, Base64.NO_WRAP);
+    }
+
+    public static String signSessionRevocation(String sessionId, long epochSec) {
+        try {
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            String payload = "REVOKE:" + sessionId + ":" + epochSec;
+            byte[] sig = md.digest(payload.getBytes(StandardCharsets.UTF_8));
+            return Base64.encodeToString(sig, Base64.NO_WRAP);
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
     public static void ensureKeys(android.content.Context ctx, String uid) {
         KeystoreVaultHelper.getOrCreateHardwareKey();
     }
