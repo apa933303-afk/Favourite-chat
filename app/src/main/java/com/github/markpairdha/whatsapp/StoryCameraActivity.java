@@ -460,33 +460,21 @@ public class StoryCameraActivity extends AppCompatActivity {
     }
 
     private void showCaptionAndPublishDialog(final Bitmap bmp) {
-        LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(48, 24, 48, 10);
+        if (bmp == null) return;
+        try {
+            java.io.File outFile = new java.io.File(getCacheDir(), "studio_draft_" + System.currentTimeMillis() + ".jpg");
+            java.io.FileOutputStream fos = new java.io.FileOutputStream(outFile);
+            bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 90, fos);
+            fos.close();
 
-        final EditText capEt = new EditText(this);
-        capEt.setHint("Write caption, Shayari or #hashtag...");
-        box.addView(capEt);
-
-        new AlertDialog.Builder(this)
-            .setTitle("✨ Publish (" + storyDurationSec + "s • " + (isContactsOnly ? "Contacts Only" : "Public") + ")")
-            .setView(box)
-            .setPositiveButton("👑 Post 24h Story", new DialogInterface.OnClickListener() {
-                @Override public void onClick(DialogInterface d, int w) {
-                    publishStoryOrPost(bmp, capEt.getText().toString().trim(), "story");
-                }
-            })
-            .setNeutralButton("🎬 Post to Reels Feed", new DialogInterface.OnClickListener() {
-                @Override public void onClick(DialogInterface d, int w) {
-                    publishStoryOrPost(bmp, capEt.getText().toString().trim(), "post");
-                }
-            })
-            .setNegativeButton("Retake", new DialogInterface.OnClickListener() {
-                @Override public void onClick(DialogInterface d, int w) {
-                    ensurePermissionAndOpen();
-                }
-            })
-            .show();
+            Intent ed = new Intent(StoryCameraActivity.this, StoryEditorActivity.class);
+            ed.putExtra("image_path", outFile.getAbsolutePath());
+            ed.putExtra("duration_sec", storyDurationSec);
+            startActivity(ed);
+            finish();
+        } catch (Exception e) {
+            Toast.makeText(this, "Opening Studio...", Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void publishStoryOrPost(Bitmap bmp, String caption, String targetType) {

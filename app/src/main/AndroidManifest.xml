@@ -75,5 +75,6 @@
             <activity android:name="com.github.markpairdha.whatsapp.StoryCameraActivity" android:exported="false" />
             <activity android:name="com.github.markpairdha.whatsapp.StoriesFeedActivity" android:exported="false" />
             <activity android:name="com.github.markpairdha.whatsapp.ProfileReelsActivity" android:exported="false" />
+            <activity android:name="com.github.markpairdha.whatsapp.StoryEditorActivity" android:exported="false" />
     </application>
 </manifest>
