@@ -45,6 +45,22 @@ public class CryptoHelper {
         }
     }
 
+    private static byte[] padToBlockSize(byte[] raw, int blockSize) {
+        int padLen = blockSize - (raw.length % blockSize);
+        if (padLen == 0) padLen = blockSize;
+        byte[] out = new byte[raw.length + padLen];
+        System.arraycopy(raw, 0, out, 0, raw.length);
+        Arrays.fill(out, raw.length, out.length, (byte) padLen);
+        return out;
+    }
+
+    private static byte[] unpadBlock(byte[] padded) {
+        if (padded == null || padded.length == 0) return new byte[0];
+        int padLen = padded[padded.length - 1] & 0xFF;
+        if (padLen <= 0 || padLen > padded.length) return padded;
+        return Arrays.copyOfRange(padded, 0, padded.length - padLen);
+    }
+
     public static String encrypt(String plainText, String uid1, String uid2) {
         if (plainText == null) return "";
         try {
@@ -56,7 +72,8 @@ public class CryptoHelper {
             SecretKeySpec key = deriveEphemeralKey(uid1, uid2, salt);
             Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
             cipher.init(Cipher.ENCRYPT_MODE, key, new GCMParameterSpec(GCM_TAG_BITS, iv));
-            byte[] cipherBytes = cipher.doFinal(plainText.getBytes(StandardCharsets.UTF_8));
+            byte[] paddedPlain = padToBlockSize(plainText.getBytes(StandardCharsets.UTF_8), 256);
+            byte[] cipherBytes = cipher.doFinal(paddedPlain);
 
             byte[] packet = new byte[salt.length + iv.length + cipherBytes.length];
             System.arraycopy(salt, 0, packet, 0, salt.length);
@@ -83,7 +100,8 @@ public class CryptoHelper {
             SecretKeySpec key = deriveEphemeralKey(uid1, uid2, salt);
             Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
             cipher.init(Cipher.DECRYPT_MODE, key, new GCMParameterSpec(GCM_TAG_BITS, iv));
-            byte[] plainBytes = cipher.doFinal(cipherBytes);
+            byte[] paddedOut = cipher.doFinal(cipherBytes);
+            byte[] plainBytes = unpadBlock(paddedOut);
             return new String(plainBytes, StandardCharsets.UTF_8);
         } catch (Exception e) {
             return "[Decryption Failed • Key Rotated]";
