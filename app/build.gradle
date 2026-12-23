@@ -6,7 +6,7 @@ android {
     
     defaultConfig {
         multiDexEnabled true
-        applicationId "com.hellomessenger.india"
+        applicationId "com.favouritechat.messenger"
         minSdkVersion 19
         targetSdkVersion 33
         versionCode 1
