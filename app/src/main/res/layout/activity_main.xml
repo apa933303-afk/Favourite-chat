@@ -767,7 +767,7 @@
                         android:layout_height="38dp"
                         android:background="@drawable/drawer_gold_circle"
                         android:padding="9dp"
-                        android:src="@drawable/ic_vec_status"
+                        android:src="@drawable/ic_hdr_video"
                         android:tint="#1A1200" />
 
                     <LinearLayout
