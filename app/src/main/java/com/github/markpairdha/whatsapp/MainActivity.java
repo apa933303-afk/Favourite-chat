@@ -158,7 +158,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void bindAllClicksSafely() {
-        int[] qrIds = {R.id.drawer_qr, R.id.chip_qr, R.id.dock_qr, R.id.fab_new_conversation};
+        int[] qrIds = {R.id.drawer_qr, R.id.chip_qr, R.id.fab_new_conversation};
         for (int id : qrIds) {
             View v = findViewById(id);
             if (v != null) {
@@ -171,7 +171,7 @@ public class MainActivity extends AppCompatActivity {
             }
         }
 
-        int[] friendIds = {R.id.drawer_friends, R.id.chip_friends};
+        int[] friendIds = {R.id.drawer_friends, R.id.chip_friends, R.id.dock_qr};
         for (int id : friendIds) {
             View v = findViewById(id);
             if (v != null) {
@@ -242,7 +242,11 @@ public class MainActivity extends AppCompatActivity {
 
         View cAll = findViewById(R.id.chip_all);
         if (cAll != null) cAll.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { myViewPager.setCurrentItem(0); }
+            @Override public void onClick(View v) {
+                myViewPager.setCurrentItem(0);
+                TextView rHeader = findViewById(R.id.recent_chats_header);
+                if (rHeader != null) rHeader.setText("🔥 Recent Chats");
+            }
         });
         View dChats = findViewById(R.id.dock_chats);
         if (dChats != null) dChats.setOnClickListener(new View.OnClickListener() {
@@ -250,7 +254,11 @@ public class MainActivity extends AppCompatActivity {
         });
         View cGrp = findViewById(R.id.chip_groups);
         if (cGrp != null) cGrp.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { myViewPager.setCurrentItem(1); }
+            @Override public void onClick(View v) {
+                myViewPager.setCurrentItem(1);
+                TextView rHeader = findViewById(R.id.recent_chats_header);
+                if (rHeader != null) rHeader.setText("👥 Encrypted Groups (Tap + or Drawer to Create)");
+            }
         });
 
         View thm = findViewById(R.id.drawer_theme);

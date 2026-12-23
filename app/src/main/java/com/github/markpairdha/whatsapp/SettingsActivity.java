@@ -99,7 +99,7 @@ public class SettingsActivity extends AppCompatActivity {
         });
         findViewById(R.id.card_help_support).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                Toast.makeText(SettingsActivity.this, "Hello Messenger: 100% Free, Zero-Knowledge Encrypted", Toast.LENGTH_LONG).show();
+                new androidx.appcompat.app.AlertDialog.Builder(SettingsActivity.this).setTitle("Hello Messenger • Security & Help").setMessage("• Zero-Knowledge Per-Message Dynamic Encryption\n• One-Time Secret QR & Expiring Invite Links\n• 12-Word Secret Recovery Key\n• Shake to Connect & Panic Wipe PIN\n• Made in India 🇮🇳").setPositiveButton("Got It", null).show();
             }
         });
         findViewById(R.id.card_logout_btn).setOnClickListener(new View.OnClickListener() {

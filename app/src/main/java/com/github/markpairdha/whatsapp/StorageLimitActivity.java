@@ -2,11 +2,10 @@ package com.github.markpairdha.whatsapp;
 
 import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.text.TextUtils;
 import android.view.View;
-import android.view.WindowManager;
 import android.widget.Button;
-import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -15,62 +14,78 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class StorageLimitActivity extends AppCompatActivity {
 
-    private RadioGroup radioGroup;
-    private EditText customInput;
-    private TextView currentLabel;
-    private Button saveBtn;
-    private SharedPreferences prefs;
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_storage_limit);
 
-        prefs = getSharedPreferences("FavChatPrefs", MODE_PRIVATE);
-        radioGroup = findViewById(R.id.limit_radio_group);
-        customInput = findViewById(R.id.custom_limit_input);
-        currentLabel = findViewById(R.id.current_limit_label);
-        saveBtn = findViewById(R.id.btn_save_limit);
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(0xFFFFFDF5);
+        root.setPadding(48, 60, 48, 48);
 
-        int savedLimit = prefs.getInt("chat_msg_limit", 0);
-        updateLabel(savedLimit);
+        TextView title = new TextView(this);
+        title.setText("⏱ Storage & Auto-Clean Limit");
+        title.setTextColor(0xFF1A1200);
+        title.setTextSize(22f);
+        title.setTypeface(null, android.graphics.Typeface.BOLD);
+        root.addView(title);
 
-        if (savedLimit == 0) radioGroup.check(R.id.rb_no_limit);
-        else if (savedLimit == 5000) radioGroup.check(R.id.rb_5000);
-        else if (savedLimit == 1000) radioGroup.check(R.id.rb_1000);
-        else if (savedLimit == 500) radioGroup.check(R.id.rb_500);
-        else if (savedLimit == 100) radioGroup.check(R.id.rb_100);
-        else {
-            radioGroup.check(R.id.rb_custom);
-            customInput.setText(String.valueOf(savedLimit));
+        TextView sub = new TextView(this);
+        sub.setText("Choose how many recent messages to keep per chat before auto-cleaning:");
+        sub.setTextColor(0xFF5D4037);
+        sub.setTextSize(14f);
+        sub.setPadding(0, 12, 0, 32);
+        root.addView(sub);
+
+        final SharedPreferences prefs = getSharedPreferences("FavChatPrefs", MODE_PRIVATE);
+        int currentLimit = prefs.getInt("chat_msg_limit", 50);
+
+        final RadioGroup rg = new RadioGroup(this);
+        int[] limits = {20, 50, 100, 500};
+        String[] labels = {
+            "Ultra Private — Keep last 20 messages",
+            "Balanced (Recommended) — Keep last 50 messages",
+            "Standard — Keep last 100 messages",
+            "Archive Mode — Keep last 500 messages"
+        };
+
+        for (int i = 0; i < limits.length; i++) {
+            RadioButton rb = new RadioButton(this);
+            rb.setId(limits[i]);
+            rb.setText(labels[i]);
+            rb.setTextColor(0xFF111111);
+            rb.setTextSize(15f);
+            rb.setPadding(24, 28, 24, 28);
+            rb.setBackgroundResource(R.drawable.royal_setting_card);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            lp.setMargins(0, 0, 0, 18);
+            rb.setLayoutParams(lp);
+            if (limits[i] == currentLimit) rb.setChecked(true);
+            rg.addView(rb);
         }
+        root.addView(rg);
 
+        Button saveBtn = new Button(this);
+        saveBtn.setText("Save Chat Limit");
+        saveBtn.setBackgroundResource(R.drawable.btn_emerald_pill);
+        saveBtn.setTextColor(0xFF1A1200);
+        saveBtn.setTypeface(null, android.graphics.Typeface.BOLD);
+        LinearLayout.LayoutParams bLp = new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, 130);
+        bLp.setMargins(0, 28, 0, 0);
+        saveBtn.setLayoutParams(bLp);
         saveBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                int id = radioGroup.getCheckedRadioButtonId();
-                int limit = 0;
-                if (id == R.id.rb_5000) limit = 5000;
-                else if (id == R.id.rb_1000) limit = 1000;
-                else if (id == R.id.rb_500) limit = 500;
-                else if (id == R.id.rb_100) limit = 100;
-                else if (id == R.id.rb_custom) {
-                    String val = customInput.getText().toString().trim();
-                    if (TextUtils.isEmpty(val) || Integer.parseInt(val) <= 0) {
-                        Toast.makeText(StorageLimitActivity.this, "कृपया 1 या उससे बड़ी संख्या डालें", Toast.LENGTH_SHORT).show();
-                        return;
-                    }
-                    limit = Integer.parseInt(val);
+            @Override public void onClick(View v) {
+                int sel = rg.getCheckedRadioButtonId();
+                if (sel > 0) {
+                    prefs.edit().putInt("chat_msg_limit", sel).apply();
+                    Toast.makeText(StorageLimitActivity.this, "✅ Chat limit set to " + sel + " messages!", Toast.LENGTH_SHORT).show();
+                    finish();
                 }
-                prefs.edit().putInt("chat_msg_limit", limit).apply();
-                updateLabel(limit);
-                Toast.makeText(StorageLimitActivity.this, "Chat Limit Saved!", Toast.LENGTH_SHORT).show();
-                finish();
             }
         });
-    }
-
-    private void updateLabel(int limit) {
-        currentLabel.setText(limit == 0 ? "Current Limit: No Limit" : "Current Limit: " + limit + " मैसेज");
+        root.addView(saveBtn);
+        setContentView(root);
     }
 }

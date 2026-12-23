@@ -1,8 +1,8 @@
 package com.github.markpairdha.whatsapp;
 
-import android.graphics.Color;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
@@ -44,24 +44,32 @@ public class SavedVaultActivity extends AppCompatActivity {
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(0xFF0D0D0D);
-        root.setPadding(40, 50, 40, 40);
+        root.setBackgroundColor(0xFFFFFDF5);
+
+        LinearLayout header = new LinearLayout(this);
+        header.setOrientation(LinearLayout.VERTICAL);
+        header.setBackgroundResource(R.drawable.golden_profile_header);
+        header.setPadding(44, 44, 44, 40);
 
         TextView title = new TextView(this);
-        title.setText("🔐 Saved Vault • Personal Cloud");
-        title.setTextColor(0xFFFFC107);
+        title.setText("👑 Saved Vault • Personal Cloud");
+        title.setTextColor(0xFF1A1200);
         title.setTextSize(22f);
         title.setTypeface(null, android.graphics.Typeface.BOLD);
-        root.addView(title);
+        header.addView(title);
 
         TextView sub = new TextView(this);
-        sub.setText("AES-256 Encrypted Private Locker (Tap any note to delete)");
-        sub.setTextColor(0xFFBDBDBD);
+        sub.setText("AES-256 Encrypted Private Locker • Tap any card to delete");
+        sub.setTextColor(0xFF3E2723);
         sub.setTextSize(12f);
-        sub.setPadding(0, 8, 0, 24);
-        root.addView(sub);
+        header.addView(sub);
+        root.addView(header);
 
         ListView listView = new ListView(this);
+        listView.setDivider(null);
+        listView.setDividerHeight(16);
+        listView.setPadding(32, 24, 32, 16);
+        listView.setClipToPadding(false);
         LinearLayout.LayoutParams listLp = new LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f);
         listView.setLayoutParams(listLp);
@@ -70,13 +78,24 @@ public class SavedVaultActivity extends AppCompatActivity {
             @NonNull
             @Override
             public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
-                View v = super.getView(position, convertView, parent);
-                TextView tv = v.findViewById(android.R.id.text1);
-                tv.setTextColor(Color.WHITE);
+                LinearLayout card = new LinearLayout(SavedVaultActivity.this);
+                card.setOrientation(LinearLayout.HORIZONTAL);
+                card.setGravity(Gravity.CENTER_VERTICAL);
+                card.setBackgroundResource(R.drawable.royal_setting_card);
+                card.setPadding(30, 26, 30, 26);
+
+                TextView tv = new TextView(SavedVaultActivity.this);
+                tv.setText(notesList.get(position));
+                tv.setTextColor(0xFF111111);
                 tv.setTextSize(15f);
-                tv.setBackgroundColor(0xFF1A1A1A);
-                tv.setPadding(28, 24, 28, 24);
-                return v;
+                card.addView(tv, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+
+                TextView del = new TextView(SavedVaultActivity.this);
+                del.setText("🗑️");
+                del.setTextSize(16f);
+                card.addView(del);
+
+                return card;
             }
         };
         listView.setAdapter(adapter);
@@ -84,29 +103,31 @@ public class SavedVaultActivity extends AppCompatActivity {
 
         LinearLayout inputBar = new LinearLayout(this);
         inputBar.setOrientation(LinearLayout.HORIZONTAL);
-        inputBar.setPadding(0, 20, 0, 0);
+        inputBar.setPadding(28, 16, 28, 28);
 
         final EditText noteInput = new EditText(this);
         noteInput.setHint("Write encrypted note to self...");
-        noteInput.setTextColor(0xFFFFFFFF);
-        noteInput.setHintTextColor(0xFF9E9E9E);
-        noteInput.setBackgroundColor(0xFF1F1F1F);
-        noteInput.setPadding(30, 24, 30, 24);
+        noteInput.setTextColor(0xFF111111);
+        noteInput.setHintTextColor(0xFF8D6E63);
+        noteInput.setBackgroundResource(R.drawable.tg_search_pill);
+        noteInput.setPadding(32, 24, 32, 24);
         LinearLayout.LayoutParams etLp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        etLp.setMargins(0, 0, 16, 0);
         noteInput.setLayoutParams(etLp);
         inputBar.addView(noteInput);
 
         Button saveBtn = new Button(this);
         saveBtn.setText("Save");
-        saveBtn.setBackgroundColor(0xFFFFC107);
-        saveBtn.setTextColor(0xFF111111);
+        saveBtn.setBackgroundResource(R.drawable.btn_emerald_pill);
+        saveBtn.setTextColor(0xFF1A1200);
+        saveBtn.setTypeface(null, android.graphics.Typeface.BOLD);
         inputBar.addView(saveBtn);
 
         root.addView(inputBar);
         setContentView(root);
 
-        if (FirebaseAuth.getInstance().getCurrentUser() == null) return;
         uid = (FirebaseAuth.getInstance().getCurrentUser() != null ? FirebaseAuth.getInstance().getCurrentUser().getUid() : "");
+        if (uid.isEmpty()) return;
         vaultRef = FirebaseDatabase.getInstance().getReference().child("SavedVault").child(uid);
 
         saveBtn.setOnClickListener(new View.OnClickListener() {
@@ -120,7 +141,7 @@ public class SavedVaultActivity extends AppCompatActivity {
                 m.put("time", time);
                 vaultRef.push().setValue(m);
                 noteInput.setText("");
-                Toast.makeText(SavedVaultActivity.this, "Encrypted & Saved!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(SavedVaultActivity.this, "🔒 Encrypted & Saved!", Toast.LENGTH_SHORT).show();
             }
         });
 
