@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="tg_bottom_dock" type="id" />
+    <item name="tg_chips_scroll" type="id" />
+    <item name="pinned_saved_vault_card" type="id" />
+    <item name="drawer_find_friends" type="id" />
+    <item name="drawer_shake_connect" type="id" />
+    <item name="drawer_ghost_switch" type="id" />
+    <item name="drawer_channels" type="id" />
+    <item name="tab_pill_stories" type="id" />
+    <item name="tab_pill_channels" type="id" />
+    <item name="magic_split" type="id" />
+    <item name="magic_walkie" type="id" />
+    <item name="magic_ink" type="id" />
+    <item name="magic_timer" type="id" />
+    <item name="magic_checklist" type="id" />
+    <item name="magic_ai" type="id" />
+    <item name="chat_translate_bar" type="id" />
+</resources>
