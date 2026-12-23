@@ -2,7 +2,7 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#111111"
+    android:background="#FFD54F"
     android:padding="24dp">
 
     <LinearLayout
@@ -13,28 +13,28 @@
         android:orientation="vertical">
 
         <ImageView
-            android:layout_width="108dp"
-            android:layout_height="108dp"
-            android:src="@drawable/ic_launcher_foreground" />
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:src="@drawable/ic_gold_shield" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:fontFamily="serif"
-            android:textStyle="bold|italic"
             android:text="Hello Messenger"
-            android:textColor="#FFFFFF"
-            android:textSize="28sp"
-            android:textStyle="bold" />
+            android:textColor="#1A1200"
+            android:textSize="32sp"
+            android:textStyle="bold|italic" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:text="Private • Zero-Knowledge • Self-Destruct"
-            android:textColor="#FFD54F"
-            android:textSize="13sp" />
+            android:text="Chat Secure. Stay Private."
+            android:textColor="#3E2723"
+            android:textSize="14sp"
+            android:textStyle="bold" />
     </LinearLayout>
 
     <TextView
@@ -44,7 +44,7 @@
         android:layout_centerHorizontal="true"
         android:layout_marginBottom="18dp"
         android:text="🇮🇳 Made in India • End-to-End Encrypted"
-        android:textColor="#FFC107"
+        android:textColor="#1A1200"
         android:textSize="14sp"
         android:textStyle="bold" />
 
