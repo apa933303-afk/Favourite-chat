@@ -116,7 +116,7 @@ public class ChatActivity extends AppCompatActivity
                     "⏱ Set Disappearing Timer (1s-24h)",
                     isInvisibleInk ? "✨ Turn OFF Invisible Ink" : "✨ Turn ON Invisible Ink (Apple Style)",
                     isVanishMode ? "👻 Turn OFF Vanish Mode" : "👻 Turn ON Vanish Mode (Messenger Style)",
-                    "🎭 SimpleX Incognito Name (This Chat Only)"
+                    "🎭 Hello Incognito Alias (This Chat Only)"
                 };
                 new AlertDialog.Builder(ChatActivity.this)
                     .setTitle("Secret Chat Controls")
@@ -142,7 +142,7 @@ public class ChatActivity extends AppCompatActivity
                                 aliasInput.setHint("Eg. Shadow_IN (Leave empty for Real Name)");
                                 aliasInput.setText(chatIncognitoAlias);
                                 new AlertDialog.Builder(ChatActivity.this)
-                                    .setTitle("SimpleX Per-Chat Incognito Name")
+                                    .setTitle("Hello Messenger • Per-Chat Alias")
                                     .setView(aliasInput)
                                     .setPositiveButton("Apply", new DialogInterface.OnClickListener() {
                                         @Override public void onClick(DialogInterface di, int whichBtn) {
