@@ -79,6 +79,20 @@ public class MainActivity extends AppCompatActivity {
         myTabLayout.setupWithViewPager(myViewPager);
 
         bindAllClicksSafely();
+        View instantLockBtn = findViewById(R.id.btn_header_instant_lock);
+        if (instantLockBtn != null) {
+            instantLockBtn.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    boolean hasPin = getSharedPreferences("FavChatPrefs", MODE_PRIVATE).getBoolean("app_lock_enabled", false);
+                    if (hasPin) {
+                        startActivity(new Intent(MainActivity.this, AppLockActivity.class));
+                        finish();
+                    } else {
+                        openScreen(AppLockActivity.class, true);
+                    }
+                }
+            });
+        }
         EditText searchInput = findViewById(R.id.tg_search_bar);
         ViewPager pagerRoot = findViewById(R.id.main_tabs_pager);
         LiveSearchHelper.attach(searchInput, pagerRoot);

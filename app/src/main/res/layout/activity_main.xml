@@ -19,27 +19,46 @@
             android:background="@drawable/golden_profile_header"
             app:title="">
 
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
                 android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:paddingEnd="14dp">
 
-                <ImageView
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
-                    android:src="@drawable/app_brand_logo" />
-
-                <TextView
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:fontFamily="serif"
-                    android:text="Hello Messenger"
-                    android:textColor="#1A1200"
-                    android:textSize="22sp"
-                    android:textStyle="bold|italic" />
-            </LinearLayout>
+                    android:layout_centerVertical="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:src="@drawable/app_brand_logo" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:fontFamily="serif"
+                        android:text="Hello Messenger"
+                        android:textColor="#1A1200"
+                        android:textSize="22sp"
+                        android:textStyle="bold|italic" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/btn_header_instant_lock"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:background="@drawable/drawer_gold_circle"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_vec_shield"
+                    android:tint="#1A1200" />
+            </RelativeLayout>
         </androidx.appcompat.widget.Toolbar>
 
         <EditText
