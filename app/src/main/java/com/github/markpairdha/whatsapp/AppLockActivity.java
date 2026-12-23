@@ -1,7 +1,5 @@
 package com.github.markpairdha.whatsapp;
-import android.view.WindowManager;
 
-import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -13,23 +11,20 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.biometric.BiometricManager;
 import androidx.biometric.BiometricPrompt;
 import androidx.core.content.ContextCompat;
 
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
 import java.util.concurrent.Executor;
 
 public class AppLockActivity extends AppCompatActivity {
 
-    private EditText mainPinInput, panicPinInput;
-    private Button actionBtn, disableBtn;
-    private TextView titleText, subtitleText;
+    private EditText pinInput, panicInput;
+    private TextView titleText;
+    private Button unlockBtn, bioBtn, disableBtn;
     private SharedPreferences prefs;
-    private boolean isSetupMode = false;
+    private boolean isUnlockMode = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,112 +32,108 @@ public class AppLockActivity extends AppCompatActivity {
         setContentView(R.layout.activity_app_lock);
 
         prefs = getSharedPreferences("FavChatPrefs", MODE_PRIVATE);
-        isSetupMode = getIntent().getBooleanExtra("setup_mode", false);
+        isUnlockMode = getIntent().getBooleanExtra("unlock_mode", false);
 
-        mainPinInput = findViewById(R.id.pin_input_main);
-        panicPinInput = findViewById(R.id.pin_input_panic);
-        actionBtn = findViewById(R.id.btn_unlock_or_save);
-        disableBtn = findViewById(R.id.btn_disable_lock);
         titleText = findViewById(R.id.lock_title_text);
-        subtitleText = findViewById(R.id.lock_subtitle_text);
+        pinInput = findViewById(R.id.input_vault_pin);
+        panicInput = findViewById(R.id.input_panic_pin);
+        unlockBtn = findViewById(R.id.btn_unlock_vault);
+        bioBtn = findViewById(R.id.btn_biometric_unlock);
+        disableBtn = findViewById(R.id.btn_disable_lock);
 
-        if (isSetupMode) {
-            titleText.setText("Setup Vault, Fingerprint & Panic PIN");
-            subtitleText.setText("1st: Real PIN (Fingerprint auto-enabled) | 2nd: Panic Wipe PIN");
-            mainPinInput.setHint("Real 4-Digit PIN");
-            panicPinInput.setVisibility(View.VISIBLE);
-            actionBtn.setText("Save Security Settings");
-            if (prefs.getBoolean("app_lock_enabled", false)) {
-                disableBtn.setVisibility(View.VISIBLE);
-            }
+        final String savedPin = prefs.getString("vault_pin", "");
+
+        if (isUnlockMode && !savedPin.isEmpty()) {
+            titleText.setText("🔒 Enter Vault PIN to Unlock");
+            panicInput.setVisibility(View.GONE);
+            disableBtn.setVisibility(View.GONE);
+            unlockBtn.setText("Unlock Hello Messenger");
         } else {
-            triggerBiometricFingerprint();
+            titleText.setText("🛡️ Set Vault PIN & Panic Wipe Code");
+            unlockBtn.setText("Save & Enable Vault Lock");
         }
+
+        unlockBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String entered = pinInput.getText().toString().trim();
+                if (entered.length() < 4) {
+                    Toast.makeText(AppLockActivity.this, "Enter at least 4 digits", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                if (isUnlockMode && !savedPin.isEmpty()) {
+                    String panicPin = prefs.getString("panic_pin", "");
+                    if (!panicPin.isEmpty() && entered.equals(panicPin)) {
+                        String uid = SafeSessionHelper.getUid();
+                        if (!uid.isEmpty()) {
+                            FirebaseDatabase.getInstance().getReference().child("Messages").child(uid).removeValue();
+                            FirebaseDatabase.getInstance().getReference().child("SavedVault").child(uid).removeValue();
+                        }
+                        prefs.edit().clear().apply();
+                        Toast.makeText(AppLockActivity.this, "🔥 PANIC WIPE EXECUTED!", Toast.LENGTH_LONG).show();
+                        finishAffinity();
+                        return;
+                    }
+                    if (entered.equals(savedPin)) {
+                        HapticHelper.success(AppLockActivity.this);
+                        finish();
+                    } else {
+                        Toast.makeText(AppLockActivity.this, "❌ Wrong Vault PIN!", Toast.LENGTH_SHORT).show();
+                    }
+                } else {
+                    String panic = panicInput.getText().toString().trim();
+                    prefs.edit().putString("vault_pin", entered).putString("panic_pin", panic).apply();
+                    HapticHelper.success(AppLockActivity.this);
+                    Toast.makeText(AppLockActivity.this, "✅ Royal Vault Lock Enabled!", Toast.LENGTH_SHORT).show();
+                    finish();
+                }
+            }
+        });
+
+        bioBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                launchBiometric();
+            }
+        });
 
         disableBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                prefs.edit().putBoolean("app_lock_enabled", false).remove("real_pin").remove("panic_pin").apply();
-                Toast.makeText(AppLockActivity.this, "App Lock Disabled", Toast.LENGTH_SHORT).show();
+                prefs.edit().remove("vault_pin").remove("panic_pin").apply();
+                Toast.makeText(AppLockActivity.this, "Vault Lock Disabled", Toast.LENGTH_SHORT).show();
                 finish();
             }
         });
 
-        actionBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                String entered = mainPinInput.getText().toString().trim();
-                if (entered.length() != 4) {
-                    Toast.makeText(AppLockActivity.this, "कृपया 4 अंकों का PIN डालें", Toast.LENGTH_SHORT).show();
-                    return;
-                }
-
-                if (isSetupMode) {
-                    String panic = panicPinInput.getText().toString().trim();
-                    if (!TextUtils.isEmpty(panic) && (panic.length() != 4 || panic.equals(entered))) {
-                        Toast.makeText(AppLockActivity.this, "Panic PIN अलग और 4 अंकों का होना चाहिए", Toast.LENGTH_SHORT).show();
-                        return;
-                    }
-                    prefs.edit()
-                        .putBoolean("app_lock_enabled", true)
-                        .putString("real_pin", entered)
-                        .putString("panic_pin", panic)
-                        .apply();
-                    Toast.makeText(AppLockActivity.this, "🛡️ Vault, Fingerprint & Panic PIN Activated!", Toast.LENGTH_LONG).show();
-                    finish();
-                } else {
-                    String realPin = prefs.getString("real_pin", "");
-                    String panicPin = prefs.getString("panic_pin", "");
-
-                    if (!TextUtils.isEmpty(panicPin) && entered.equals(panicPin)) {
-                        executePanicWipe();
-                    } else if (entered.equals(realPin)) {
-                        startActivity(new Intent(AppLockActivity.this, MainActivity.class));
-                        finish();
-                    } else {
-                        mainPinInput.setText("");
-                        Toast.makeText(AppLockActivity.this, "❌ Wrong Security PIN!", Toast.LENGTH_SHORT).show();
-                    }
-                }
-            }
-        });
+        if (isUnlockMode && !savedPin.isEmpty()) {
+            launchBiometric();
+        }
     }
 
-    private void triggerBiometricFingerprint() {
+    private void launchBiometric() {
         try {
-            BiometricManager bm = BiometricManager.from(this);
-            if (bm.canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_WEAK) == BiometricManager.BIOMETRIC_SUCCESS) {
-                Executor executor = ContextCompat.getMainExecutor(this);
-                BiometricPrompt prompt = new BiometricPrompt(AppLockActivity.this, executor, new BiometricPrompt.AuthenticationCallback() {
-                    @Override
-                    public void onAuthenticationSucceeded(@NonNull BiometricPrompt.AuthenticationResult result) {
-                        super.onAuthenticationSucceeded(result);
-                        startActivity(new Intent(AppLockActivity.this, MainActivity.class));
-                        finish();
-                    }
-                });
-                BiometricPrompt.PromptInfo info = new BiometricPrompt.PromptInfo.Builder()
-                    .setTitle("Favourite chat Vault")
-                    .setSubtitle("Touch fingerprint sensor to unlock")
-                    .setNegativeButtonText("Use PIN")
-                    .build();
-                prompt.authenticate(info);
-            }
+            Executor executor = ContextCompat.getMainExecutor(this);
+            BiometricPrompt prompt = new BiometricPrompt(this, executor, new BiometricPrompt.AuthenticationCallback() {
+                @Override
+                public void onAuthenticationSucceeded(@NonNull BiometricPrompt.AuthenticationResult result) {
+                    super.onAuthenticationSucceeded(result);
+                    HapticHelper.success(AppLockActivity.this);
+                    finish();
+                }
+            });
+            BiometricPrompt.PromptInfo info = new BiometricPrompt.PromptInfo.Builder()
+                .setTitle("Hello Messenger • Biometric Vault")
+                .setSubtitle("Verify Fingerprint or Face to Unlock")
+                .setNegativeButtonText("Use PIN")
+                .build();
+            prompt.authenticate(info);
         } catch (Exception ignored) {}
     }
 
-    private void executePanicWipe() {
-        FirebaseAuth auth = FirebaseAuth.getInstance();
-        if (auth.getCurrentUser() != null) {
-            String uid = auth.getCurrentUser().getUid();
-            DatabaseReference root = FirebaseDatabase.getInstance().getReference();
-            root.child("Messages").child(uid).removeValue();
-            root.child("Contacts").child(uid).removeValue();
-            root.child("Chat Requests").child(uid).removeValue();
-        }
-        prefs.edit().putBoolean("app_lock_enabled", false).apply();
-        Toast.makeText(this, "Unlocked", Toast.LENGTH_SHORT).show();
-        startActivity(new Intent(AppLockActivity.this, MainActivity.class));
-        finish();
+    @Override
+    public void onBackPressed() {
+        if (!isUnlockMode) super.onBackPressed();
     }
 }
