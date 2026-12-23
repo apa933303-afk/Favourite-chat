@@ -60,6 +60,21 @@ public class SettingsActivity extends AppCompatActivity {
 
         InitializeFields();
 
+        findViewById(R.id.card_saved_vault_row).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { startActivity(new Intent(SettingsActivity.this, SavedVaultActivity.class)); }
+        });
+        findViewById(R.id.bot_go_home).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { finish(); }
+        });
+        findViewById(R.id.bot_go_chats).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { finish(); }
+        });
+        findViewById(R.id.bot_center_orb).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { startActivity(new Intent(SettingsActivity.this, SecretQRActivity.class)); }
+        });
+        findViewById(R.id.bot_go_contacts).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { startActivity(new Intent(SettingsActivity.this, FindFriendsActivity.class)); }
+        });
         findViewById(R.id.card_privacy_vault).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 Intent i = new Intent(SettingsActivity.this, AppLockActivity.class);
