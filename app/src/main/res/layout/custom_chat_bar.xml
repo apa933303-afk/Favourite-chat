@@ -1,42 +1,93 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background = "@color/colorPrimary">
+    android:layout_height="wrap_content"
+    android:background="@drawable/golden_profile_header"
+    android:paddingTop="6dp"
+    android:paddingBottom="6dp"
+    android:paddingEnd="8dp">
 
     <de.hdodenhof.circleimageview.CircleImageView
         android:id="@+id/custom_profile_image"
-        android:layout_width="47dp"
-        android:layout_height="47dp"
-        android:layout_alignParentEnd="true"
-        android:layout_alignParentTop="true"
+        android:layout_width="42dp"
+        android:layout_height="42dp"
+        android:layout_alignParentStart="true"
+        android:layout_centerVertical="true"
         android:src="@drawable/profile_image"
-        android:cropToPadding="true"
-        android:layout_marginRight="10dp" />
+        app:civ_border_color="#1A1200"
+        app:civ_border_width="1.5dp" />
 
-    <TextView
-        android:id="@+id/custom_profile_name"
+    <LinearLayout
+        android:id="@+id/header_action_buttons"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignParentStart="true"
-        android:layout_alignParentTop="true"
-        android:text="Display UserName"
-        android:textColor="@android:color/background_light"
-        android:textStyle="bold"
-        android:textSize="18sp"
-        />
-    <TextView
-        android:id="@+id/custom_user_last_seen"
-        android:layout_width="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_centerVertical="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/btn_top_audio_call"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/drawer_gold_circle"
+            android:gravity="center"
+            android:text="📞"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/btn_top_video_call"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/drawer_gold_circle"
+            android:gravity="center"
+            android:text="📹"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/btn_top_super_powers"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:background="@drawable/drawer_gold_circle"
+            android:gravity="center"
+            android:text="⚡"
+            android:textSize="15sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/custom_profile_name"
-        android:layout_alignParentStart="true"
-        android:layout_marginTop="3dp"
-        android:text="Last Seen"
-        android:textColor="@android:color/background_light"
-        android:textStyle="bold"
-        android:textSize="14sp"
-        />
+        android:layout_centerVertical="true"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="6dp"
+        android:layout_toStartOf="@id/header_action_buttons"
+        android:layout_toEndOf="@id/custom_profile_image"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/custom_profile_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="User Name"
+            android:textColor="#1A1200"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/custom_user_last_seen"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Encrypted"
+            android:textColor="#3E2723"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+    </LinearLayout>
 
 </RelativeLayout>

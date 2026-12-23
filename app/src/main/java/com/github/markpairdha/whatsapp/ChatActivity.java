@@ -209,6 +209,73 @@ public class ChatActivity extends AppCompatActivity {
             });
         }
 
+        View topAudio = findViewById(R.id.btn_top_audio_call);
+        if (topAudio != null) topAudio.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                Intent callIntent = new Intent(ChatActivity.this, EncryptedCallActivity.class);
+                callIntent.putExtra("my_uid", messageSenderID);
+                callIntent.putExtra("peer_uid", messageReceiverID);
+                callIntent.putExtra("peer_name", messageReceiverName);
+                callIntent.putExtra("call_type", "audio");
+                callIntent.putExtra("is_incoming", false);
+                startActivity(callIntent);
+            }
+        });
+        View topVideo = findViewById(R.id.btn_top_video_call);
+        if (topVideo != null) topVideo.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                Intent callIntent = new Intent(ChatActivity.this, EncryptedCallActivity.class);
+                callIntent.putExtra("my_uid", messageSenderID);
+                callIntent.putExtra("peer_uid", messageReceiverID);
+                callIntent.putExtra("peer_name", messageReceiverName);
+                callIntent.putExtra("call_type", "video");
+                callIntent.putExtra("is_incoming", false);
+                startActivity(callIntent);
+            }
+        });
+        View topPowers = findViewById(R.id.btn_top_super_powers);
+        if (topPowers != null) topPowers.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { showChatSuperPowersDialog(); }
+        });
+        View mWalkie = findViewById(R.id.magic_walkie);
+        if (mWalkie != null) mWalkie.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (ContextCompat.checkSelfPermission(ChatActivity.this, android.Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                    ActivityCompat.requestPermissions(ChatActivity.this, new String[]{android.Manifest.permission.RECORD_AUDIO}, 301);
+                } else {
+                    GhostWalkieHelper.toggleWalkieTalkie(ChatActivity.this, messageSenderID, messageReceiverID);
+                }
+            }
+        });
+        View mInk = findViewById(R.id.magic_ink);
+        if (mInk != null) mInk.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                isInvisibleInk = !isInvisibleInk;
+                Toast.makeText(ChatActivity.this, isInvisibleInk ? "✨ Invisible Ink ON!" : "Invisible Ink OFF", Toast.LENGTH_SHORT).show();
+            }
+        });
+        View mTimer = findViewById(R.id.magic_timer);
+        if (mTimer != null) mTimer.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                disappearSeconds = (disappearSeconds == 0) ? 10 : 0;
+                Toast.makeText(ChatActivity.this, disappearSeconds > 0 ? "⏱ 10s Self-Destruct ON!" : "Timer OFF", Toast.LENGTH_SHORT).show();
+            }
+        });
+        View mCheck = findViewById(R.id.magic_checklist);
+        if (mCheck != null) mCheck.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                MessageInputText.setText("☑️ SHARED CHECKLIST:
+☐ ");
+                MessageInputText.setSelection(MessageInputText.getText().length());
+            }
+        });
+        View mAi = findViewById(R.id.magic_ai);
+        if (mAi != null) mAi.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                MessageInputText.setText("@ai password");
+                MessageInputText.setSelection(MessageInputText.getText().length());
+            }
+        });
         SendMessageButton = findViewById(R.id.send_message_btn);
         SendFilesButton = findViewById(R.id.send_files_btn);
         MessageInputText = findViewById(R.id.input_message);

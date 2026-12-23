@@ -118,14 +118,25 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
                 messageViewHolder.receiverMessageText.setOnLongClickListener(new View.OnLongClickListener() {
                     @Override
                     public boolean onLongClick(View v) {
-                        final String[] emojis = {"❤️", "🔥", "👑", "😂", "👍"};
+                        final String[] emojis = {"❤️", "🔥", "👑", "😂", "👍", "↩️ Quote Reply"};
                         new android.app.AlertDialog.Builder(v.getContext())
                             .setTitle("React to Message")
                             .setItems(emojis, new android.content.DialogInterface.OnClickListener() {
                                 @Override
                                 public void onClick(android.content.DialogInterface dialog, int which) {
                                     String cur = messageViewHolder.receiverMessageText.getText().toString();
-                                    messageViewHolder.receiverMessageText.setText(cur + "   " + emojis[which]);
+                                    if (which == 5) {
+                                        android.app.Activity act = (android.app.Activity) v.getContext();
+                                        android.widget.EditText inp = act.findViewById(R.id.input_message);
+                                        if (inp != null) {
+                                            String shortQuote = cur.length() > 28 ? cur.substring(0, 28) + "..." : cur;
+                                            inp.setText("↩️ "" + shortQuote + ""
+➔ ");
+                                            inp.setSelection(inp.getText().length());
+                                        }
+                                    } else {
+                                        messageViewHolder.receiverMessageText.setText(cur + "   " + emojis[which]);
+                                    }
                                 }
                             }).show();
                         return true;
@@ -180,14 +191,25 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
                 messageViewHolder.receiverMessageText.setOnLongClickListener(new View.OnLongClickListener() {
                     @Override
                     public boolean onLongClick(View v) {
-                        final String[] emojis = {"❤️", "🔥", "👑", "😂", "👍"};
+                        final String[] emojis = {"❤️", "🔥", "👑", "😂", "👍", "↩️ Quote Reply"};
                         new android.app.AlertDialog.Builder(v.getContext())
                             .setTitle("React to Message")
                             .setItems(emojis, new android.content.DialogInterface.OnClickListener() {
                                 @Override
                                 public void onClick(android.content.DialogInterface dialog, int which) {
                                     String cur = messageViewHolder.receiverMessageText.getText().toString();
-                                    messageViewHolder.receiverMessageText.setText(cur + "   " + emojis[which]);
+                                    if (which == 5) {
+                                        android.app.Activity act = (android.app.Activity) v.getContext();
+                                        android.widget.EditText inp = act.findViewById(R.id.input_message);
+                                        if (inp != null) {
+                                            String shortQuote = cur.length() > 28 ? cur.substring(0, 28) + "..." : cur;
+                                            inp.setText("↩️ "" + shortQuote + ""
+➔ ");
+                                            inp.setSelection(inp.getText().length());
+                                        }
+                                    } else {
+                                        messageViewHolder.receiverMessageText.setText(cur + "   " + emojis[which]);
+                                    }
                                 }
                             }).show();
                         return true;
