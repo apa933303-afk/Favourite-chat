@@ -39,7 +39,7 @@
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:text="User Name"
-                android:textColor="#073B3A"
+                android:textColor="#FFC107"
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
@@ -60,7 +60,7 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:text="Available on Favourite chat"
-            android:textColor="#5C7270"
+            android:textColor="#BDBDBD"
             android:textSize="13sp" />
 
         <LinearLayout

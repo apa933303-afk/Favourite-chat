@@ -4,58 +4,63 @@
     android:id="@+id/drawer_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7F8FA">
+    android:background="#0D0D0D">
 
     <RelativeLayout
         android:id="@+id/main_root_layout"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:background="#0D0D0D">
 
-        <com.google.android.material.appbar.AppBarLayout
-            android:id="@+id/appBarLayout"
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/main_page_toolbar"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="#111111"
-            app:elevation="4dp">
+            android:layout_height="?attr/actionBarSize"
+            android:background="#141414"
+            app:title="Hello Messenger"
+            app:titleTextColor="#FFC107" />
 
-            <androidx.appcompat.widget.Toolbar
-                android:id="@+id/main_page_toolbar"
-                android:layout_width="match_parent"
-                android:layout_height="?attr/actionBarSize"
-                android:background="#111111"
-                app:title="Hello Messenger"
-                app:titleTextColor="#FFC107" />
-
-            <com.google.android.material.tabs.TabLayout
-                android:id="@+id/main_tabs"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="#111111"
-                app:tabIndicatorColor="#FFC107"
-                app:tabSelectedTextColor="#FFC107"
-                app:tabTextColor="#BDBDBD" />
-        </com.google.android.material.appbar.AppBarLayout>
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/main_tabs"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:visibility="gone" />
 
         <androidx.viewpager.widget.ViewPager
             android:id="@+id/main_tabs_pager"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_below="@id/appBarLayout" />
+            android:layout_below="@id/main_page_toolbar" />
+
+        <ImageButton
+            android:id="@+id/fab_new_conversation"
+            android:layout_width="62dp"
+            android:layout_height="62dp"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentBottom="true"
+            android:layout_margin="22dp"
+            android:background="@drawable/gold_fab_bg"
+            android:elevation="10dp"
+            android:padding="16dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_vec_qr"
+            android:tint="#111111" />
 
     </RelativeLayout>
 
+    <!-- Telegram-Style Left Side Drawer -->
     <LinearLayout
         android:id="@+id/left_drawer_menu"
         android:layout_width="290dp"
         android:layout_height="match_parent"
         android:layout_gravity="start"
-        android:background="#FFFFFF"
+        android:background="#141414"
         android:orientation="vertical">
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="150dp"
-            android:background="#111111"
+            android:layout_height="155dp"
+            android:background="#1F1F1F"
             android:gravity="bottom"
             android:orientation="vertical"
             android:padding="20dp">
@@ -66,6 +71,7 @@
                 android:src="@drawable/ic_launcher_foreground" />
 
             <TextView
+                android:id="@+id/drawer_user_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
@@ -78,7 +84,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Zero-Knowledge • Made in India"
-                android:textColor="#E0E0E0"
+                android:textColor="#BDBDBD"
                 android:textSize="12sp" />
         </LinearLayout>
 
@@ -99,7 +105,7 @@
                     android:gravity="center_vertical"
                     android:paddingStart="14dp"
                     android:text="🔐   Secret QR Connect"
-                    android:textColor="#111111"
+                    android:textColor="#FFFFFF"
                     android:textSize="15sp"
                     android:textStyle="bold" />
 
@@ -110,7 +116,7 @@
                     android:gravity="center_vertical"
                     android:paddingStart="14dp"
                     android:text="🔍   Find Friends"
-                    android:textColor="#111111"
+                    android:textColor="#FFFFFF"
                     android:textSize="15sp"
                     android:textStyle="bold" />
 
@@ -121,7 +127,7 @@
                     android:gravity="center_vertical"
                     android:paddingStart="14dp"
                     android:text="👥   New Encrypted Group"
-                    android:textColor="#111111"
+                    android:textColor="#FFFFFF"
                     android:textSize="15sp"
                     android:textStyle="bold" />
 
@@ -130,7 +136,7 @@
                     android:layout_height="1dp"
                     android:layout_marginTop="6dp"
                     android:layout_marginBottom="6dp"
-                    android:background="#EEEEEE" />
+                    android:background="#2A2A2A" />
 
                 <TextView
                     android:id="@+id/drawer_applock"
@@ -139,7 +145,7 @@
                     android:gravity="center_vertical"
                     android:paddingStart="14dp"
                     android:text="🛡️   Vault &amp; Panic PIN"
-                    android:textColor="#111111"
+                    android:textColor="#E0E0E0"
                     android:textSize="15sp" />
 
                 <TextView
@@ -149,7 +155,7 @@
                     android:gravity="center_vertical"
                     android:paddingStart="14dp"
                     android:text="⏱   Storage &amp; Chat Limit"
-                    android:textColor="#111111"
+                    android:textColor="#E0E0E0"
                     android:textSize="15sp" />
 
                 <TextView
@@ -159,7 +165,7 @@
                     android:gravity="center_vertical"
                     android:paddingStart="14dp"
                     android:text="⚙️   Settings &amp; Profile"
-                    android:textColor="#111111"
+                    android:textColor="#E0E0E0"
                     android:textSize="15sp" />
 
                 <TextView
@@ -168,8 +174,8 @@
                     android:layout_height="48dp"
                     android:gravity="center_vertical"
                     android:paddingStart="14dp"
-                    android:text="🌙   Dark / Light Mode"
-                    android:textColor="#111111"
+                    android:text="☀️   Light / Dark Mode"
+                    android:textColor="#E0E0E0"
                     android:textSize="15sp" />
 
                 <TextView
@@ -179,7 +185,7 @@
                     android:gravity="center_vertical"
                     android:paddingStart="14dp"
                     android:text="❓   Help &amp; Security Info"
-                    android:textColor="#111111"
+                    android:textColor="#E0E0E0"
                     android:textSize="15sp" />
 
                 <TextView
@@ -190,7 +196,7 @@
                     android:gravity="center_vertical"
                     android:paddingStart="14dp"
                     android:text="🚪   Logout"
-                    android:textColor="#D32F2F"
+                    android:textColor="#FF5252"
                     android:textSize="15sp"
                     android:textStyle="bold" />
 

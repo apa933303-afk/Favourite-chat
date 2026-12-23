@@ -79,6 +79,14 @@ public class MainActivity extends AppCompatActivity {
         myTabLayout.setupWithViewPager(myViewPager);
 
         setupDrawerClicks();
+        View fab = findViewById(R.id.fab_new_conversation);
+        if (fab != null) {
+            fab.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    startActivity(new Intent(MainActivity.this, SecretQRActivity.class));
+                }
+            });
+        }
         InAppUpdater.check(this);
     }
 
