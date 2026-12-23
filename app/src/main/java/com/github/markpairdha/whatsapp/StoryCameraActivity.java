@@ -144,9 +144,12 @@ public class StoryCameraActivity extends AppCompatActivity {
         bottomDock.setBackgroundColor(0x88000000);
 
         final Button shutterBtn = new Button(this);
-        shutterBtn.setText("📸");
-        shutterBtn.setTextSize(26f);
-        shutterBtn.setBackgroundResource(R.drawable.drawer_gold_circle);
+        android.graphics.drawable.GradientDrawable shutterRing = new android.graphics.drawable.GradientDrawable();
+        shutterRing.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        shutterRing.setColor(0xFFFFFFFF);
+        shutterRing.setStroke(12, 0xFFFFC107);
+        shutterBtn.setText("");
+        shutterBtn.setBackground(shutterRing);
 
         LinearLayout actionRow = new LinearLayout(this);
         actionRow.setOrientation(LinearLayout.HORIZONTAL);
@@ -225,7 +228,7 @@ public class StoryCameraActivity extends AppCompatActivity {
                         modeViews[j].setTextColor(j == idx ? 0xFF1A1200 : Color.WHITE);
                         modeViews[j].setBackgroundResource(j == idx ? R.drawable.btn_emerald_pill : 0);
                     }
-                    shutterBtn.setText(currentMode.equals("Live") ? "🔴" : (currentMode.equals("Video") ? "🎥" : "📸"));
+                    shutterRing.setColor(currentMode.equals("Live") ? 0xFFE91E63 : (currentMode.equals("Video") ? 0xFFD32F2F : 0xFFFFFFFF));
                 }
             });
             modeViews[i] = mv;
