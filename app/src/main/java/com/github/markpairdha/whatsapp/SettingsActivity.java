@@ -135,47 +135,86 @@ public class SettingsActivity extends AppCompatActivity {
 
 
 
-    private void UpdateSettings()
-    {
-        String setUserName = userName.getText().toString();
-        String setStatus = userStatus.getText().toString();
-        if (TextUtils.isEmpty(setUserName))
-        {
-            Toast.makeText(this, "Please write your user name first....", Toast.LENGTH_SHORT).show();
-        }
-        if (TextUtils.isEmpty(setStatus))
-        {
-            Toast.makeText(this, "Please write your status....", Toast.LENGTH_SHORT).show();
-        }
-        else
-        {
-            HashMap<String,Object> profileMap = new HashMap<>();
-            profileMap.put("uid",currentUserID);
-            profileMap.put("name",setUserName);
-            profileMap.put("status",setStatus);
+    private void UpdateSettings() {
+        final String setUserName = userName.getText().toString().trim();
+        final String setStatus = userStatus.getText().toString().trim();
 
-            if (!oldUserName.isEmpty() && !oldUserName.equals(setUserName)) {
-                RootRef.child("Messages").child(currentUserID).removeValue();
-                RootRef.child("Contacts").child(currentUserID).removeValue();
-                RootRef.child("Chat Requests").child(currentUserID).removeValue();
-            }
+        if (TextUtils.isEmpty(setUserName)) {
+            Toast.makeText(this, "Please enter your display name", Toast.LENGTH_SHORT).show();
+            return;
+        }
 
-            RootRef.child("Users").child(currentUserID).updateChildren(profileMap).addOnCompleteListener(new OnCompleteListener<Void>() {
+        final android.content.SharedPreferences sp = getSharedPreferences("FavChatPrefs", MODE_PRIVATE);
+        final String oldName = sp.getString("current_session_username", "");
+
+        // If username is unchanged, simply update bio/status safely
+        if (oldName.isEmpty() || oldName.equals(setUserName)) {
+            sp.edit().putString("current_session_username", setUserName).apply();
+            HashMap<String, Object> profileMap = new HashMap<>();
+            profileMap.put("uid", currentUserID);
+            profileMap.put("name", setUserName);
+            profileMap.put("status", TextUtils.isEmpty(setStatus) ? "End-to-End Encrypted" : setStatus);
+            RootRef.child("Users").child(currentUserID).updateChildren(profileMap);
+            Toast.makeText(this, "Profile Saved!", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        // Anti-Spam Rate Limit (60-second cooldown between session wipes)
+        long lastWipe = sp.getLong("last_username_wipe_ts", 0L);
+        if (System.currentTimeMillis() - lastWipe < 60000L) {
+            Toast.makeText(this, "Please wait 60 seconds before resetting your session again.", Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        // Mandatory Google Play & UX Safety Warning Dialog before wiping account
+        new androidx.appcompat.app.AlertDialog.Builder(this)
+            .setTitle("⚠️ Username-Reset Wipe")
+            .setMessage("Changing your username from '" + oldName + "' to '" + setUserName + "' will permanently destroy your current session, delete all messages, contacts, and vault notes, and invalidate all old QR codes.\n\nDo you want to wipe everything and start a fresh registration?")
+            .setPositiveButton("Yes, Wipe & Start Fresh", new android.content.DialogInterface.OnClickListener() {
                 @Override
-                public void onComplete(@NonNull Task<Void> task) {
-                    if(task.isSuccessful())
-                    {
-                        SendUserToMainActivity();
-                        Toast.makeText(SettingsActivity.this, (!oldUserName.isEmpty() && !oldUserName.equals(setUserName)) ? "New Identity Created! Old Data Wiped." : "Profile Updated Successfully...", Toast.LENGTH_LONG).show();
-                    }
-                    else
-                    {
-                        String message = task.getException().toString();
-                        // Default avatar active
-                    }
+                public void onClick(android.content.DialogInterface dialog, int which) {
+                    sp.edit().putLong("last_username_wipe_ts", System.currentTimeMillis()).remove("current_session_username").apply();
+
+                    // 1. Reserve old username in Anti-Spoofing table so nobody else can impersonate it
+                    RootRef.child("ReservedNames").child(oldName.toLowerCase()).setValue(System.currentTimeMillis());
+
+                    // 2. Revoke & destroy all old One-Time QR tokens
+                    RootRef.child("OneTimeQR").orderByChild("uid").equalTo(currentUserID)
+                        .addListenerForSingleValueEvent(new ValueEventListener() {
+                            @Override public void onDataChange(@NonNull DataSnapshot snap) {
+                                for (DataSnapshot d : snap.getChildren()) d.getRef().removeValue();
+                            }
+                            @Override public void onCancelled(@NonNull DatabaseError e) {}
+                        });
+
+                    // 3. Permanently wipe all messages, contacts, vault notes & old profile
+                    RootRef.child("Messages").child(currentUserID).removeValue();
+                    RootRef.child("Contacts").child(currentUserID).removeValue();
+                    RootRef.child("SavedVault").child(currentUserID).removeValue();
+                    RootRef.child("Users").child(currentUserID).removeValue();
+
+                    // 4. Wipe local cache & sign out to fresh registration
+                    try {
+                        java.io.File c = getCacheDir();
+                        if (c != null && c.listFiles() != null) {
+                            for (java.io.File f : c.listFiles()) f.delete();
+                        }
+                    } catch (Exception ignored) {}
+
+                    FirebaseAuth.getInstance().signOut();
+                    Toast.makeText(SettingsActivity.this, "Session Destroyed & Data Wiped! Please register fresh.", Toast.LENGTH_LONG).show();
+                    Intent freshIntent = new Intent(SettingsActivity.this, RegisterActivity.class);
+                    freshIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(freshIntent);
+                    finish();
                 }
-            });
-        }
+            })
+            .setNegativeButton("Keep Current Name", new android.content.DialogInterface.OnClickListener() {
+                @Override public void onClick(android.content.DialogInterface dialog, int which) {
+                    userName.setText(oldName);
+                }
+            })
+            .show();
     }
 
     private void RetrieveUserInfo()
@@ -190,6 +229,7 @@ public class SettingsActivity extends AppCompatActivity {
                   String retrieveProfilePhoto = dataSnapshot.child("image").toString();
 
                   userName.setText(retrieveUserName);
+                    getSharedPreferences("FavChatPrefs", MODE_PRIVATE).edit().putString("current_session_username", retrieveUserName).apply();
                   userStatus.setText(retrieveStatus);
                   Picasso.get().load(retrieveProfilePhoto).into(userProfileImage);
                }
@@ -200,6 +240,7 @@ public class SettingsActivity extends AppCompatActivity {
                   String retrievesStatus = dataSnapshot.child("status").getValue().toString();
 
                   userName.setText(retrieveUserName);
+                    getSharedPreferences("FavChatPrefs", MODE_PRIVATE).edit().putString("current_session_username", retrieveUserName).apply();
                   userStatus.setText(retrievesStatus);
               }
               else
