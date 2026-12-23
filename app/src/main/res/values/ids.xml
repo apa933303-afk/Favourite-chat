@@ -1,34 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <item name="tg_bottom_dock" type="id" />
-    <item name="tg_chips_scroll" type="id" />
-    <item name="pinned_saved_vault_card" type="id" />
-    <item name="drawer_find_friends" type="id" />
-    <item name="drawer_shake_connect" type="id" />
-    <item name="drawer_ghost_switch" type="id" />
-    <item name="drawer_channels" type="id" />
-    <item name="tab_pill_stories" type="id" />
-    <item name="tab_pill_channels" type="id" />
-    <item name="drawer_applock" type="id" />
-    <item name="dock_vault" type="id" />
-    <item name="drawer_settings" type="id" />
-    <item name="dock_profile" type="id" />
-    <item name="drawer_recovery" type="id" />
-    <item name="drawer_storage" type="id" />
-    <item name="drawer_group" type="id" />
+    <item name="chat_translate_bar" type="id" />
     <item name="chip_all" type="id" />
-    <item name="dock_chats" type="id" />
+    <item name="chip_channels" type="id" />
+    <item name="chip_friends" type="id" />
     <item name="chip_groups" type="id" />
-    <item name="drawer_theme" type="id" />
+    <item name="chip_qr" type="id" />
+    <item name="dock_chats" type="id" />
+    <item name="dock_profile" type="id" />
+    <item name="dock_qr" type="id" />
+    <item name="dock_vault" type="id" />
+    <item name="drawer_account_security" type="id" />
+    <item name="drawer_applock" type="id" />
+    <item name="drawer_decoy_calc" type="id" />
+    <item name="drawer_friends" type="id" />
+    <item name="drawer_group" type="id" />
     <item name="drawer_help" type="id" />
     <item name="drawer_logout" type="id" />
-    <item name="dock_contacts" type="id" />
-    <item name="dock_qr" type="id" />
-    <item name="magic_split" type="id" />
-    <item name="magic_walkie" type="id" />
-    <item name="magic_ink" type="id" />
-    <item name="magic_timer" type="id" />
-    <item name="magic_checklist" type="id" />
+    <item name="drawer_pass_vault" type="id" />
+    <item name="drawer_qr" type="id" />
+    <item name="drawer_recovery" type="id" />
+    <item name="drawer_settings" type="id" />
+    <item name="drawer_shake" type="id" />
+    <item name="drawer_storage" type="id" />
+    <item name="drawer_theme" type="id" />
+    <item name="drawer_theme_studio" type="id" />
+    <item name="fab_new_conversation" type="id" />
+    <item name="fab_right_new_chat" type="id" />
     <item name="magic_ai" type="id" />
-    <item name="chat_translate_bar" type="id" />
+    <item name="magic_checklist" type="id" />
+    <item name="magic_ink" type="id" />
+    <item name="magic_split" type="id" />
+    <item name="magic_timer" type="id" />
+    <item name="magic_walkie" type="id" />
+    <item name="pinned_saved_vault_card" type="id" />
 </resources>
