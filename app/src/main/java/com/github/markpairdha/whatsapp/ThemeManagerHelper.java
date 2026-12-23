@@ -9,22 +9,22 @@ public class ThemeManagerHelper {
 
     public static int getChatBgColor(Context ctx) {
         SharedPreferences sp = ctx.getSharedPreferences("HelloThemePrefs", Context.MODE_PRIVATE);
-        return sp.getInt("chat_bg", Color.parseColor("#FFFDF5"));
+        return sp.getInt("chat_bg", Color.parseColor("#000000"));
     }
 
     public static int getSenderBubbleColor(Context ctx) {
         SharedPreferences sp = ctx.getSharedPreferences("HelloThemePrefs", Context.MODE_PRIVATE);
-        return sp.getInt("sender_bubble", Color.parseColor("#FFE082"));
+        return sp.getInt("sender_bubble", Color.parseColor("#007AFF"));
     }
 
     public static int getReceiverBubbleColor(Context ctx) {
         SharedPreferences sp = ctx.getSharedPreferences("HelloThemePrefs", Context.MODE_PRIVATE);
-        return sp.getInt("receiver_bubble", Color.parseColor("#FFFFFF"));
+        return sp.getInt("receiver_bubble", Color.parseColor("#2C2C2E"));
     }
 
     public static int getBubbleTextColor(Context ctx) {
         SharedPreferences sp = ctx.getSharedPreferences("HelloThemePrefs", Context.MODE_PRIVATE);
-        return sp.getInt("bubble_text", Color.parseColor("#111111"));
+        return sp.getInt("bubble_text", Color.parseColor("#FFFFFF"));
     }
 
     public static boolean isSendWithEnter(Context ctx) {
@@ -42,10 +42,10 @@ public class ThemeManagerHelper {
 
     public static void resetToDefault(Context ctx) {
         saveTheme(ctx,
-            Color.parseColor("#FFFDF5"),
-            Color.parseColor("#FFE082"),
-            Color.parseColor("#FFFFFF"),
-            Color.parseColor("#111111")
+            Color.parseColor("#000000"),
+            Color.parseColor("#007AFF"),
+            Color.parseColor("#2C2C2E"),
+            Color.parseColor("#FFFFFF")
         );
     }
 
@@ -82,7 +82,7 @@ public class ThemeManagerHelper {
         } else {
             gd.setCornerRadii(new float[]{45, 45, 45, 45, 45, 45, 10, 10});
         }
-        gd.setStroke(3, Color.parseColor("#FFB300"));
+        
         return gd;
     }
 }
