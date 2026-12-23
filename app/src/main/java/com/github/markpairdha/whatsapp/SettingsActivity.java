@@ -197,7 +197,16 @@ public class SettingsActivity extends AppCompatActivity {
                     try {
                         java.io.File c = getCacheDir();
                         if (c != null && c.listFiles() != null) {
-                            for (java.io.File f : c.listFiles()) f.delete();
+                            for (java.io.File f : c.listFiles()) {
+                                try {
+                                    byte[] zeros = new byte[(int) Math.min(f.length(), 4096)];
+                                    java.io.FileOutputStream fos = new java.io.FileOutputStream(f);
+                                    fos.write(zeros);
+                                    fos.flush();
+                                    fos.close();
+                                } catch (Exception ignored) {}
+                                f.delete();
+                            }
                         }
                     } catch (Exception ignored) {}
 
