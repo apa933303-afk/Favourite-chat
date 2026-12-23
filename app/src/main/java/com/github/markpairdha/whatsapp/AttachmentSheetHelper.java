@@ -56,7 +56,7 @@ public class AttachmentSheetHelper {
             {"🖼️", "Gallery"},
             {"🎥", "Video"},
             {"🎙️", "Voice"},
-            {"📄", "File / PDF"},
+            {"📄", "File"},
             {"🔗", "Link"}
         };
 
@@ -65,7 +65,7 @@ public class AttachmentSheetHelper {
             LinearLayout cell = new LinearLayout(act);
             cell.setOrientation(LinearLayout.VERTICAL);
             cell.setGravity(Gravity.CENTER);
-            cell.setPadding(24, 14, 24, 14);
+            cell.setPadding(16, 14, 16, 14);
 
             TextView circle = new TextView(act);
             circle.setText(items[i][0]);

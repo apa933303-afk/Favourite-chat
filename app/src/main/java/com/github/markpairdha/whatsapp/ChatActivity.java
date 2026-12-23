@@ -268,7 +268,6 @@ public class ChatActivity extends AppCompatActivity {
             @Override public void onClick(View v) {
                 android.widget.PopupMenu pm = new android.widget.PopupMenu(ChatActivity.this, v);
                 pm.getMenu().add(0, 1, 0, "⚡ Chat Super Powers (Timer, Ink, Alias)");
-                pm.getMenu().add(0, 2, 1, "🖼️ Change Wallpaper / Theme Studio");
                 pm.getMenu().add(0, 3, 2, "🔍 Search in Chat");
                 pm.getMenu().add(0, 4, 3, "🧹 Clear History");
                 pm.getMenu().add(0, 5, 4, "🗑️ Delete Chat");
