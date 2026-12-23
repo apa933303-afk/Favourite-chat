@@ -79,6 +79,31 @@ public class MainActivity extends AppCompatActivity {
         myTabLayout.setupWithViewPager(myViewPager);
 
         setupDrawerClicks();
+        findViewById(R.id.chip_all).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { myViewPager.setCurrentItem(0); }
+        });
+        findViewById(R.id.chip_groups).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { myViewPager.setCurrentItem(1); }
+        });
+        findViewById(R.id.chip_qr).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { startActivity(new Intent(MainActivity.this, SecretQRActivity.class)); }
+        });
+        findViewById(R.id.dock_chats).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { myViewPager.setCurrentItem(0); }
+        });
+        findViewById(R.id.dock_qr).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { startActivity(new Intent(MainActivity.this, SecretQRActivity.class)); }
+        });
+        findViewById(R.id.dock_vault).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                Intent i = new Intent(MainActivity.this, AppLockActivity.class);
+                i.putExtra("setup_mode", true);
+                startActivity(i);
+            }
+        });
+        findViewById(R.id.dock_profile).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { startActivity(new Intent(MainActivity.this, SettingsActivity.class)); }
+        });
         View fab = findViewById(R.id.fab_new_conversation);
         if (fab != null) {
             fab.setOnClickListener(new View.OnClickListener() {
