@@ -52,8 +52,6 @@
         <activity android:name="com.github.markpairdha.whatsapp.AppLockActivity" android:exported="false" />
         <activity android:name="com.github.markpairdha.whatsapp.RecoveryActivity" android:exported="false" />
         <activity android:name="com.github.markpairdha.whatsapp.SavedVaultActivity" android:exported="false" />
-        <activity android:name="com.github.markpairdha.whatsapp.ChannelsActivity" android:exported="false" />
-        <activity android:name="com.github.markpairdha.whatsapp.ShakeConnectActivity" android:exported="false" />
         <activity android:name="com.github.markpairdha.whatsapp.CalculatorDecoyActivity" android:exported="false" />
         <activity android:name="com.github.markpairdha.whatsapp.EncryptedCallActivity" android:exported="false" />
         <activity android:name="com.github.markpairdha.whatsapp.WebCompanionActivity" android:exported="false" />
@@ -70,11 +68,7 @@
         </provider>
             <activity android:name="com.github.markpairdha.whatsapp.PasswordVaultActivity" android:exported="false" />
             <activity android:name="com.github.markpairdha.whatsapp.ThemeStudioActivity" android:exported="false" />
-            <activity android:name="com.github.markpairdha.whatsapp.DevicesActivity" android:exported="false" />
             <activity android:name="com.github.markpairdha.whatsapp.SharedMediaActivity" android:exported="false" />
-            <activity android:name="com.github.markpairdha.whatsapp.StoryCameraActivity" android:exported="false" />
-            <activity android:name="com.github.markpairdha.whatsapp.StoriesFeedActivity" android:exported="false" />
-            <activity android:name="com.github.markpairdha.whatsapp.ProfileReelsActivity" android:exported="false" />
-            <activity android:name="com.github.markpairdha.whatsapp.StoryEditorActivity" android:exported="false" />
+            <activity android:name="com.github.markpairdha.whatsapp.AccountSecurityActivity" android:exported="false" />
     </application>
 </manifest>
