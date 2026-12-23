@@ -52,6 +52,14 @@ public class LoginActivity extends AppCompatActivity {
             }
         });
 
+        findViewById(R.id.btn_step1_restore).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                Intent i = new Intent(LoginActivity.this, RecoveryActivity.class);
+                i.putExtra("restore_mode", true);
+                startActivity(i);
+            }
+        });
+
         findViewById(R.id.btn_step2_continue).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 chosenName = nameInput.getText().toString().trim();

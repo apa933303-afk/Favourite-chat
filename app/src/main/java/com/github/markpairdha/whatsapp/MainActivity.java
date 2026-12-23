@@ -136,6 +136,12 @@ public class MainActivity extends AppCompatActivity {
                 RequestNewGroup();
             }
         });
+        findViewById(R.id.drawer_recovery).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                drawerLayout.closeDrawer(GravityCompat.START);
+                startActivity(new Intent(MainActivity.this, RecoveryActivity.class));
+            }
+        });
         findViewById(R.id.drawer_applock).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 drawerLayout.closeDrawer(GravityCompat.START);

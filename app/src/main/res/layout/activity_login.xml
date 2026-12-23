@@ -71,6 +71,18 @@ your zero-knowledge privacy."
             android:textSize="17sp"
             android:textStyle="bold" />
 
+        <Button
+            android:id="@+id/btn_step1_restore"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/modern_card_bg"
+            android:text="I have a 12-Word Recovery Key"
+            android:textAllCaps="false"
+            android:textColor="#FFC107"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
