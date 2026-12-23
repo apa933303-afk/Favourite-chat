@@ -60,6 +60,7 @@ public class ChatActivity extends AppCompatActivity
     private long disappearSeconds = 0;
     private boolean isInvisibleInk = false;
     private boolean isVanishMode = false;
+    private String chatIncognitoAlias = "";
     private java.util.List<String> vanishKeys = new java.util.ArrayList<>();
     private android.os.Handler cleanupHandler = new android.os.Handler();
     private Runnable cleanupRunnable;
@@ -107,6 +108,7 @@ public class ChatActivity extends AppCompatActivity
 
 
                 userName.setText(messageReceiverName);
+        chatIncognitoAlias = getSharedPreferences("FavChatPrefs", MODE_PRIVATE).getString("alias_" + messageReceiverID, "");
         userLastSeen.setText("⏱ Timer: Off | ✨ Ink: Off");
         userLastSeen.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -114,7 +116,8 @@ public class ChatActivity extends AppCompatActivity
                 CharSequence[] opts = {
                     "⏱ Set Disappearing Timer (1s-24h)",
                     isInvisibleInk ? "✨ Turn OFF Invisible Ink" : "✨ Turn ON Invisible Ink (Apple Style)",
-                    isVanishMode ? "👻 Turn OFF Vanish Mode" : "👻 Turn ON Vanish Mode (Messenger Style)"
+                    isVanishMode ? "👻 Turn OFF Vanish Mode" : "👻 Turn ON Vanish Mode (Messenger Style)",
+                    "🎭 SimpleX Incognito Name (This Chat Only)"
                 };
                 new AlertDialog.Builder(ChatActivity.this)
                     .setTitle("Secret Chat Controls")
@@ -135,6 +138,23 @@ public class ChatActivity extends AppCompatActivity
                                 }
                                 userLastSeen.setText(isVanishMode ? "👻 VANISH MODE ON (Auto-wipe on exit)" : "⏱ Timer: Off | ✨ Ink: Off");
                                 Toast.makeText(ChatActivity.this, isVanishMode ? "👻 Vanish Mode ON! Chats wipe on exit." : "Vanish Mode OFF", Toast.LENGTH_SHORT).show();
+                            } else if (w == 3) {
+                                final EditText aliasInput = new EditText(ChatActivity.this);
+                                aliasInput.setHint("Eg. Shadow_IN (Leave empty for Real Name)");
+                                aliasInput.setText(chatIncognitoAlias);
+                                new AlertDialog.Builder(ChatActivity.this)
+                                    .setTitle("SimpleX Per-Chat Incognito Name")
+                                    .setView(aliasInput)
+                                    .setPositiveButton("Apply", new DialogInterface.OnClickListener() {
+                                        @Override public void onClick(DialogInterface di, int whichBtn) {
+                                            chatIncognitoAlias = aliasInput.getText().toString().trim();
+                                            getSharedPreferences("FavChatPrefs", MODE_PRIVATE).edit()
+                                                .putString("alias_" + messageReceiverID, chatIncognitoAlias).apply();
+                                            Toast.makeText(ChatActivity.this, chatIncognitoAlias.isEmpty() ? "Real Name Restored" : "🎭 Incognito: " + chatIncognitoAlias, Toast.LENGTH_SHORT).show();
+                                        }
+                                    })
+                                    .setNegativeButton("Cancel", null)
+                                    .show();
                             }
                         }
                     }).show();
@@ -289,6 +309,7 @@ public class ChatActivity extends AppCompatActivity
                                messageTextBody.put("messageID", messagePushID);
                                messageTextBody.put("time", saveCurrentTime);
                                messageTextBody.put("date", saveCurrentDate);
+            if (!chatIncognitoAlias.isEmpty()) { messageTextBody.put("senderAlias", chatIncognitoAlias); }
             if (disappearSeconds > 0) { messageTextBody.put("expireAt", System.currentTimeMillis() + (disappearSeconds * 1000L)); }
 
                                Map messageBodyDetails = new HashMap();
@@ -353,6 +374,7 @@ public class ChatActivity extends AppCompatActivity
                        messageTextBody.put("messageID", messagePushID);
                        messageTextBody.put("time", saveCurrentTime);
                        messageTextBody.put("date", saveCurrentDate);
+            if (!chatIncognitoAlias.isEmpty()) { messageTextBody.put("senderAlias", chatIncognitoAlias); }
             if (disappearSeconds > 0) { messageTextBody.put("expireAt", System.currentTimeMillis() + (disappearSeconds * 1000L)); }
 
                        Map messageBodyDetails = new HashMap();
@@ -491,6 +513,7 @@ public class ChatActivity extends AppCompatActivity
             messageTextBody.put("messageID", messagePushID);
             messageTextBody.put("time", saveCurrentTime);
             messageTextBody.put("date", saveCurrentDate);
+            if (!chatIncognitoAlias.isEmpty()) { messageTextBody.put("senderAlias", chatIncognitoAlias); }
             if (disappearSeconds > 0) { messageTextBody.put("expireAt", System.currentTimeMillis() + (disappearSeconds * 1000L)); }
 
             Map messageBodyDetails = new HashMap();
