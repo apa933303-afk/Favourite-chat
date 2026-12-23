@@ -541,6 +541,15 @@ public class ChatActivity extends AppCompatActivity
     private void SendMessage()
     {
         String messageText = MessageInputText.getText().toString();
+        if (HelloAIAssistant.isSuspiciousLink(messageText)) {
+            Toast.makeText(this, "⚠️ Hello AI Shield: Dangerous / Phishing Link Blocked!", Toast.LENGTH_LONG).show();
+            return;
+        }
+        String aiReply = HelloAIAssistant.processAICommand(messageText);
+        if (aiReply != null) {
+            MessageInputText.setText(aiReply);
+            messageText = aiReply;
+        }
         String low = messageText.toLowerCase();
         if (low.contains("birthday") || low.contains("congrats") || low.contains("jai hind") || low.contains("congratulations")) {
             Toast.makeText(this, "🎆✨🎉 CELEBRATION MODE TRIGGERED! 🎉✨🎆", Toast.LENGTH_LONG).show();
