@@ -3,7 +3,6 @@ package com.github.markpairdha.whatsapp;
 import android.app.Activity;
 import android.app.Application;
 import android.os.Bundle;
-import android.view.WindowManager;
 
 public class HelloSecureApp extends Application {
     @Override
@@ -12,10 +11,6 @@ public class HelloSecureApp extends Application {
         registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
             @Override
             public void onActivityCreated(Activity activity, Bundle savedInstanceState) {
-                activity.getWindow().setFlags(
-                    WindowManager.LayoutParams.FLAG_SECURE,
-                    WindowManager.LayoutParams.FLAG_SECURE
-                );
                 if (SecurityShieldHelper.isDebuggerAttached()) {
                     activity.finishAffinity();
                 }

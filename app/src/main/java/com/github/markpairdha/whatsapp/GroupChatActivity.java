@@ -326,7 +326,6 @@ public class GroupChatActivity extends AppCompatActivity {
                 Boolean protect = ds.child("restrictSaving").getValue(Boolean.class);
                 restrictSaving = protect != null && protect;
                 if (restrictSaving) {
-                    getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
                 }
 
                 Integer sm = ds.child("slowMode").getValue(Integer.class);
