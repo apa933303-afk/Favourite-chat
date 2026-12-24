@@ -409,31 +409,26 @@ public class ChatActivity extends AppCompatActivity {
     }
 
     private void showChatSuperPowersDialog() {
-        CharSequence[] opts = {
+        final CharSequence[] opts = {
             "Encrypted Audio Call",
-                        "⏱ Set Disappearing Timer (1s-24h)",
-            isInvisibleInk ? "Turn OFF Invisible Ink" : "Turn ON Invisible Ink (Apple Style)",
-            isVanishMode ? "Turn OFF Vanish Mode" : "Turn ON Vanish Mode (Messenger Style)",
-            "Hello Incognito Alias",
-            "Schedule Secret Message (15s)",
-            "Shared Encrypted Checklist (To-Do)",
-            "Apple Safety Check-In (15m Travel Alert)",
-            "Send Silent Message (No Sound)"
+            "Set Disappearing Timer (1s-24h • Network-Synced)",
+            isInvisibleInk ? "Turn OFF Invisible Ink" : "Turn ON Invisible Ink",
+            isVanishMode ? "Turn OFF Vanish Mode" : "Turn ON Vanish Mode"
         };
         new AlertDialog.Builder(ChatActivity.this)
-            .setTitle("Hello Messenger • Chat Controls")
+            .setTitle("Hello Messenger • E2EE Controls")
             .setItems(opts, new DialogInterface.OnClickListener() {
                 @Override
                 public void onClick(DialogInterface d, int w) {
-                    if (w == 0 || w == 1) {
+                    if (w == 0) {
                         Intent callIntent = new Intent(ChatActivity.this, EncryptedCallActivity.class);
                         callIntent.putExtra("my_uid", messageSenderID);
                         callIntent.putExtra("peer_uid", messageReceiverID);
                         callIntent.putExtra("peer_name", messageReceiverName);
-                        callIntent.putExtra("call_type", w == 1 ? "video" : "audio");
+                        callIntent.putExtra("call_type", "audio");
                         callIntent.putExtra("is_incoming", false);
                         startActivity(callIntent);
-                    } else if (w == 2) {
+                    } else if (w == 1) {
                         final String[] labels = {"Off", "1 Second", "5 Seconds", "10 Seconds", "1 Minute", "1 Hour", "24 Hours"};
                         final int[] secs = {0, 1, 5, 10, 60, 3600, 86400};
                         new AlertDialog.Builder(ChatActivity.this)
@@ -445,79 +440,12 @@ public class ChatActivity extends AppCompatActivity {
                                     Toast.makeText(ChatActivity.this, "Timer: " + labels[idx], Toast.LENGTH_SHORT).show();
                                 }
                             }).show();
-                    } else if (w == 3) {
+                    } else if (w == 2) {
                         isInvisibleInk = !isInvisibleInk;
-                        Toast.makeText(ChatActivity.this, isInvisibleInk ? "Invisible Ink ON!" : "Invisible Ink OFF", Toast.LENGTH_SHORT).show();
-                    } else if (w == 4) {
+                        Toast.makeText(ChatActivity.this, isInvisibleInk ? "Invisible Ink ON" : "Invisible Ink OFF", Toast.LENGTH_SHORT).show();
+                    } else if (w == 3) {
                         isVanishMode = !isVanishMode;
-                        Toast.makeText(ChatActivity.this, isVanishMode ? "Vanish Mode ON!" : "Vanish Mode OFF", Toast.LENGTH_SHORT).show();
-                    } else if (w == 5) {
-                        final EditText aliasInput = new EditText(ChatActivity.this);
-                        aliasInput.setHint("Eg. Shadow_IN (Empty = Real Name)");
-                        aliasInput.setText(chatIncognitoAlias);
-                        new AlertDialog.Builder(ChatActivity.this)
-                            .setTitle("Hello Messenger • Per-Chat Alias")
-                            .setView(aliasInput)
-                            .setPositiveButton("Apply", new DialogInterface.OnClickListener() {
-                                @Override
-                                public void onClick(DialogInterface di, int whichBtn) {
-                                    chatIncognitoAlias = aliasInput.getText().toString().trim();
-                                    getSharedPreferences("FavChatPrefs", MODE_PRIVATE).edit()
-                                        .putString("alias_" + messageReceiverID, chatIncognitoAlias).apply();
-                                    Toast.makeText(ChatActivity.this, chatIncognitoAlias.isEmpty() ? "Real Name Restored" : "Alias: " + chatIncognitoAlias, Toast.LENGTH_SHORT).show();
-                                }
-                            })
-                            .setNegativeButton("Cancel", null)
-                            .show();
-                    } else if (w == 6) {
-                        final String draft = MessageInputText.getText().toString().trim();
-                        if (TextUtils.isEmpty(draft)) {
-                            Toast.makeText(ChatActivity.this, "पहले नीचे मैसेज टाइप करें!", Toast.LENGTH_SHORT).show();
-                        } else {
-                            MessageInputText.setText("");
-                            Toast.makeText(ChatActivity.this, "Scheduled! 15 सेकंड में अपने आप डिलीवर होगा", Toast.LENGTH_LONG).show();
-                            new Handler().postDelayed(new Runnable() {
-                                @Override
-                                public void run() {
-                                    MessageInputText.setText("[Scheduled] " + draft);
-                                    SendMessage();
-                                }
-                            }, 15000);
-                        }
-                    } else if (w == 7) {
-                        final EditText todoEt = new EditText(ChatActivity.this);
-                        todoEt.setHint("Eg. 1. Ticket book, 2. Hotel confirm");
-                        new AlertDialog.Builder(ChatActivity.this)
-                            .setTitle("Send Shared Encrypted Checklist")
-                            .setView(todoEt)
-                            .setPositiveButton("Send Checklist", new DialogInterface.OnClickListener() {
-                                @Override
-                                public void onClick(DialogInterface di, int whichBtn) {
-                                    String item = todoEt.getText().toString().trim();
-                                    if (!TextUtils.isEmpty(item)) {
-                                        MessageInputText.setText("SHARED CHECKLIST:\n☐ " + item);
-                                        SendMessage();
-                                    }
-                                }
-                            })
-                            .setNegativeButton("Cancel", null)
-                            .show();
-                    } else if (w == 8) {
-                        MessageInputText.setText("APPLE SAFETY CHECK-IN STARTED (15 Mins):\n📍 I am travelling safely. Will check-in within 15 mins!");
-                        SendMessage();
-                        new Handler().postDelayed(new Runnable() {
-                            @Override public void run() {
-                                Toast.makeText(ChatActivity.this, "Safety Check-In Reminder: Confirm you reached safely!", Toast.LENGTH_LONG).show();
-                            }
-                        }, 15000);
-                    } else if (w == 9) {
-                        String draft = MessageInputText.getText().toString().trim();
-                        if (!TextUtils.isEmpty(draft)) {
-                            MessageInputText.setText("[Silent] " + draft);
-                            SendMessage();
-                        } else {
-                            Toast.makeText(ChatActivity.this, "पहले नीचे मैसेज लिखें फिर Silent चुनें!", Toast.LENGTH_SHORT).show();
-                        }
+                        Toast.makeText(ChatActivity.this, isVanishMode ? "Vanish Mode ON" : "Vanish Mode OFF", Toast.LENGTH_SHORT).show();
                     }
                 }
             }).show();
