@@ -657,13 +657,6 @@ public class ChatActivity extends AppCompatActivity {
             return;
         }
 
-            Toast.makeText(this, "⚠️ Hello AI Shield: Dangerous / Phishing Link Blocked!", Toast.LENGTH_LONG).show();
-            return;
-        }
-
-        if (aiReply != null) {
-            messageText = aiReply;
-        }
 
         String low = messageText.toLowerCase();
         if (low.contains("birthday") || low.contains("congrats") || low.contains("jai hind") || low.contains("congratulations")) {
