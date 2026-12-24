@@ -406,7 +406,6 @@ public class ChatActivity extends AppCompatActivity {
         Calendar calendar = Calendar.getInstance();
         saveCurrentDate = new SimpleDateFormat("MMM dd, yyyy").format(calendar.getTime());
         saveCurrentTime = new SimpleDateFormat("hh:mm a").format(calendar.getTime());
-    }
 
     private void showChatSuperPowersDialog() {
         final CharSequence[] opts = {
