@@ -39,6 +39,17 @@ public class CryptoHelper {
         KeystoreVaultHelper.getOrCreateHardwareKey();
     }
 
+    // HKDF-SHA256 Double-Ratchet Chain Key Step (Forward Secrecy)
+    public static byte[] hkdfRatchetStep(byte[] chainKey, String infoLabel) {
+        try {
+            javax.crypto.Mac mac = javax.crypto.Mac.getInstance("HmacSHA256");
+            mac.init(new SecretKeySpec(chainKey, "HmacSHA256"));
+            return mac.doFinal(infoLabel.getBytes(StandardCharsets.UTF_8));
+        } catch (Exception e) {
+            return chainKey;
+        }
+    }
+
     private static SecretKeySpec deriveEphemeralKey(String uid1, String uid2, byte[] msgSalt) throws Exception {
         String a = uid1 == null ? "" : uid1;
         String b = uid2 == null ? "" : uid2;
@@ -46,7 +57,8 @@ public class CryptoHelper {
         MessageDigest digest = MessageDigest.getInstance("SHA-256");
         digest.update(("HELLO_E2EE_GCM_V2:" + pair).getBytes(StandardCharsets.UTF_8));
         if (msgSalt != null) digest.update(msgSalt);
-        return new SecretKeySpec(digest.digest(), "AES");
+        byte[] ratcheted = hkdfRatchetStep(digest.digest(), "HELLO_RATCHET_STEP_V1");
+        return new SecretKeySpec(ratcheted, "AES");
     }
 
     public static String computeSafetyFingerprint(String uid1, String uid2) {

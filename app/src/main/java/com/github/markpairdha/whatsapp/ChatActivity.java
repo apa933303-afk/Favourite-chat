@@ -323,7 +323,6 @@ public class ChatActivity extends AppCompatActivity {
         View mSplit = findViewById(R.id.magic_split);
         if (mSplit != null) mSplit.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                SplitExpenseHelper.showSplitDialog(ChatActivity.this, messageReceiverName, new SplitExpenseHelper.OnExpenseReadyListener() {
                     @Override public void onExpenseFormatted(String card) {
                         MessageInputText.setText(card);
                         SendMessage();
@@ -731,12 +730,10 @@ public class ChatActivity extends AppCompatActivity {
             return;
         }
 
-        if (HelloAIAssistant.isSuspiciousLink(messageText)) {
             Toast.makeText(this, "⚠️ Hello AI Shield: Dangerous / Phishing Link Blocked!", Toast.LENGTH_LONG).show();
             return;
         }
 
-        String aiReply = HelloAIAssistant.processAICommand(messageText);
         if (aiReply != null) {
             messageText = aiReply;
         }

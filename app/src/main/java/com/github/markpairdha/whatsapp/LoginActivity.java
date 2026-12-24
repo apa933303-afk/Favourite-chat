@@ -67,7 +67,6 @@ public class LoginActivity extends AppCompatActivity {
                     .setItems(choices, new android.content.DialogInterface.OnClickListener() {
                         @Override public void onClick(android.content.DialogInterface d, int w) {
                             if (w == 0) {
-                                startActivity(new Intent(LoginActivity.this, PhoneLoginActivity.class));
                             } else {
                                 showEmailLoginDialog();
                             }

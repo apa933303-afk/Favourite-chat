@@ -36,7 +36,6 @@
         <activity android:name="com.github.markpairdha.whatsapp.MainActivity" android:exported="false" />
         <activity android:name="com.github.markpairdha.whatsapp.LoginActivity" android:exported="false" />
         <activity android:name="com.github.markpairdha.whatsapp.RegisterActivity" android:exported="false" />
-        <activity android:name="com.github.markpairdha.whatsapp.PhoneLoginActivity" android:exported="false" />
         <activity android:name="com.github.markpairdha.whatsapp.SettingsActivity" android:exported="false" />
         <activity android:name="com.github.markpairdha.whatsapp.ProfileActivity" android:exported="false" />
         <activity android:name="com.github.markpairdha.whatsapp.ChatActivity" android:exported="false" />
