@@ -320,16 +320,6 @@ public class ChatActivity extends AppCompatActivity {
                 pm.show();
             }
         });
-        View mSplit = findViewById(R.id.magic_split);
-        if (mSplit != null) mSplit.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                    @Override public void onExpenseFormatted(String card) {
-                        MessageInputText.setText(card);
-                        SendMessage();
-                    }
-                });
-            }
-        });
         View mWalkie = findViewById(R.id.magic_walkie);
         if (mWalkie != null) mWalkie.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
@@ -358,13 +348,6 @@ public class ChatActivity extends AppCompatActivity {
         if (mCheck != null) mCheck.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 MessageInputText.setText("SHARED CHECKLIST:\n☐ ");
-                MessageInputText.setSelection(MessageInputText.getText().length());
-            }
-        });
-        View mAi = findViewById(R.id.magic_ai);
-        if (mAi != null) mAi.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                MessageInputText.setText("@ai password");
                 MessageInputText.setSelection(MessageInputText.getText().length());
             }
         });
